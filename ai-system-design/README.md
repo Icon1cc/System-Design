@@ -24,6 +24,14 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 - Cover failure handling, security, and observability.
 - Close with the first bottleneck and the metric that would reveal it.
 
+## Quality Bar
+
+A strong pass through this folder should satisfy these checks:
+
+- Every AI design should separate data ingestion, model or retrieval serving, safety checks, evaluation, and observability.
+- State quality metrics, latency and cost budget, data freshness, permissions, and rollback behavior.
+- Treat model output as untrusted until validated by grounding, policy, or domain checks.
+
 ## Practice Exercise
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.

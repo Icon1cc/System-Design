@@ -24,6 +24,14 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 - Cover failure handling, security, and observability.
 - Close with the first bottleneck and the metric that would reveal it.
 
+## Quality Bar
+
+A strong pass through this folder should satisfy these checks:
+
+- Tie the topic to a concrete workflow before memorizing terms.
+- Explain ownership, tradeoff, failure behavior, and operational signal.
+- Use the mini exercises and common mistakes to pressure-test understanding.
+
 ## Practice Exercise
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
@@ -43,9 +51,9 @@ flowchart LR
 
 1. [Queues vs Streams](01-queues-vs-streams.md)
 2. [Message Queues](02-message-queues.md)
-3. [Pub Sub](03-pub-sub.md)
+3. [Pub-Sub](03-pub-sub.md)
 4. [Event Streaming](04-event-streaming.md)
-5. [Kafka Style Architecture](05-kafka-style-architecture.md)
+5. [Kafka-Style Architecture](05-kafka-style-architecture.md)
 6. [Consumer Groups](06-consumer-groups.md)
 7. [Delivery Semantics](07-delivery-semantics.md)
 8. [Dead Letter Queues](08-dead-letter-queues.md)
@@ -56,9 +64,9 @@ flowchart LR
 
 - [Queues vs Streams](01-queues-vs-streams.md)
 - [Message Queues](02-message-queues.md)
-- [Pub Sub](03-pub-sub.md)
+- [Pub-Sub](03-pub-sub.md)
 - [Event Streaming](04-event-streaming.md)
-- [Kafka Style Architecture](05-kafka-style-architecture.md)
+- [Kafka-Style Architecture](05-kafka-style-architecture.md)
 - [Consumer Groups](06-consumer-groups.md)
 - [Delivery Semantics](07-delivery-semantics.md)
 - [Dead Letter Queues](08-dead-letter-queues.md)

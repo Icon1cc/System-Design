@@ -1,33 +1,33 @@
-# Websockets
+# WebSockets
 
 ## Intuition
 
-Websockets is a practical system design concept, not a vocabulary word to memorize. Think of it as a tool for answering one concrete question: how should a real system move data, protect correctness, serve users quickly, and continue working when something goes wrong?
+WebSockets matters when it changes a real design decision in request flow, protocol behavior, and network failure. Use this topic to understand where latency, reachability, encryption, and connection behavior are created before application code runs.
 
-A beginner-friendly way to study it is to trace one user action from start to finish. Ask where the request starts, which component owns the decision, where state is stored, what can be cached, what can be delayed, and what happens if a dependency is slow or unavailable.
+When studying it, trace one concrete request, state transition, or operational event. Name the component that owns the decision, the data that can be stale, the dependency that can fail, and the action an operator would take during an incident.
 
 ## Explanation
 
-Websockets is about the concrete mechanism behind Networking, Websockets. Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood. WebSockets keep a long-lived bidirectional connection for realtime features such as chat, live dashboards, and collaborative editing.
+WebSockets focuses on the mechanism, guarantee, and operational tradeoff. Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood. WebSockets keep a long-lived bidirectional connection for realtime features such as chat, live dashboards, and collaborative editing.
 
-In an architecture, this means deciding where websockets appears in the read path or write path, what guarantee it provides, what state it owns, and what happens when the mechanism is slow, stale, duplicated, or unavailable. A useful design names both the benefit and the cost.
+In a design review, do not stop at the definition. State where this mechanism sits in the request or state-change path, which guarantee it provides, which state it owns or derives, and how the system behaves when the mechanism is slow, overloaded, stale, duplicated, or unavailable.
 
 
 ## Topic-Specific Deep Dive
 
 - **Networking:** Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood.
-- **Websockets:** WebSockets keep a long-lived bidirectional connection for realtime features such as chat, live dashboards, and collaborative editing.
+- **WebSockets:** WebSockets keep a long-lived bidirectional connection for realtime features such as chat, live dashboards, and collaborative editing.
 
 ## Why It Matters
 
-Real teams care about understanding how requests travel, where latency appears, and how protocols shape reliability. This topic matters because production systems fail in connected ways. A slow database query can create queue buildup. Queue buildup can trigger retries. Retries can overload the same database. A strong engineer can see those loops before they become incidents.
+Networking choices shape every distributed system because DNS, TLS, connection reuse, packet loss, proxies, and CDNs directly affect availability and tail latency. Strong engineers connect the local mechanism to downstream effects: retries can amplify overload, stale derived data can violate user trust, and unclear ownership can slow recovery.
 
-The concept also affects teamwork. Clear boundaries, contracts, metrics, and failure policies let teams change their part of the system without surprising everyone else.
+The teamwork value is just as important. Clear boundaries, contracts, metrics, and failure policies let teams change their part of the system without surprising everyone else.
 
 ## How It Works Step by Step
 
 1. Locate the exact workflow where websockets matters.
-2. Name the mechanism: Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood. WebSockets keep a long-lived bidirectional connection for realtime features such as chat, live dashboards, and collaborative editing.
+2. Name the mechanism, the guarantee it provides, and the tradeoff it introduces in this workflow.
 3. Identify the source of truth and any derived state.
 4. Define the normal path and the failure path separately.
 5. Choose the consistency, latency, durability, or delivery guarantee required by users.
@@ -37,7 +37,7 @@ The concept also affects teamwork. Clear boundaries, contracts, metrics, and fai
 
 ## Example
 
-Consider a production team deciding how to use websockets in a high-traffic feature. The team first identifies the user promise, then applies the mechanism: Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood. WebSockets keep a long-lived bidirectional connection for realtime features such as chat, live dashboards, and collaborative editing.
+Trace a login, upload, or search request through DNS, TLS, edge routing, service hops, retries, and timeout behavior. Then repeat the same flow under retry, overload, stale data, or partial dependency failure.
 
 The design is not complete until the team explains what stale data, duplicate work, failed dependencies, or overloaded components would look like to users. That is what separates a real architecture discussion from a vocabulary answer.
 
@@ -52,9 +52,9 @@ The design is not complete until the team explains what stale data, duplicate wo
 
 ## Interview Angle
 
-Interviewers use Websockets to test whether you can connect mechanism to consequence. A strong answer starts with the requirement, explains Networking, Websockets, names the tradeoff, and describes the metric or failure mode that would prove the design is working or broken.
+Interviewers use WebSockets to test whether you can connect mechanism to consequence. A strong answer starts with the user requirement, explains why this mechanism is the simplest fit, names what it makes worse, and describes the metric or failure mode that would prove the choice is wrong.
 
-A concise interview sentence is: "For this requirement, websockets helps because of this mechanism, but I would watch this risk and mitigate it this way."
+A concise interview sentence is: "I would use this here because it protects this requirement, but I would watch this specific risk with this metric and change course if the signal crosses this threshold."
 
 
 ## Mini Exercise
@@ -65,14 +65,20 @@ Design a tiny service where websockets is the central decision. Write the functi
 
 ```mermaid
 flowchart LR
-    Need[Requirement] --> Websockets["Websockets"]
-    Websockets --> Data[Data and state]
-    Websockets --> Scale[Scale behavior]
-    Websockets --> Failure[Failure handling]
+    Need[Requirement] --> WebSockets["WebSockets"]
+    WebSockets --> Data[Data and state]
+    WebSockets --> Scale[Scale behavior]
+    WebSockets --> Failure[Failure handling]
     Data --> Tradeoff[Tradeoff decision]
     Scale --> Tradeoff
     Failure --> Tradeoff
 ```
+
+## Staff-Level Review Lens
+
+- Explain the request path hop by hop.
+- Name the timeout, retry, and connection reuse behavior.
+- Call out the security boundary and the user-visible latency metric.
 
 ## Quick Check
 

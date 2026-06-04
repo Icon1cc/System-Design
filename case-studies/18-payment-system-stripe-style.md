@@ -2,19 +2,19 @@
 
 ## Intuition
 
-Payment System Stripe Style is easiest to understand by tracing one real workflow or decision. Ask what user promise is being protected, where state lives, and what would break first if the design were wrong.
+Use this case study as both an interview exercise and a production review. The useful question is whether the design protects a concrete user promise under scale, retries, stale data, partial failure, and abuse.
 
 ## Explanation
 
-This topic connects requirements, data flow, ownership, scale, failure handling, and operational signals. Treat each section as a way to justify a design decision instead of naming technology by habit.
+Work through the case from requirements to estimates, APIs, source-of-truth data, derived systems, architecture, bottlenecks, reliability, security, observability, and tradeoffs. Do not treat the diagram as complete until every critical component has an owner, failure behavior, and metric.
 
 ## Why It Matters
 
-This matters because system design interviews and production reviews both reward clear tradeoff reasoning. A useful answer explains what improves, what gets worse, and how the system will be measured after launch.
+Case studies matter because they force separate topics to interact. Strong answers make the first version simple, then justify each added cache, queue, index, replica, or region with a specific pressure point.
 
 ## Example
 
-Trace one request through the normal path, then trace the same request through a retry, cache miss, overloaded dependency, or partial failure. The second trace usually reveals the real design tradeoff.
+Trace the main workflow on the happy path, then trace it again through a duplicate request, stale cache, overloaded dependency, regional spike, or corrupted derived store. The second trace reveals the real design work.
 
 ## Problem Statement
 
@@ -49,6 +49,10 @@ Use numbers to shape the design:
 - Apply a 5x peak multiplier for traffic bursts.
 - Estimate the size of one stored record and one response payload.
 - Use the result to justify caches, partitions, queues, replicas, and retention limits.
+
+## Capacity Sanity Check
+
+Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
 ## API Design
 
@@ -86,7 +90,7 @@ flowchart LR
 
 ## Detailed Component Design
 
-The API gateway authenticates callers, applies rate limits, validates request shape, and forwards accepted work. The core service owns business rules and writes the source of truth. Background workers handle retries, fanout, aggregation, moderation, indexing, notification, or external provider calls depending on the workflow. Derived systems such as caches, search indexes, analytics stores, and recommendation stores should be rebuildable from durable records or event logs.
+Split the Payment System Stripe Style design into four surfaces: user-facing APIs, source-of-truth state, hot read paths, and asynchronous work. Name the exact owner of the primary workflow before adding caches, queues, indexes, analytics stores, or external providers. Treat every derived system as disposable unless you can explain its replay, rebuild, or backfill path.
 
 ## Database Choice
 
@@ -98,7 +102,7 @@ Cache merchant configuration, not ledger balances or payment state that must be 
 
 ## Scaling Strategy
 
-Partition by merchant/account and isolate external processor workflows. Add read replicas, partitions, queues, and regional deployment only when the estimates or failure requirements justify them. Watch for tenant skew, celebrity users, regional spikes, and write amplification.
+Partition by merchant/account and isolate external processor workflows. Scale the read path, write path, and background path independently. Choose partition keys from the access pattern, define queue depth and replay limits, and make multi-region serving a data-ownership decision rather than a checkbox. Watch for tenant skew, celebrity users, regional spikes, and write amplification.
 
 ## Reliability Strategy
 
@@ -134,6 +138,12 @@ The first bottleneck to watch is Idempotency, reconciliation, and exactly-once u
 | Cache policy | Cache merchant configuration and public keys. Never cache ledger balance as authoritative payment state. State what stale data means to the user. |
 | Security boundary | PCI scope reduction, tokenization, least-privilege merchant access, fraud checks, and immutable audit logs are non-negotiable. |
 
+## Domain Deep Dive
+
+- Use payment intents, idempotency records, immutable ledger entries, external processor workflows, and reconciliation jobs.
+- Keep authorization, capture, refund, settlement, and dispute states explicit rather than treating payment as one boolean.
+- Reduce PCI scope with tokenization, strict audit logs, least privilege, and fail-closed access to sensitive operations.
+
 ## Concrete Failure Scenarios
 
 - External processors and webhooks are unreliable. The system needs durable retries, reconciliation, and idempotent state transitions.
@@ -157,7 +167,7 @@ Synchronous confirmation improves merchant UX but couples latency to processors.
 
 ## Interview Explanation Script
 
-"I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."
+"I will frame this as a Payment System Stripe Style design, clarify the user promise and scale, then choose APIs and a data model before adding infrastructure. I will separate source-of-truth state from derived systems, make retries idempotent, and call out the first bottleneck, failure mode, security boundary, observability signal, and tradeoff."
 
 ## Follow-Up Questions
 
@@ -169,7 +179,7 @@ Synchronous confirmation improves merchant UX but couples latency to processors.
 
 ## Interview Angle
 
-Use this topic to show judgment under constraints. Start from requirements, explain the mechanism, name the tradeoff, and state the metric or failure mode you would watch.
+Use this file to show judgment under constraints. Start from the user promise, make ownership explicit, choose the simplest viable design, and close with the risk and metric you would watch.
 
 ## Common Mistakes
 

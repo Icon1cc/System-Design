@@ -2,19 +2,19 @@
 
 ## Intuition
 
-API Design For Interviews is easiest to understand by tracing one real workflow or decision. Ask what user promise is being protected, where state lives, and what would break first if the design were wrong.
+Use this note to turn system design knowledge into interview behavior. The goal is to lead with structure while still adapting to the interviewer.
 
 ## Explanation
 
-This topic connects requirements, data flow, ownership, scale, failure handling, and operational signals. Treat each section as a way to justify a design decision instead of naming technology by habit.
+Practice each technique as an observable behavior: a clarification question, a scoped estimate, a source-of-truth statement, a bottleneck callout, or a tradeoff summary.
 
 ## Why It Matters
 
-This matters because system design interviews and production reviews both reward clear tradeoff reasoning. A useful answer explains what improves, what gets worse, and how the system will be measured after launch.
+Interview prep matters because strong architecture knowledge can look weak if it arrives out of order, ignores follow-ups, or fails to communicate tradeoffs.
 
 ## Example
 
-Trace one request through the normal path, then trace the same request through a retry, cache miss, overloaded dependency, or partial failure. The second trace usually reveals the real design tradeoff.
+Answer a prompt out loud, then score whether you stated users, requirements, estimates, APIs, data ownership, failure mode, metric, and tradeoff.
 
 ## Purpose
 
@@ -139,7 +139,7 @@ Pick one question and answer it in seven minutes. Then write a three-sentence cl
 
 ## Interview Angle
 
-Use this topic to show judgment under constraints. Start from requirements, explain the mechanism, name the tradeoff, and state the metric or failure mode you would watch.
+Use this file to show judgment under constraints. Start from the user promise, make ownership explicit, choose the simplest viable design, and close with the risk and metric you would watch.
 
 ---
 ## Navigation

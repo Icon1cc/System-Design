@@ -2,19 +2,19 @@
 
 ## Intuition
 
-Caching Cheatsheet is easiest to understand by tracing one real workflow or decision. Ask what user promise is being protected, where state lives, and what would break first if the design were wrong.
+Use this cheatsheet for fast recall after deeper study. Every line should trigger a design decision, a risk, and a production signal.
 
 ## Explanation
 
-This topic connects requirements, data flow, ownership, scale, failure handling, and operational signals. Treat each section as a way to justify a design decision instead of naming technology by habit.
+A cheatsheet is useful only if it compresses judgment, not if it replaces reasoning. Read each rule as a prompt to explain when to use it, what it makes worse, and how to validate it.
 
 ## Why It Matters
 
-This matters because system design interviews and production reviews both reward clear tradeoff reasoning. A useful answer explains what improves, what gets worse, and how the system will be measured after launch.
+Cheatsheets matter when interviews are close because they keep important decisions visible without encouraging tool-first answers.
 
 ## Example
 
-Trace one request through the normal path, then trace the same request through a retry, cache miss, overloaded dependency, or partial failure. The second trace usually reveals the real design tradeoff.
+Pick one row, apply it to a case study, and state the requirement it protects, the failure it introduces, and the metric that would catch a bad choice.
 
 ## Purpose
 
@@ -32,11 +32,11 @@ Use this as fast revision after studying the detailed notes. It is intentionally
 
 | Concept | Interview Use |
 | --- | --- |
-| Cache-aside | Ask what problem it solves, what risk it adds, and how you would observe it in production. |
-| Write-through | Ask what problem it solves, what risk it adds, and how you would observe it in production. |
-| Invalidation | Ask what problem it solves, what risk it adds, and how you would observe it in production. |
-| Eviction | Ask what problem it solves, what risk it adds, and how you would observe it in production. |
-| Distributed cache | Ask what problem it solves, what risk it adds, and how you would observe it in production. |
+| Cache-aside | Use for read-heavy data with explicit miss, TTL, and invalidation behavior. |
+| Write-through | Use when cache and store should update together at the cost of write latency. |
+| Invalidation | Use to explain what event removes stale data and what happens if it is missed. |
+| Eviction | Use to discuss memory pressure, hot keys, and cache replacement policy. |
+| Distributed cache | Use for shared low-latency reads while naming partitioning, replication, and failure behavior. |
 
 ## Common Tradeoffs
 
@@ -70,6 +70,12 @@ mindmap
     Tradeoffs
 ```
 
+## Senior Review Questions
+
+- Which requirement makes this concept necessary?
+- What breaks first if the assumption behind it is wrong?
+- Which user-facing metric and internal saturation signal would validate the choice?
+
 ## Common Mistakes
 
 - Starting with tools before requirements.
@@ -83,7 +89,7 @@ Use this cheatsheet to review one case study. Mark every cache, queue, database,
 
 ## Interview Angle
 
-Use this topic to show judgment under constraints. Start from requirements, explain the mechanism, name the tradeoff, and state the metric or failure mode you would watch.
+Use this file to show judgment under constraints. Start from the user promise, make ownership explicit, choose the simplest viable design, and close with the risk and metric you would watch.
 
 ---
 ## Navigation

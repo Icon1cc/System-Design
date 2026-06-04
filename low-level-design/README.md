@@ -24,6 +24,14 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 - Cover failure handling, security, and observability.
 - Close with the first bottleneck and the metric that would reveal it.
 
+## Quality Bar
+
+A strong pass through this folder should satisfy these checks:
+
+- Every LLD answer should include classes that own behavior, not only data.
+- State invariants, state transitions, APIs, sequence flow, concurrency risk, and extension points.
+- Name focused tests for invalid states, duplicate commands, and boundary failures.
+
 ## Practice Exercise
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.

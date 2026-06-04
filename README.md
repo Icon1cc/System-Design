@@ -21,6 +21,7 @@ This repository is for learners who want to build system design fundamentals, en
 - [Case Study Path](#case-study-path)
 - [Mock Interview Path](#mock-interview-path)
 - [Mermaid Roadmap](#mermaid-roadmap)
+- [Repository Quality Standard](#repository-quality-standard)
 - [Folder Explanations](#folder-explanations)
 - [Root Reference Files](#root-reference-files)
 - [Progress Checklist](#progress-checklist)
@@ -124,6 +125,19 @@ flowchart LR
     Cases --> Mocks[Mock Interviews]
 ```
 
+## Repository Quality Standard
+
+Use every file as a design review, not as passive reading. A strong pass through a topic should answer these questions:
+
+- What user workflow or invariant does this concept protect?
+- What is the source of truth, and what data is derived or cacheable?
+- What changes at 10x traffic, 10x data, or a regional failure?
+- What can be stale, duplicated, delayed, denied, or safely degraded?
+- What metric, alert, trace, or audit event proves the design is healthy?
+- What tradeoff was accepted, and what signal would make you revisit it?
+
+For case studies and mocks, do not stop at a diagram. Cover requirements, estimates, APIs, data model, architecture, caching, scaling, reliability, observability, security, bottlenecks, tradeoffs, and follow-up questions.
+
 ## Folder Explanations
 
 | Folder | What It Covers | Best Use |
@@ -176,6 +190,8 @@ flowchart LR
 - [ ] Complete at least 10 case studies.
 - [ ] Complete at least 5 mock interviews.
 - [ ] Review cheatsheets and glossary before interviews.
+- [ ] For each completed case, write the first bottleneck, accepted tradeoff, and alert that would catch user pain.
+- [ ] Redo weak quizzes as scenarios, not only as multiple-choice recall.
 
 ## Repository Checks
 

@@ -24,6 +24,14 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 - Cover failure handling, security, and observability.
 - Close with the first bottleneck and the metric that would reveal it.
 
+## Quality Bar
+
+A strong pass through this folder should satisfy these checks:
+
+- Tie the topic to a concrete workflow before memorizing terms.
+- Explain ownership, tradeoff, failure behavior, and operational signal.
+- Use the mini exercises and common mistakes to pressure-test understanding.
+
 ## Practice Exercise
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
@@ -47,7 +55,7 @@ flowchart LR
 4. [OAuth JWT Sessions](04-oauth-jwt-sessions.md)
 5. [Encryption at REST and in Transit](05-encryption-at-rest-and-in-transit.md)
 6. [Secrets Management](06-secrets-management.md)
-7. [Ddos Protection](07-ddos-protection.md)
+7. [DDoS Protection](07-ddos-protection.md)
 8. [API Security](08-api-security.md)
 9. [Multi Tenant Security](09-multi-tenant-security.md)
 10. [Security Interview Patterns](10-security-interview-patterns.md)
@@ -60,7 +68,7 @@ flowchart LR
 - [OAuth JWT Sessions](04-oauth-jwt-sessions.md)
 - [Encryption at REST and in Transit](05-encryption-at-rest-and-in-transit.md)
 - [Secrets Management](06-secrets-management.md)
-- [Ddos Protection](07-ddos-protection.md)
+- [DDoS Protection](07-ddos-protection.md)
 - [API Security](08-api-security.md)
 - [Multi Tenant Security](09-multi-tenant-security.md)
 - [Security Interview Patterns](10-security-interview-patterns.md)

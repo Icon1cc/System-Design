@@ -24,6 +24,14 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 - Cover failure handling, security, and observability.
 - Close with the first bottleneck and the metric that would reveal it.
 
+## Quality Bar
+
+A strong pass through this folder should satisfy these checks:
+
+- Every diagram should show source of truth, derived state, async boundaries, and external dependencies when they matter.
+- Labels should name ownership rather than generic services.
+- The diagram must match APIs, data model, and failure behavior in the text.
+
 ## Practice Exercise
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.

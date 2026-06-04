@@ -2,19 +2,19 @@
 
 ## Intuition
 
-Google Search is easiest to understand by tracing one real workflow or decision. Ask what user promise is being protected, where state lives, and what would break first if the design were wrong.
+Use this case study as both an interview exercise and a production review. The useful question is whether the design protects a concrete user promise under scale, retries, stale data, partial failure, and abuse.
 
 ## Explanation
 
-This topic connects requirements, data flow, ownership, scale, failure handling, and operational signals. Treat each section as a way to justify a design decision instead of naming technology by habit.
+Work through the case from requirements to estimates, APIs, source-of-truth data, derived systems, architecture, bottlenecks, reliability, security, observability, and tradeoffs. Do not treat the diagram as complete until every critical component has an owner, failure behavior, and metric.
 
 ## Why It Matters
 
-This matters because system design interviews and production reviews both reward clear tradeoff reasoning. A useful answer explains what improves, what gets worse, and how the system will be measured after launch.
+Case studies matter because they force separate topics to interact. Strong answers make the first version simple, then justify each added cache, queue, index, replica, or region with a specific pressure point.
 
 ## Example
 
-Trace one request through the normal path, then trace the same request through a retry, cache miss, overloaded dependency, or partial failure. The second trace usually reveals the real design tradeoff.
+Trace the main workflow on the happy path, then trace it again through a duplicate request, stale cache, overloaded dependency, regional spike, or corrupted derived store. The second trace reveals the real design work.
 
 ## Problem Statement
 
@@ -49,6 +49,10 @@ Use numbers to shape the design:
 - Apply a 5x peak multiplier for traffic bursts.
 - Estimate the size of one stored record and one response payload.
 - Use the result to justify caches, partitions, queues, replicas, and retention limits.
+
+## Capacity Sanity Check
+
+Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
 ## API Design
 
@@ -87,7 +91,7 @@ flowchart LR
 
 ## Detailed Component Design
 
-The API gateway authenticates callers, applies rate limits, validates request shape, and forwards accepted work. The core service owns business rules and writes the source of truth. Background workers handle retries, fanout, aggregation, moderation, indexing, notification, or external provider calls depending on the workflow. Derived systems such as caches, search indexes, analytics stores, and recommendation stores should be rebuildable from durable records or event logs.
+Split the Google Search design into four surfaces: user-facing APIs, source-of-truth state, hot read paths, and asynchronous work. Name the exact owner of the primary workflow before adding caches, queues, indexes, analytics stores, or external providers. Treat every derived system as disposable unless you can explain its replay, rebuild, or backfill path.
 
 ## Database Choice
 
@@ -99,7 +103,7 @@ Cache hot queries and result pages with freshness controls. Define cache keys, T
 
 ## Scaling Strategy
 
-Shard index by term or document; parallel query fanout and ranking merge. Add read replicas, partitions, queues, and regional deployment only when the estimates or failure requirements justify them. Watch for tenant skew, celebrity users, regional spikes, and write amplification.
+Shard index by term or document; parallel query fanout and ranking merge. Scale the read path, write path, and background path independently. Choose partition keys from the access pattern, define queue depth and replay limits, and make multi-region serving a data-ownership decision rather than a checkbox. Watch for tenant skew, celebrity users, regional spikes, and write amplification.
 
 ## Reliability Strategy
 
@@ -135,6 +139,12 @@ The first bottleneck to watch is Index freshness, spam, and tail latency across 
 | Cache policy | Cache hot queries, snippets, and query plans. Invalidate by index version rather than trying to surgically purge every result. State what stale data means to the user. |
 | Security boundary | Respect robots directives, remove illegal content, defend against SEO spam, and protect user query privacy. |
 
+## Domain Deep Dive
+
+- Separate crawling, canonicalization, indexing, ranking, serving, ads, and freshness pipelines.
+- Treat the web index as derived from crawl data, with replay and partial rebuild paths.
+- Serve queries from highly optimized indexes while freshness, spam, and ranking changes flow asynchronously.
+
 ## Concrete Failure Scenarios
 
 - A slow shard should not hold the entire query hostage. Return partial results only if the product accepts freshness or completeness tradeoffs.
@@ -158,7 +168,7 @@ Term-sharded indexes simplify postings lookup but require fanout. Document-shard
 
 ## Interview Explanation Script
 
-"I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."
+"I will frame this as a Google Search design, clarify the user promise and scale, then choose APIs and a data model before adding infrastructure. I will separate source-of-truth state from derived systems, make retries idempotent, and call out the first bottleneck, failure mode, security boundary, observability signal, and tradeoff."
 
 ## Follow-Up Questions
 
@@ -170,7 +180,7 @@ Term-sharded indexes simplify postings lookup but require fanout. Document-shard
 
 ## Interview Angle
 
-Use this topic to show judgment under constraints. Start from requirements, explain the mechanism, name the tradeoff, and state the metric or failure mode you would watch.
+Use this file to show judgment under constraints. Start from the user promise, make ownership explicit, choose the simplest viable design, and close with the risk and metric you would watch.
 
 ## Common Mistakes
 

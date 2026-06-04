@@ -24,6 +24,14 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 - Cover failure handling, security, and observability.
 - Close with the first bottleneck and the metric that would reveal it.
 
+## Quality Bar
+
+A strong pass through this folder should satisfy these checks:
+
+- Every case should include concrete requirements, estimates, APIs, data model, architecture, scaling, reliability, observability, security, bottlenecks, tradeoffs, and follow-ups.
+- Reject generic boxes unless the text names ownership and rebuild behavior.
+- For highlighted systems, rehearse the domain-specific deep dive after the baseline design.
+
 ## Practice Exercise
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
@@ -65,14 +73,14 @@ flowchart LR
 5. [Image Hosting System](05-image-hosting-system.md)
 6. [Notification System](06-notification-system.md)
 7. [Chat System](07-chat-system.md)
-8. [Whatsapp Messenger](08-whatsapp-messenger.md)
+8. [WhatsApp Messenger](08-whatsapp-messenger.md)
 9. [Twitter X Feed](09-twitter-x-feed.md)
 10. [Facebook News Feed](10-facebook-news-feed.md)
 11. [Instagram](11-instagram.md)
-12. [Youtube](12-youtube.md)
+12. [YouTube](12-youtube.md)
 13. [Netflix](13-netflix.md)
 14. [Google Search](14-google-search.md)
-15. [Linkedin Feed](15-linkedin-feed.md)
+15. [LinkedIn Feed](15-linkedin-feed.md)
 16. [Uber Ride Sharing](16-uber-ride-sharing.md)
 17. [Airbnb Booking](17-airbnb-booking.md)
 18. [Payment System Stripe Style](18-payment-system-stripe-style.md)
@@ -98,14 +106,14 @@ flowchart LR
 - [Image Hosting System](05-image-hosting-system.md)
 - [Notification System](06-notification-system.md)
 - [Chat System](07-chat-system.md)
-- [Whatsapp Messenger](08-whatsapp-messenger.md)
+- [WhatsApp Messenger](08-whatsapp-messenger.md)
 - [Twitter X Feed](09-twitter-x-feed.md)
 - [Facebook News Feed](10-facebook-news-feed.md)
 - [Instagram](11-instagram.md)
-- [Youtube](12-youtube.md)
+- [YouTube](12-youtube.md)
 - [Netflix](13-netflix.md)
 - [Google Search](14-google-search.md)
-- [Linkedin Feed](15-linkedin-feed.md)
+- [LinkedIn Feed](15-linkedin-feed.md)
 - [Uber Ride Sharing](16-uber-ride-sharing.md)
 - [Airbnb Booking](17-airbnb-booking.md)
 - [Payment System Stripe Style](18-payment-system-stripe-style.md)

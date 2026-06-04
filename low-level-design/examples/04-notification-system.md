@@ -2,19 +2,19 @@
 
 ## Intuition
 
-Notification System is easiest to understand by tracing one real workflow or decision. Ask what user promise is being protected, where state lives, and what would break first if the design were wrong.
+Use this LLD example to practice assigning behavior to the right objects while keeping persistence and external systems behind interfaces.
 
 ## Explanation
 
-This topic connects requirements, data flow, ownership, scale, failure handling, and operational signals. Treat each section as a way to justify a design decision instead of naming technology by habit.
+A strong low-level design names entities, invariants, APIs, sequence flow, concurrency risk, extension points, and tests. Class lists are not enough.
 
 ## Why It Matters
 
-This matters because system design interviews and production reviews both reward clear tradeoff reasoning. A useful answer explains what improves, what gets worse, and how the system will be measured after launch.
+LLD examples matter because they reveal whether a design can change safely without scattering rules across controllers, repositories, or utility classes.
 
 ## Example
 
-Trace one request through the normal path, then trace the same request through a retry, cache miss, overloaded dependency, or partial failure. The second trace usually reveals the real design tradeoff.
+Trace one command through validation, domain behavior, persistence, events, and error handling. Then add one requirement and identify the smallest boundary that should change.
 
 ## Requirements
 
@@ -116,6 +116,15 @@ sequenceDiagram
 - Keep persistence and provider integrations outside domain objects.
 - Add events for workflows that need notifications, audit logs, or async processing.
 - Add tests for invalid states, not only the happy path.
+
+## Edge Cases and Tests
+
+| Risk | Test or design response |
+|---|---|
+| Duplicate command | Make the service idempotent or reject the second command with a clear domain error. |
+| Invalid transition | Keep state transitions inside domain methods and test forbidden moves. |
+| Concurrent update | Use a lock, version check, or transaction boundary where the invariant is enforced. |
+| External dependency failure | Keep provider calls behind interfaces and test timeout, retry, and compensation behavior. |
 
 ## Common Mistakes
 

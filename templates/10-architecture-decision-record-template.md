@@ -2,19 +2,19 @@
 
 ## Intuition
 
-Architecture Decision Record Template is easiest to understand by tracing one real workflow or decision. Ask what user promise is being protected, where state lives, and what would break first if the design were wrong.
+Use this template as a reusable thinking scaffold, not as text to paste into an answer. Every blank should become a concrete assumption, number, API, invariant, or tradeoff.
 
 ## Explanation
 
-This topic connects requirements, data flow, ownership, scale, failure handling, and operational signals. Treat each section as a way to justify a design decision instead of naming technology by habit.
+Templates help when they preserve order: requirements before components, data ownership before storage choices, and failure behavior before final polish.
 
 ## Why It Matters
 
-This matters because system design interviews and production reviews both reward clear tradeoff reasoning. A useful answer explains what improves, what gets worse, and how the system will be measured after launch.
+Templates matter because they reduce omissions, but they become harmful when they hide weak assumptions or produce generic diagrams.
 
 ## Example
 
-Trace one request through the normal path, then trace the same request through a retry, cache miss, overloaded dependency, or partial failure. The second trace usually reveals the real design tradeoff.
+Fill the template for one familiar product, then delete any section that does not change a decision and strengthen the sections that reveal risk.
 
 ## When to Use This Template
 
@@ -22,38 +22,38 @@ Use this template when you need a repeatable structure for architecture thinking
 
 ## Context
 
-- Problem:
-- Users:
-- Primary workflow:
-- Out of scope:
-- Existing constraints:
+- Problem: describe the user-facing workflow and outcome.
+- Users: name primary actors and their most important action.
+- Primary workflow: write the happy path in one sentence.
+- Out of scope: list features intentionally deferred.
+- Existing constraints: note latency, compliance, data, team, or platform limits.
 
 ## Requirements
 
 ### Functional Requirements
 
-- Requirement 1:
-- Requirement 2:
-- Requirement 3:
+- Requirement 1: concrete behavior the system must provide.
+- Requirement 2: second required behavior or workflow.
+- Requirement 3: third required behavior or workflow.
 
 ### Non-Functional Requirements
 
-- Availability:
-- Latency:
-- Throughput:
-- Durability:
-- Security:
-- Cost:
+- Availability: target and degraded-mode expectation.
+- Latency: p95 or p99 target for the critical path.
+- Throughput: average and peak request or job rate.
+- Durability: acknowledged data loss tolerance and recovery target.
+- Security: auth, authorization, privacy, abuse, and audit constraints.
+- Cost: budget driver and expected optimization lever.
 
 ## Capacity Estimation
 
-- Daily active users:
-- Requests per user per day:
-- Read/write ratio:
-- Peak multiplier:
-- Average payload size:
-- Storage growth per day:
-- Retention:
+- Daily active users: assumed user count and active ratio.
+- Requests per user per day: reads, writes, and burst behavior.
+- Read/write ratio: dominant path and design implication.
+- Peak multiplier: expected burst over average traffic.
+- Average payload size: request, response, and stored record sizes.
+- Storage growth per day: raw and replicated growth.
+- Retention: deletion, archival, and compliance period.
 
 ## API and Data Model
 
@@ -65,10 +65,10 @@ GET /v1/resources?cursor={cursor}&limit={limit}
 
 Entities:
 
-- Entity:
-- Important fields:
-- Indexes:
-- Ownership:
+- Entity: domain object that owns important state.
+- Important fields: identifiers, status, owner, timestamps, and invariants.
+- Indexes: access-pattern driven primary and secondary indexes.
+- Ownership: service or team responsible for correctness.
 
 ## Architecture Diagram
 
@@ -93,19 +93,25 @@ flowchart LR
 
 ## Failure Handling
 
-- Timeout policy:
-- Retry policy:
-- Idempotency strategy:
-- Degradation behavior:
-- Recovery process:
+- Timeout policy: per-dependency deadline and user-visible behavior.
+- Retry policy: bounded retries with backoff, jitter, and idempotency.
+- Idempotency strategy: key, storage, result replay, and expiry.
+- Degradation behavior: optional features to disable before core workflow fails.
+- Recovery process: replay, rebuild, backfill, failover, or manual repair path.
 
 ## Observability
 
-- Metrics:
-- Logs:
-- Traces:
-- Alerts:
-- Dashboards:
+- Metrics: user-impact, saturation, correctness, and cost signals.
+- Logs: structured events with correlation IDs and safe fields.
+- Traces: critical path spans across services and async boundaries.
+- Alerts: actionable user-impact or error-budget signals.
+- Dashboards: views for traffic, errors, latency, saturation, and business health.
+
+## Template Quality Checks
+
+- Every filled field should change a design decision or clarify a constraint.
+- Replace generic service and database labels with ownership-specific names.
+- Keep source-of-truth state, derived state, async work, and failure behavior explicit.
 
 ## Final Summary
 
@@ -113,7 +119,7 @@ Write a short paragraph explaining the design, the main tradeoff, and the first 
 
 ## Interview Angle
 
-Use this topic to show judgment under constraints. Start from requirements, explain the mechanism, name the tradeoff, and state the metric or failure mode you would watch.
+Use this file to show judgment under constraints. Start from the user promise, make ownership explicit, choose the simplest viable design, and close with the risk and metric you would watch.
 
 ## Common Mistakes
 
@@ -124,7 +130,7 @@ Use this topic to show judgment under constraints. Start from requirements, expl
 
 ## Mini Exercise
 
-Write a five-minute answer for this topic. Include the user workflow, one data model choice, one failure mode, one tradeoff, and one metric.
+Write a five-minute answer using this file. Include the user workflow, source of truth, one boundary decision, one failure mode, one tradeoff, and one metric.
 
 ---
 ## Navigation

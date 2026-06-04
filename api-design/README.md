@@ -24,6 +24,14 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 - Cover failure handling, security, and observability.
 - Close with the first bottleneck and the metric that would reveal it.
 
+## Quality Bar
+
+A strong pass through this folder should satisfy these checks:
+
+- Tie the topic to a concrete workflow before memorizing terms.
+- Explain ownership, tradeoff, failure behavior, and operational signal.
+- Use the mini exercises and common mistakes to pressure-test understanding.
+
 ## Practice Exercise
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
@@ -43,7 +51,7 @@ flowchart LR
 
 1. [API Design Basics](01-api-design-basics.md)
 2. [REST API Design](02-rest-api-design.md)
-3. [Graphql API Design](03-graphql-api-design.md)
+3. [GraphQL API Design](03-graphql-api-design.md)
 4. [gRPC API Design](04-grpc-api-design.md)
 5. [API Versioning](05-api-versioning.md)
 6. [Pagination Filtering Sorting](06-pagination-filtering-sorting.md)
@@ -56,7 +64,7 @@ flowchart LR
 
 - [API Design Basics](01-api-design-basics.md)
 - [REST API Design](02-rest-api-design.md)
-- [Graphql API Design](03-graphql-api-design.md)
+- [GraphQL API Design](03-graphql-api-design.md)
 - [gRPC API Design](04-grpc-api-design.md)
 - [API Versioning](05-api-versioning.md)
 - [Pagination Filtering Sorting](06-pagination-filtering-sorting.md)

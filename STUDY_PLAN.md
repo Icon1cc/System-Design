@@ -2,6 +2,18 @@
 
 Use these plans to turn the repository into a schedule. Each week includes topics, files, exercises, a case study, and a mock interview task.
 
+## Weekly Definition of Done
+
+Each week is complete only when you can do all of the following without notes:
+
+- Explain the main workflow, source of truth, and first bottleneck for the assigned case study.
+- State which estimate changed the design and which estimate did not matter.
+- Draw the read path, write path, async path, and failure path.
+- Name one stale-data risk, one duplicate-work risk, one security boundary, and one observability signal.
+- Summarize the accepted tradeoff in three sentences.
+
+Use the mock interview task to test communication under time pressure. Use the case study to test technical depth.
+
 ## 8-Week Aggressive Plan
 
 ### Week 1
@@ -78,7 +90,7 @@ Use these plans to turn the repository into a schedule. Each week includes topic
 
 ### Week 7
 
-**Topics:** Eventual Consistency and Kafka Style Architecture.
+**Topics:** Eventual Consistency and Kafka-Style Architecture.
 
 **Files:** [distributed-systems/07-eventual-consistency.md](distributed-systems/07-eventual-consistency.md) and [messaging-streaming/05-kafka-style-architecture.md](messaging-streaming/05-kafka-style-architecture.md).
 
@@ -90,7 +102,7 @@ Use these plans to turn the repository into a schedule. Each week includes topic
 
 ### Week 8
 
-**Topics:** Kafka Style Architecture and Retries Timeouts Circuit Breakers.
+**Topics:** Kafka-Style Architecture and Retries Timeouts Circuit Breakers.
 
 **Files:** [messaging-streaming/05-kafka-style-architecture.md](messaging-streaming/05-kafka-style-architecture.md) and [reliability/04-retries-timeouts-circuit-breakers.md](reliability/04-retries-timeouts-circuit-breakers.md).
 
@@ -177,7 +189,7 @@ Use these plans to turn the repository into a schedule. Each week includes topic
 
 ### Week 7
 
-**Topics:** Eventual Consistency and Kafka Style Architecture.
+**Topics:** Eventual Consistency and Kafka-Style Architecture.
 
 **Files:** [distributed-systems/07-eventual-consistency.md](distributed-systems/07-eventual-consistency.md) and [messaging-streaming/05-kafka-style-architecture.md](messaging-streaming/05-kafka-style-architecture.md).
 
@@ -189,7 +201,7 @@ Use these plans to turn the repository into a schedule. Each week includes topic
 
 ### Week 8
 
-**Topics:** Kafka Style Architecture and Retries Timeouts Circuit Breakers.
+**Topics:** Kafka-Style Architecture and Retries Timeouts Circuit Breakers.
 
 **Files:** [messaging-streaming/05-kafka-style-architecture.md](messaging-streaming/05-kafka-style-architecture.md) and [reliability/04-retries-timeouts-circuit-breakers.md](reliability/04-retries-timeouts-circuit-breakers.md).
 
@@ -423,7 +435,7 @@ Use these plans to turn the repository into a schedule. Each week includes topic
 
 ### Week 7
 
-**Topics:** Eventual Consistency and Kafka Style Architecture.
+**Topics:** Eventual Consistency and Kafka-Style Architecture.
 
 **Files:** [distributed-systems/07-eventual-consistency.md](distributed-systems/07-eventual-consistency.md) and [messaging-streaming/05-kafka-style-architecture.md](messaging-streaming/05-kafka-style-architecture.md).
 
@@ -435,7 +447,7 @@ Use these plans to turn the repository into a schedule. Each week includes topic
 
 ### Week 8
 
-**Topics:** Kafka Style Architecture and Retries Timeouts Circuit Breakers.
+**Topics:** Kafka-Style Architecture and Retries Timeouts Circuit Breakers.
 
 **Files:** [messaging-streaming/05-kafka-style-architecture.md](messaging-streaming/05-kafka-style-architecture.md) and [reliability/04-retries-timeouts-circuit-breakers.md](reliability/04-retries-timeouts-circuit-breakers.md).
 

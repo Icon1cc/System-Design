@@ -24,6 +24,14 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 - Cover failure handling, security, and observability.
 - Close with the first bottleneck and the metric that would reveal it.
 
+## Quality Bar
+
+A strong pass through this folder should satisfy these checks:
+
+- Every mock should be practiced with a timer and scored against the rubric.
+- After each round, rewrite the weakest section instead of only rereading the solution.
+- Track missed follow-ups, skipped estimates, vague APIs, missing failure modes, and weak summaries.
+
 ## Practice Exercise
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
@@ -44,7 +52,7 @@ flowchart LR
 1. [URL Shortener Mock](01-url-shortener-mock.md)
 2. [Chat System Mock](02-chat-system-mock.md)
 3. [News Feed Mock](03-news-feed-mock.md)
-4. [Youtube Mock](04-youtube-mock.md)
+4. [YouTube Mock](04-youtube-mock.md)
 5. [Netflix Mock](05-netflix-mock.md)
 6. [Google Search Mock](06-google-search-mock.md)
 7. [Uber Mock](07-uber-mock.md)
@@ -59,7 +67,7 @@ flowchart LR
 - [URL Shortener Mock](01-url-shortener-mock.md)
 - [Chat System Mock](02-chat-system-mock.md)
 - [News Feed Mock](03-news-feed-mock.md)
-- [Youtube Mock](04-youtube-mock.md)
+- [YouTube Mock](04-youtube-mock.md)
 - [Netflix Mock](05-netflix-mock.md)
 - [Google Search Mock](06-google-search-mock.md)
 - [Uber Mock](07-uber-mock.md)

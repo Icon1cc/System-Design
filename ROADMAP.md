@@ -2,6 +2,19 @@
 
 This learning path provides a structured sequence from introductory concepts to interview preparation and practical architecture discussion. Each phase has a goal, concepts, files to read, exercises, and expected outcome.
 
+## Phase Quality Gate
+
+Do not mark a phase complete only because the files were read. For each phase, write a short design note that includes:
+
+- The primary workflow or invariant the topic protects.
+- The source of truth and any derived state.
+- The first bottleneck at 10x scale.
+- One partial failure and one mitigation.
+- One security or abuse concern.
+- One metric or alert that proves user impact.
+
+If any bullet is vague, revisit the linked files before moving forward.
+
 ## 0. How to think about system design
 
 **Goal:** Build mental models for requirements, users, constraints, and tradeoffs.

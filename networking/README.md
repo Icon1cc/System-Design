@@ -24,6 +24,14 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 - Cover failure handling, security, and observability.
 - Close with the first bottleneck and the metric that would reveal it.
 
+## Quality Bar
+
+A strong pass through this folder should satisfy these checks:
+
+- Tie the topic to a concrete workflow before memorizing terms.
+- Explain ownership, tradeoff, failure behavior, and operational signal.
+- Use the mini exercises and common mistakes to pressure-test understanding.
+
 ## Practice Exercise
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
@@ -48,28 +56,28 @@ flowchart LR
 ## Recommended Reading Order
 
 1. [Networking Basics](01-networking-basics.md)
-2. [Ip DNS Tcp Udp](02-ip-dns-tcp-udp.md)
-3. [HTTP Https](03-http-https.md)
-4. [Http1 Http2 Http3](04-http1-http2-http3.md)
+2. [IP DNS TCP UDP](02-ip-dns-tcp-udp.md)
+3. [HTTP HTTPS](03-http-https.md)
+4. [HTTP/1 HTTP/2 HTTP/3](04-http1-http2-http3.md)
 5. [TLS and SSL](05-tls-and-ssl.md)
-6. [Websockets](06-websockets.md)
+6. [WebSockets](06-websockets.md)
 7. [gRPC](07-grpc.md)
-8. [REST vs Graphql vs gRPC](08-rest-vs-graphql-vs-grpc.md)
+8. [REST vs GraphQL vs gRPC](08-rest-vs-graphql-vs-grpc.md)
 9. [Proxies Forward and Reverse](09-proxies-forward-and-reverse.md)
-10. [Cdns](10-cdns.md)
+10. [CDNs](10-cdns.md)
 
 ## Files
 
 - [Networking Basics](01-networking-basics.md)
-- [Ip DNS Tcp Udp](02-ip-dns-tcp-udp.md)
-- [HTTP Https](03-http-https.md)
-- [Http1 Http2 Http3](04-http1-http2-http3.md)
+- [IP DNS TCP UDP](02-ip-dns-tcp-udp.md)
+- [HTTP HTTPS](03-http-https.md)
+- [HTTP/1 HTTP/2 HTTP/3](04-http1-http2-http3.md)
 - [TLS and SSL](05-tls-and-ssl.md)
-- [Websockets](06-websockets.md)
+- [WebSockets](06-websockets.md)
 - [gRPC](07-grpc.md)
-- [REST vs Graphql vs gRPC](08-rest-vs-graphql-vs-grpc.md)
+- [REST vs GraphQL vs gRPC](08-rest-vs-graphql-vs-grpc.md)
 - [Proxies Forward and Reverse](09-proxies-forward-and-reverse.md)
-- [Cdns](10-cdns.md)
+- [CDNs](10-cdns.md)
 
 ## Back to Root
 

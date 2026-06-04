@@ -36,6 +36,19 @@ Weak candidates memorize diagrams, skip requirements, overcomplicate early, avoi
 | Operations | Names metrics, alerts, logs, traces, dashboards, rollout, and incident response. | Adds "monitoring" as a final checkbox. |
 | Tradeoffs | Chooses an option and states what gets worse. | Lists pros and cons without a decision. |
 
+## Senior Calibration
+
+A senior-level answer should make risk visible before the interviewer has to ask for it:
+
+- Identify the invariant that must never be violated.
+- Separate source-of-truth writes from rebuildable caches, indexes, recommendations, and analytics.
+- Explain what degrades first when a dependency is slow or unavailable.
+- Use estimates to justify only the components that change the design.
+- Name the security boundary and the audit event for sensitive actions.
+- Close with the first bottleneck, the alert that fires, and the tradeoff you accepted.
+
+When the interviewer changes the prompt, update the requirement, then update the architecture. Do not keep defending a design whose original assumptions no longer hold.
+
 ## Seven-Minute Answer Drill
 
 1. Spend one minute on scope: users, primary workflow, and out-of-scope features.

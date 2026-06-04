@@ -2,19 +2,19 @@
 
 ## Intuition
 
-Payment System Mock Interview is easiest to understand by tracing one real workflow or decision. Ask what user promise is being protected, where state lives, and what would break first if the design were wrong.
+Use this mock to practice time-boxed communication under interviewer pressure. The goal is a clear decision path, not a memorized diagram.
 
 ## Explanation
 
-This topic connects requirements, data flow, ownership, scale, failure handling, and operational signals. Treat each section as a way to justify a design decision instead of naming technology by habit.
+Treat each section as an interview control surface: clarify scope, estimate only decision-changing numbers, define APIs and data ownership, draw paths, then deep dive into failure, security, observability, and tradeoffs.
 
 ## Why It Matters
 
-This matters because system design interviews and production reviews both reward clear tradeoff reasoning. A useful answer explains what improves, what gets worse, and how the system will be measured after launch.
+Mock interviews matter because good content can still fail if the candidate cannot drive the conversation, adapt to follow-ups, or summarize tradeoffs under time pressure.
 
 ## Example
 
-Trace one request through the normal path, then trace the same request through a retry, cache miss, overloaded dependency, or partial failure. The second trace usually reveals the real design tradeoff.
+Run the prompt once slowly for correctness, then again with a 45-minute timer. Compare where you lost structure, skipped an invariant, or added a component without a requirement.
 
 ## Round Format
 
@@ -87,6 +87,15 @@ flowchart LR
 - How would you test correctness before launch?
 - Which metric would page the on-call engineer?
 
+## Senior Follow-Up Calibration
+
+| Follow-up type | What a strong answer should do |
+|---|---|
+| 10x traffic | Identify the first saturated resource and the smallest scaling change. |
+| Multi-region | Separate data ownership, replication lag, routing, and failover behavior. |
+| Partial failure | State degradation, retry limits, idempotency, and the alert that fires first. |
+| Security or abuse | Name the trust boundary, authorization check, rate limit, audit event, and fail-closed path. |
+
 ## Self-Review Checklist
 
 - Did I state assumptions before designing?
@@ -97,7 +106,7 @@ flowchart LR
 
 ## Interview Angle
 
-Use this topic to show judgment under constraints. Start from requirements, explain the mechanism, name the tradeoff, and state the metric or failure mode you would watch.
+Use this file to show judgment under constraints. Start from the user promise, make ownership explicit, choose the simplest viable design, and close with the risk and metric you would watch.
 
 ## Common Mistakes
 
@@ -108,7 +117,7 @@ Use this topic to show judgment under constraints. Start from requirements, expl
 
 ## Mini Exercise
 
-Write a five-minute answer for this topic. Include the user workflow, one data model choice, one failure mode, one tradeoff, and one metric.
+Write a five-minute answer using this file. Include the user workflow, source of truth, one boundary decision, one failure mode, one tradeoff, and one metric.
 
 ---
 ## Navigation
