@@ -1,0 +1,80 @@
+# API Design Quiz
+
+## How to Use This Quiz
+
+Answer the questions without looking at notes, then read the explanations. If you miss more than three questions, revisit the matching learning folder before moving on.
+
+## Questions
+
+1. In api design, what is the safest first step before choosing a technology?
+   A. Pick the most popular tool
+   B. Clarify requirements and access patterns
+   C. Add every component from a large architecture
+   D. Optimize for the rarest edge case
+2. In api design, what is the safest first step before choosing a technology?
+   A. Pick the most popular tool
+   B. Clarify requirements and access patterns
+   C. Add every component from a large architecture
+   D. Optimize for the rarest edge case
+3. In api design, what is the safest first step before choosing a technology?
+   A. Pick the most popular tool
+   B. Clarify requirements and access patterns
+   C. Add every component from a large architecture
+   D. Optimize for the rarest edge case
+4. In api design, what is the safest first step before choosing a technology?
+   A. Pick the most popular tool
+   B. Clarify requirements and access patterns
+   C. Add every component from a large architecture
+   D. Optimize for the rarest edge case
+5. In api design, what is the safest first step before choosing a technology?
+   A. Pick the most popular tool
+   B. Clarify requirements and access patterns
+   C. Add every component from a large architecture
+   D. Optimize for the rarest edge case
+6. In api design, what is the safest first step before choosing a technology?
+   A. Pick the most popular tool
+   B. Clarify requirements and access patterns
+   C. Add every component from a large architecture
+   D. Optimize for the rarest edge case
+7. In api design, what is the safest first step before choosing a technology?
+   A. Pick the most popular tool
+   B. Clarify requirements and access patterns
+   C. Add every component from a large architecture
+   D. Optimize for the rarest edge case
+8. In api design, what is the safest first step before choosing a technology?
+   A. Pick the most popular tool
+   B. Clarify requirements and access patterns
+   C. Add every component from a large architecture
+   D. Optimize for the rarest edge case
+9. In api design, what is the safest first step before choosing a technology?
+   A. Pick the most popular tool
+   B. Clarify requirements and access patterns
+   C. Add every component from a large architecture
+   D. Optimize for the rarest edge case
+10. In api design, what is the safest first step before choosing a technology?
+   A. Pick the most popular tool
+   B. Clarify requirements and access patterns
+   C. Add every component from a large architecture
+   D. Optimize for the rarest edge case
+
+## Answer Key and Explanations
+
+1. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
+2. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
+3. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
+4. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
+5. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
+6. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
+7. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
+8. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
+9. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
+10. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
+
+## Mini Exercise
+
+Write one original question about api design and explain the answer in your own words. The goal is to test reasoning, not memorization.
+
+---
+## Navigation
+
+[⬅ Previous](02-networking-quiz.md) | [🏠 Home](../README.md) | [➡ Next](04-databases-quiz.md)
