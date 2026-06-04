@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](14-configuration-management.md) | [🏠 Home](../README.md) | [➡ Next](../messaging-streaming/01-queues-vs-streams.md)
+[⬅ Previous](14-configuration-management.md) | [🏠 Home](../README.md) | [➡ Next](../messaging-streaming/README.md)

@@ -126,6 +126,7 @@ The first bottleneck to watch is Fraud detection, deduplication, and billing cor
 ## Mini Exercise
 
 Change one constraint: 10x traffic, strict multi-region availability, or strong consistency for the main write. Explain exactly which component changes first and which tradeoff becomes worse.
+
 ---
 ## Navigation
 

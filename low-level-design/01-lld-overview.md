@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](../high-level-design/12-how-to-present-hld-in-interviews.md) | [🏠 Home](../README.md) | [➡ Next](02-object-oriented-design-basics.md)
+[⬅ Previous](README.md) | [🏠 Home](../README.md) | [➡ Next](02-object-oriented-design-basics.md)

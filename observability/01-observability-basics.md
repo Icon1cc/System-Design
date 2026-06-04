@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](../reliability/10-reliability-interview-patterns.md) | [🏠 Home](../README.md) | [➡ Next](02-logging.md)
+[⬅ Previous](README.md) | [🏠 Home](../README.md) | [➡ Next](02-logging.md)

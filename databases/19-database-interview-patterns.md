@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](18-database-selection-guide.md) | [🏠 Home](../README.md) | [➡ Next](../caching/01-what-is-caching.md)
+[⬅ Previous](18-database-selection-guide.md) | [🏠 Home](../README.md) | [➡ Next](../caching/README.md)

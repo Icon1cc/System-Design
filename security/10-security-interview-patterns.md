@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](09-multi-tenant-security.md) | [🏠 Home](../README.md) | [➡ Next](../performance/01-performance-basics.md)
+[⬅ Previous](09-multi-tenant-security.md) | [🏠 Home](../README.md) | [➡ Next](../performance/README.md)

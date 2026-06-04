@@ -73,6 +73,7 @@ Answer without looking at notes. Then read every explanation, including the ques
 ## Mini Exercise
 
 Write one additional question about lld that tests tradeoff reasoning. Include the answer and explain why the tempting wrong answer is wrong.
+
 ---
 ## Navigation
 

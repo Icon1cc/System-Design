@@ -109,6 +109,7 @@ Explain entities first, then invariants, then class relationships, then one sequ
 ## Mini Exercise
 
 Add one requirement to this design and identify the smallest class or interface that should change. If many unrelated classes must change, the boundary is too weak.
+
 ---
 ## Navigation
 

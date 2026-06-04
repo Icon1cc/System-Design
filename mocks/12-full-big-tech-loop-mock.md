@@ -78,7 +78,8 @@ flowchart LR
 - Did I explain stale data, duplicate work, and retries?
 - Did I cover security and observability without waiting for a prompt?
 - Did I close with a concise tradeoff summary?
+
 ---
 ## Navigation
 
-[⬅ Previous](11-llm-agent-platform-mock.md) | [🏠 Home](../README.md) | [➡ Next](../quizzes/01-fundamentals-quiz.md)
+[⬅ Previous](11-llm-agent-platform-mock.md) | [🏠 Home](../README.md) | [➡ Next](../quizzes/README.md)

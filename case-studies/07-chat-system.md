@@ -125,6 +125,7 @@ The first bottleneck to watch is Large groups, offline delivery, and ordering gu
 ## Mini Exercise
 
 Change one constraint: 10x traffic, strict multi-region availability, or strong consistency for the main write. Explain exactly which component changes first and which tradeoff becomes worse.
+
 ---
 ## Navigation
 

@@ -103,7 +103,8 @@ Explain entities first, then invariants, then class relationships, then one sequ
 ## Mini Exercise
 
 Add one requirement to this design and identify the smallest class or interface that should change. If many unrelated classes must change, the boundary is too weak.
+
 ---
 ## Navigation
 
-[⬅ Previous](07-cache-design.md) | [🏠 Home](../../README.md) | [➡ Next](../../case-studies/01-url-shortener.md)
+[⬅ Previous](07-cache-design.md) | [🏠 Home](../../README.md) | [➡ Next](../../ai-system-design/README.md)

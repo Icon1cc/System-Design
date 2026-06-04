@@ -1,6 +1,6 @@
-# System Design Roadmap
+# Learning Path
 
-This roadmap is the main path from absolute beginner to interview-ready system designer. Each phase has a goal, concepts, files to read, exercises, and expected outcome.
+This learning path provides a structured sequence from introductory concepts to interview preparation and practical architecture discussion. Each phase has a goal, concepts, files to read, exercises, and expected outcome.
 
 ## 0. How to think about system design
 

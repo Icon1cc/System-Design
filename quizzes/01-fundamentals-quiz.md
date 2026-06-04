@@ -73,7 +73,8 @@ Answer without looking at notes. Then read every explanation, including the ques
 ## Mini Exercise
 
 Write one additional question about fundamentals that tests tradeoff reasoning. Include the answer and explain why the tempting wrong answer is wrong.
+
 ---
 ## Navigation
 
-[⬅ Previous](../mocks/12-full-big-tech-loop-mock.md) | [🏠 Home](../README.md) | [➡ Next](02-networking-quiz.md)
+[⬅ Previous](README.md) | [🏠 Home](../README.md) | [➡ Next](02-networking-quiz.md)

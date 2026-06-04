@@ -78,7 +78,8 @@ flowchart LR
 - Did I explain stale data, duplicate work, and retries?
 - Did I cover security and observability without waiting for a prompt?
 - Did I close with a concise tradeoff summary?
+
 ---
 ## Navigation
 
-[⬅ Previous](../interview-prep/15-final-revision-checklist.md) | [🏠 Home](../README.md) | [➡ Next](02-chat-system-mock.md)
+[⬅ Previous](README.md) | [🏠 Home](../README.md) | [➡ Next](02-chat-system-mock.md)

@@ -1,139 +1,90 @@
-# System Design Bible
+# System Design
 
 ## Purpose
 
-System Design Bible is a complete offline-first study repository for learning system design from first principles. It starts with basics such as clients, servers, latency, APIs, and databases, then builds toward distributed systems, reliability, observability, cloud infrastructure, high-level design, low-level design, AI system design, and big-tech interview practice.
+This repository is a structured learning path for system design, distributed systems, and practical architecture discussions. It is intended for personal study and interview preparation.
 
-The goal is to make you interview-ready for Google, Meta, Amazon, Netflix, YouTube, LinkedIn, Uber, Airbnb, Stripe, Databricks, OpenAI-style AI companies, Anthropic-style AI companies, Mistral-style AI companies, and other large-scale product and infrastructure teams.
+The material starts with fundamentals and builds toward networking, APIs, databases, caching, scalability, distributed systems, reliability, observability, security, performance, cloud infrastructure, high-level design, low-level design, AI system design, case studies, and mock interviews.
 
 ## Who This Is For
 
-This repository assumes you know almost nothing about system design. It is useful for students, backend engineers, frontend engineers moving into full-stack architecture, ML engineers preparing for AI system design, and experienced engineers who want a structured revision path.
+Use this repository if you want a professional engineering knowledge base for architecture learning, interview practice, and long-term reference. It assumes beginner-level familiarity with system design and introduces concepts from first principles.
 
 ## Start Here
 
-Begin with [What Is System Design?](fundamentals/01-what-is-system-design.md). Read in numeric order unless you are following one of the focused tracks below.
+Begin with [What Is System Design?](fundamentals/01-what-is-system-design.md), then follow the folders in the recommended order below.
 
 ## How to Use This Repository
 
-1. Read the fundamentals before case studies.
-2. After each folder, complete the matching quiz.
-3. Use cheatsheets only after studying the full notes.
-4. Practice case studies out loud, not only by reading.
-5. Use mocks to simulate time pressure.
-6. Run `python3 tools/check_links.py` after editing links.
-7. Run `python3 tools/generate_repo_index.py` after adding Markdown files.
+1. Read the learning files in numeric order.
+2. Use each folder `README.md` as a local table of contents.
+3. Complete the matching quizzes after each topic area.
+4. Practice case studies out loud with a timer.
+5. Use mock interviews for interview preparation.
+6. Use cheatsheets and templates for review.
 
-## 8-Week Fast Track
+## Study Tracks
 
-- Week 1: fundamentals, networking, APIs.
-- Week 2: databases and caching.
-- Week 3: scalability and distributed systems.
-- Week 4: messaging, storage, reliability.
-- Week 5: observability, security, performance, cloud.
-- Week 6: high-level design and low-level design.
-- Week 7: AI system design and 10 case studies.
-- Week 8: 12 mocks, final revision checklist, and weak-area quizzes.
+| Track | Use When | Suggested Flow |
+| --- | --- | --- |
+| Learning Path | You are starting from basics | Fundamentals through AI system design in order |
+| Study Plan | You want a weekly schedule | Use [STUDY_PLAN.md](STUDY_PLAN.md) |
+| Interview Preparation | You are close to interviews | Use [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md), `interview-prep/`, `case-studies/`, and `mocks/` |
+| Case Studies | You learn best from examples | Read [CASE_STUDIES.md](CASE_STUDIES.md), then compare with topic notes |
+| Reference Material | You are reviewing known topics | Use `cheatsheets/`, `templates/`, and [GLOSSARY.md](GLOSSARY.md) |
 
-## 16-Week Deep Track
-
-- Weeks 1-2: fundamentals, internet, networking, protocols.
-- Weeks 3-4: API design, databases, indexes, transactions, consistency.
-- Weeks 5-6: caching, scalability, load balancing, capacity planning.
-- Weeks 7-8: distributed systems, messaging, streaming, storage systems.
-- Weeks 9-10: reliability, observability, security, performance.
-- Weeks 11-12: cloud infrastructure, HLD framework, LLD framework.
-- Weeks 13-14: all 30 case studies.
-- Week 15: AI system design and advanced follow-ups.
-- Week 16: mocks, quizzes, cheatsheets, and final interview script practice.
-
-## 4-Week Interview Revision Track
-
-- Week 1: review [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md), fundamentals, databases, caching, and scalability cheatsheets.
-- Week 2: complete 10 classic case studies and 5 quizzes.
-- Week 3: complete HLD, LLD, AI system design, and tradeoff practice.
-- Week 4: complete all 12 mocks and the final revision checklist.
-
-## Case-Study-First Track
-
-If you already know the basics, read [CASE_STUDIES.md](CASE_STUDIES.md), choose one case study per day, then use the learning folders to fill gaps. After each design, ask: what is the source of truth, what is cached, what is asynchronous, what fails first, and what metric proves the design works?
-
-## Mock-Interview Track
-
-Start with [MOCK_INTERVIEWS.md](MOCK_INTERVIEWS.md). For each mock, spend 45 minutes designing, 10 minutes scoring yourself, and 15 minutes rewriting the weakest part. Repeat the same mock after one week to measure improvement.
-
-## Mermaid Learning Roadmap
+## Learning Roadmap
 
 ```mermaid
 flowchart LR
-    Basics --> Networking --> APIs --> Databases --> Caching --> Scalability --> DistributedSystems["Distributed Systems"] --> Messaging --> Storage --> Reliability --> Observability --> Security --> Performance --> Cloud --> HLD --> LLD --> AISystemDesign["AI System Design"] --> CaseStudies["Case Studies"] --> Interviews --> Mocks
+    Basics[Basics] --> Networking --> APIs --> Databases --> Caching --> Scalability --> Distributed[Distributed Systems] --> Messaging --> Storage --> Reliability --> Observability --> Security --> Performance --> Cloud --> HLD --> LLD --> AI[AI System Design] --> Cases[Case Studies] --> Interviews --> Mocks
 ```
 
-## Table of Contents
+## Major Sections
 
-- [fundamentals/](fundamentals/)
-- [networking/](networking/)
-- [api-design/](api-design/)
-- [databases/](databases/)
-- [caching/](caching/)
-- [scalability/](scalability/)
-- [distributed-systems/](distributed-systems/)
-- [messaging-streaming/](messaging-streaming/)
-- [storage-systems/](storage-systems/)
-- [architecture-patterns/](architecture-patterns/)
-- [reliability/](reliability/)
-- [observability/](observability/)
-- [security/](security/)
-- [performance/](performance/)
-- [cloud-infrastructure/](cloud-infrastructure/)
-- [high-level-design/](high-level-design/)
-- [low-level-design/](low-level-design/)
-- [ai-system-design/](ai-system-design/)
-- [case-studies/](case-studies/)
-- [interview-prep/](interview-prep/)
-- [mocks/](mocks/)
-- [quizzes/](quizzes/)
-- [cheatsheets/](cheatsheets/)
-- [templates/](templates/)
-- [diagrams/](diagrams/)
-- [tools/](tools/)
+- [Fundamentals](fundamentals/README.md)
+- [Networking](networking/README.md)
+- [API Design](api-design/README.md)
+- [Databases](databases/README.md)
+- [Caching](caching/README.md)
+- [Scalability](scalability/README.md)
+- [Distributed Systems](distributed-systems/README.md)
+- [Messaging and Streaming](messaging-streaming/README.md)
+- [Storage Systems](storage-systems/README.md)
+- [Architecture Patterns](architecture-patterns/README.md)
+- [Reliability](reliability/README.md)
+- [Observability](observability/README.md)
+- [Security](security/README.md)
+- [Performance](performance/README.md)
+- [Cloud Infrastructure](cloud-infrastructure/README.md)
+- [High-Level Design](high-level-design/README.md)
+- [Low-Level Design](low-level-design/README.md)
+- [AI System Design](ai-system-design/README.md)
+- [Case Studies](case-studies/README.md)
+- [Interview Preparation](interview-prep/README.md)
+- [Mock Interviews](mocks/README.md)
+- [Quizzes](quizzes/README.md)
+- [Cheatsheets](cheatsheets/README.md)
+- [Templates](templates/README.md)
+- [Diagrams](diagrams/README.md)
+- [Tools](tools/README.md)
 
-## Recommended Reading Order
+## Root Reference Files
 
-1. [fundamentals/](fundamentals/)
-2. [networking/](networking/)
-3. [api-design/](api-design/)
-4. [databases/](databases/)
-5. [caching/](caching/)
-6. [scalability/](scalability/)
-7. [distributed-systems/](distributed-systems/)
-8. [messaging-streaming/](messaging-streaming/)
-9. [storage-systems/](storage-systems/)
-10. [architecture-patterns/](architecture-patterns/)
-11. [reliability/](reliability/)
-12. [observability/](observability/)
-13. [security/](security/)
-14. [performance/](performance/)
-15. [cloud-infrastructure/](cloud-infrastructure/)
-16. [high-level-design/](high-level-design/)
-17. [low-level-design/](low-level-design/)
-18. [ai-system-design/](ai-system-design/)
-19. [case-studies/](case-studies/)
-20. [interview-prep/](interview-prep/)
-21. [mocks/](mocks/)
-22. [quizzes/](quizzes/)
-23. [cheatsheets/](cheatsheets/)
-24. [templates/](templates/)
+- [Learning Path](ROADMAP.md)
+- [Study Plan](STUDY_PLAN.md)
+- [Interview Guide](INTERVIEW_GUIDE.md)
+- [Case Studies](CASE_STUDIES.md)
+- [Mock Interviews](MOCK_INTERVIEWS.md)
+- [Glossary](GLOSSARY.md)
+- [Repository Index](REPO_INDEX.md)
 
 ## Repository Checks
 
-- Generate index: `python3 tools/generate_repo_index.py`
-- Validate links: `python3 tools/check_links.py`
-- Inspect structure: `find . -maxdepth 2 -type f | sort`
-
-## Definition of Interview Readiness
-
-You are ready when you can clarify requirements, estimate capacity, design APIs and data models, draw architecture, explain scaling and reliability, discuss tradeoffs, and handle follow-up questions without relying on memorized diagrams.
+```bash
+python3 tools/generate_repo_index.py
+python3 tools/check_links.py
+```
 
 ---
 ## Navigation

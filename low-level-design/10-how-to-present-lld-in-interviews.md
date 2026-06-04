@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](09-extensibility-and-maintainability.md) | [🏠 Home](../README.md) | [➡ Next](../ai-system-design/01-ai-system-design-overview.md)
+[⬅ Previous](09-extensibility-and-maintainability.md) | [🏠 Home](../README.md) | [➡ Next](examples/README.md)

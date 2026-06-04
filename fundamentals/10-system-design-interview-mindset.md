@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](09-horizontal-vs-vertical-scaling.md) | [🏠 Home](../README.md) | [➡ Next](../networking/01-networking-basics.md)
+[⬅ Previous](09-horizontal-vs-vertical-scaling.md) | [🏠 Home](../README.md) | [➡ Next](../networking/README.md)

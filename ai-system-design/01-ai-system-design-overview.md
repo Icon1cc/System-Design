@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](../low-level-design/10-how-to-present-lld-in-interviews.md) | [🏠 Home](../README.md) | [➡ Next](02-ml-inference-system.md)
+[⬅ Previous](README.md) | [🏠 Home](../README.md) | [➡ Next](02-ml-inference-system.md)

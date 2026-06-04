@@ -78,6 +78,7 @@ sequenceDiagram
 ## Quick Check
 
 You understand transactions when you can name the invariant, choose the isolation level or constraint that protects it, and explain why the transaction should be short.
+
 ---
 ## Navigation
 

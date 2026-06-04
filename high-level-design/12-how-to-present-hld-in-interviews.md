@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](11-cost-tradeoffs.md) | [🏠 Home](../README.md) | [➡ Next](../low-level-design/01-lld-overview.md)
+[⬅ Previous](11-cost-tradeoffs.md) | [🏠 Home](../README.md) | [➡ Next](../low-level-design/README.md)

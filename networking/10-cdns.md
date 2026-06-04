@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](09-proxies-forward-and-reverse.md) | [🏠 Home](../README.md) | [➡ Next](../api-design/01-api-design-basics.md)
+[⬅ Previous](09-proxies-forward-and-reverse.md) | [🏠 Home](../README.md) | [➡ Next](../api-design/README.md)

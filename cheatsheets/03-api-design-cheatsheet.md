@@ -57,6 +57,7 @@ mindmap
 ## Mini Exercise
 
 Use this cheatsheet to review one case study. Mark every cache, queue, database, and external dependency with the tradeoff it introduces.
+
 ---
 ## Navigation
 

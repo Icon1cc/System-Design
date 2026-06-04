@@ -68,7 +68,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain it without naming a vendor product: problem, mechanism, tradeoff, failure mode, and production signal.
+
 ---
 ## Navigation
 
-[⬅ Previous](../AGENTS.md) | [🏠 Home](../README.md) | [➡ Next](02-why-system-design-matters.md)
+[⬅ Previous](README.md) | [🏠 Home](../README.md) | [➡ Next](02-why-system-design-matters.md)

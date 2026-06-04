@@ -102,7 +102,8 @@ flowchart LR
 ## Mini Exercise
 
 Pick one question and answer it in seven minutes. Then write a three-sentence closing summary that names the tradeoff you accepted.
+
 ---
 ## Navigation
 
-[⬅ Previous](14-red-flags-in-system-design-interviews.md) | [🏠 Home](../README.md) | [➡ Next](../mocks/01-url-shortener-mock.md)
+[⬅ Previous](14-red-flags-in-system-design-interviews.md) | [🏠 Home](../README.md) | [➡ Next](../mocks/README.md)

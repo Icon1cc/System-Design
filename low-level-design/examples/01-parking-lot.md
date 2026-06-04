@@ -112,7 +112,8 @@ Explain entities first, then invariants, then class relationships, then one sequ
 ## Mini Exercise
 
 Add one requirement to this design and identify the smallest class or interface that should change. If many unrelated classes must change, the boundary is too weak.
+
 ---
 ## Navigation
 
-[⬅ Previous](../../ai-system-design/10-ai-observability-system.md) | [🏠 Home](../../README.md) | [➡ Next](02-elevator-system.md)
+[⬅ Previous](README.md) | [🏠 Home](../../README.md) | [➡ Next](02-elevator-system.md)

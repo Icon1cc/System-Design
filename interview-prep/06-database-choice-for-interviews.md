@@ -102,6 +102,7 @@ flowchart LR
 ## Mini Exercise
 
 Pick one question and answer it in seven minutes. Then write a three-sentence closing summary that names the tradeoff you accepted.
+
 ---
 ## Navigation
 

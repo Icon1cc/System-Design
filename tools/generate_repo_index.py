@@ -7,6 +7,43 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "REPO_INDEX.md"
+TITLE_OVERRIDES = {
+    "README.md": "System Design",
+    "ROADMAP.md": "Learning Path",
+    "STUDY_PLAN.md": "Study Plan",
+    "INTERVIEW_GUIDE.md": "Interview Guide",
+    "CASE_STUDIES.md": "Case Studies",
+    "MOCK_INTERVIEWS.md": "Mock Interviews",
+    "GLOSSARY.md": "Glossary",
+}
+FOLDER_TITLES = {
+    "ai-system-design": "AI System Design",
+    "api-design": "API Design",
+    "architecture-patterns": "Architecture Patterns",
+    "caching": "Caching",
+    "case-studies": "Case Studies",
+    "cheatsheets": "Cheatsheets",
+    "cloud-infrastructure": "Cloud Infrastructure",
+    "databases": "Databases",
+    "diagrams": "Diagrams",
+    "distributed-systems": "Distributed Systems",
+    "fundamentals": "Fundamentals",
+    "high-level-design": "High-Level Design",
+    "interview-prep": "Interview Preparation",
+    "low-level-design": "Low-Level Design",
+    "messaging-streaming": "Messaging and Streaming",
+    "mocks": "Mock Interviews",
+    "networking": "Networking",
+    "observability": "Observability",
+    "performance": "Performance",
+    "quizzes": "Quizzes",
+    "reliability": "Reliability",
+    "scalability": "Scalability",
+    "security": "Security",
+    "storage-systems": "Storage Systems",
+    "templates": "Templates",
+    "tools": "Tools",
+}
 ACRONYMS = {
     "ai": "AI",
     "api": "API",
@@ -30,8 +67,12 @@ ACRONYMS = {
 
 
 def title_for(path: Path) -> str:
+    rel = path.relative_to(ROOT).as_posix()
+    if rel in TITLE_OVERRIDES:
+        return TITLE_OVERRIDES[rel]
     if path.name == "README.md" and path.parent != ROOT:
-        return f"{path.parent.name}/README.md"
+        parent = path.parent.relative_to(ROOT).as_posix()
+        return FOLDER_TITLES.get(parent, parent.replace("-", " ").title())
     stem = path.stem
     if len(stem) > 3 and stem[:2].isdigit() and stem[2] == "-":
         stem = stem[3:]

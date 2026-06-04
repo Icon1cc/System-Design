@@ -78,6 +78,7 @@ flowchart LR
 - Did I explain stale data, duplicate work, and retries?
 - Did I cover security and observability without waiting for a prompt?
 - Did I close with a concise tradeoff summary?
+
 ---
 ## Navigation
 

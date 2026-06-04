@@ -128,7 +128,8 @@ The first bottleneck to watch is Hot celebrity links and abuse detection latency
 ## Mini Exercise
 
 Change one constraint: 10x traffic, strict multi-region availability, or strong consistency for the main write. Explain exactly which component changes first and which tradeoff becomes worse.
+
 ---
 ## Navigation
 
-[⬅ Previous](../low-level-design/examples/08-logging-framework.md) | [🏠 Home](../README.md) | [➡ Next](02-rate-limiter.md)
+[⬅ Previous](README.md) | [🏠 Home](../README.md) | [➡ Next](02-rate-limiter.md)

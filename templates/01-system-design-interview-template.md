@@ -98,4 +98,4 @@ Write a short paragraph explaining the design, the main tradeoff, and the first 
 ---
 ## Navigation
 
-[⬅ Previous](../cheatsheets/15-interview-cheatsheet.md) | [🏠 Home](../README.md) | [➡ Next](02-hld-template.md)
+[⬅ Previous](README.md) | [🏠 Home](../README.md) | [➡ Next](02-hld-template.md)

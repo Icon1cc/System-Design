@@ -1,107 +1,49 @@
 # Interview Preparation
 
-## Purpose
+## Overview
 
-This file turns system design knowledge into interview behavior. Use it to practice realistic prompts, not memorized diagrams.
+Interview preparation material for requirements, estimates, tradeoffs, diagrams, follow-ups, and review checklists.
 
-## How to Practice
+## Recommended Reading Order
 
-1. Read the question and answer out loud before looking at the strong answer.
-2. State assumptions and requirements first.
-3. Name the source of truth and the main data flow.
-4. Explain one bottleneck, one failure mode, one security concern, and one observability signal.
-5. Rewrite the weakest part of your answer.
+1. [System Design Interview Framework](01-system-design-interview-framework.md)
+2. [Requirements Gathering](02-requirements-gathering.md)
+3. [Capacity Estimation](03-capacity-estimation.md)
+4. [Back of the Envelope Calculations](04-back-of-the-envelope-calculations.md)
+5. [API Design for Interviews](05-api-design-for-interviews.md)
+6. [Database Choice for Interviews](06-database-choice-for-interviews.md)
+7. [Caching Choice for Interviews](07-caching-choice-for-interviews.md)
+8. [Scaling Choice for Interviews](08-scaling-choice-for-interviews.md)
+9. [Tradeoff Discussion](09-tradeoff-discussion.md)
+10. [How to Draw Architecture](10-how-to-draw-architecture.md)
+11. [How to Handle Follow Ups](11-how-to-handle-follow-ups.md)
+12. [Common Big Tech Patterns](12-common-big-tech-patterns.md)
+13. [Senior Engineer Signals](13-senior-engineer-signals.md)
+14. [Red Flags in System Design Interviews](14-red-flags-in-system-design-interviews.md)
+15. [Final Revision Checklist](15-final-revision-checklist.md)
 
-## Interview Question Sections
+## Files
 
-### Interview Question 61: Design low-level classes for a rate limiter.
+- [System Design Interview Framework](01-system-design-interview-framework.md)
+- [Requirements Gathering](02-requirements-gathering.md)
+- [Capacity Estimation](03-capacity-estimation.md)
+- [Back of the Envelope Calculations](04-back-of-the-envelope-calculations.md)
+- [API Design for Interviews](05-api-design-for-interviews.md)
+- [Database Choice for Interviews](06-database-choice-for-interviews.md)
+- [Caching Choice for Interviews](07-caching-choice-for-interviews.md)
+- [Scaling Choice for Interviews](08-scaling-choice-for-interviews.md)
+- [Tradeoff Discussion](09-tradeoff-discussion.md)
+- [How to Draw Architecture](10-how-to-draw-architecture.md)
+- [How to Handle Follow Ups](11-how-to-handle-follow-ups.md)
+- [Common Big Tech Patterns](12-common-big-tech-patterns.md)
+- [Senior Engineer Signals](13-senior-engineer-signals.md)
+- [Red Flags in System Design Interviews](14-red-flags-in-system-design-interviews.md)
+- [Final Revision Checklist](15-final-revision-checklist.md)
 
-**Question:** Design low-level classes for a rate limiter.
+## Back to Root
 
-**What interviewer is testing:** domain modeling, algorithm interfaces, time, and testability.
+[Return to the root README](../README.md)
 
-**Strong answer:** Model policy, algorithm interface, token bucket or sliding window state, decision result, clock abstraction, repository, and service. Keep state updates atomic.
-
-**Weak answer:** Put all logic in one controller function.
-
-**Follow-up questions:**
-
-- How do you swap algorithms?
-- How do you test time?
-- How do counters persist?
-
-**Common traps:** Making time a hidden global dependency.
-
-### Interview Question 62: Design a notification system.
-
-**Question:** Design a notification system.
-
-**What interviewer is testing:** channel abstraction, preferences, retries, templates, and provider isolation.
-
-**Strong answer:** Model templates, preferences, notification records, delivery attempts, channel senders, queues by channel, and provider failover. Make delivery idempotent.
-
-**Weak answer:** Call email providers directly from every product service.
-
-**Follow-up questions:**
-
-- How do users opt out?
-- How do you avoid duplicate sends?
-- How do SMS limits work?
-
-**Common traps:** Ignoring preferences during retries.
-
-### Interview Question 63: Design feature flags.
-
-**Question:** Design feature flags.
-
-**What interviewer is testing:** configuration safety, rollout, targeting, and rollback.
-
-**Strong answer:** Store typed flag definitions, evaluate with user context, roll out gradually, audit changes, cache configs safely, and provide emergency rollback.
-
-**Weak answer:** Use environment variables and redeploy for every flag.
-
-**Follow-up questions:**
-
-- How do you prevent bad config?
-- How do you target tenants?
-- How do you evaluate flags offline?
-
-**Common traps:** Letting flags become permanent hidden complexity.
-
-### Interview Question 64: Design logging and metrics ingestion.
-
-**Question:** Design logging and metrics ingestion.
-
-**What interviewer is testing:** high-throughput writes, partitioning, retention, cardinality, and query cost.
-
-**Strong answer:** Use ingestion gateways, streams, tenant and time partitioning, hot and cold storage, selected indexes, quotas, and ingestion-lag monitoring.
-
-**Weak answer:** Store every log in one relational table forever.
-
-**Follow-up questions:**
-
-- How do you control cardinality?
-- How do you query recent errors?
-- What can you drop under overload?
-
-**Common traps:** Letting one tenant exhaust shared capacity.
-
-
-## Practice Diagram
-
-```mermaid
-flowchart LR
-    Prompt[Prompt] --> Clarify[Clarify]
-    Clarify --> Data[Data model]
-    Data --> Architecture[Architecture]
-    Architecture --> DeepDive[Deep dive]
-    DeepDive --> Tradeoffs[Tradeoffs]
-    Tradeoffs --> Summary[Summary]
-```
-
-## Mini Exercise
-
-Pick one question and answer it in seven minutes. Then write a three-sentence closing summary that names the tradeoff you accepted.
 ---
 ## Navigation
 

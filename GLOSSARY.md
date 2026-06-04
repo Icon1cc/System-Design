@@ -277,4 +277,4 @@ flowchart LR
 ---
 ## Navigation
 
-[⬅ Previous](MOCK_INTERVIEWS.md) | [🏠 Home](README.md) | [➡ Next](FAQ.md)
+[⬅ Previous](MOCK_INTERVIEWS.md) | [🏠 Home](README.md) | [➡ Next](REPO_INDEX.md)

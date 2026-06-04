@@ -73,7 +73,8 @@ Answer without looking at notes. Then read every explanation, including the ques
 ## Mini Exercise
 
 Write one additional question about final review that tests tradeoff reasoning. Include the answer and explain why the tempting wrong answer is wrong.
+
 ---
 ## Navigation
 
-[⬅ Previous](19-interview-strategy-quiz.md) | [🏠 Home](../README.md) | [➡ Next](../cheatsheets/01-system-design-basics-cheatsheet.md)
+[⬅ Previous](19-interview-strategy-quiz.md) | [🏠 Home](../README.md) | [➡ Next](../cheatsheets/README.md)

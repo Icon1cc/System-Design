@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](09-authentication-and-authorization.md) | [🏠 Home](../README.md) | [➡ Next](../databases/01-database-basics.md)
+[⬅ Previous](09-authentication-and-authorization.md) | [🏠 Home](../README.md) | [➡ Next](../databases/README.md)

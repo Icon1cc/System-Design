@@ -76,7 +76,8 @@ flowchart LR
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.
+
 ---
 ## Navigation
 
-[⬅ Previous](09-incident-response.md) | [🏠 Home](../README.md) | [➡ Next](../observability/01-observability-basics.md)
+[⬅ Previous](09-incident-response.md) | [🏠 Home](../README.md) | [➡ Next](../observability/README.md)
