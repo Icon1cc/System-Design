@@ -44,4 +44,4 @@ Speak in layers: product workflow, data, components, scaling, failure, operation
 ---
 ## Navigation
 
-[⬅ Previous](STUDY_PLAN.md) | [🏠 Home](README.md) | [➡ Next](CASE_STUDIES.md)
+[⬅ Previous](STUDY_PLAN.md) | [🏠 Home](README.md) | [➡ Next](case-studies/README.md)

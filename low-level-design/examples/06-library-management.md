@@ -1,5 +1,21 @@
 # Library Management
 
+## Intuition
+
+Library Management is easiest to understand by tracing one real workflow or decision. Ask what user promise is being protected, where state lives, and what would break first if the design were wrong.
+
+## Explanation
+
+This topic connects requirements, data flow, ownership, scale, failure handling, and operational signals. Treat each section as a way to justify a design decision instead of naming technology by habit.
+
+## Why It Matters
+
+This matters because system design interviews and production reviews both reward clear tradeoff reasoning. A useful answer explains what improves, what gets worse, and how the system will be measured after launch.
+
+## Example
+
+Trace one request through the normal path, then trace the same request through a retry, cache miss, overloaded dependency, or partial failure. The second trace usually reveals the real design tradeoff.
+
 ## Requirements
 
 Design a low-level model to catalog books, track physical copies, lend copies, accept returns, and prevent invalid loans. The design should keep domain rules close to the objects that enforce them, keep persistence behind interfaces, and make future extension possible without rewriting every class.

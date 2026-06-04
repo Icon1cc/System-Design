@@ -1,12 +1,12 @@
 # Encryption at REST and in Transit
 
-## Beginner-Friendly Intuition
+## Intuition
 
 Encryption at REST and in Transit is a practical system design concept, not a vocabulary word to memorize. Think of it as a tool for answering one concrete question: how should a real system move data, protect correctness, serve users quickly, and continue working when something goes wrong?
 
 A beginner-friendly way to study it is to trace one user action from start to finish. Ask where the request starts, which component owns the decision, where state is stored, what can be cached, what can be delayed, and what happens if a dependency is slow or unavailable.
 
-## Formal Explanation
+## Explanation
 
 Encryption at REST and in Transit is about the concrete mechanism behind Rest, Security, Encryption. REST-style APIs expose resources and standard HTTP methods. They are easy to consume when resources and status codes are modeled clearly. Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on. Encryption protects data in transit or at rest. Key management and access control are as important as algorithms.
 
@@ -19,7 +19,7 @@ In an architecture, this means deciding where encryption at rest and in transit 
 - **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
 - **Encryption:** Encryption protects data in transit or at rest. Key management and access control are as important as algorithms.
 
-## Why the Concept Matters in Real Jobs
+## Why It Matters
 
 Real teams care about protecting identity, data, service boundaries, and abuse-sensitive workflows. This topic matters because production systems fail in connected ways. A slow database query can create queue buildup. Queue buildup can trigger retries. Retries can overload the same database. A strong engineer can see those loops before they become incidents.
 
@@ -36,7 +36,7 @@ The concept also affects teamwork. Clear boundaries, contracts, metrics, and fai
 7. Measure the outcome with user-visible latency, error rate, saturation, correctness, and cost signals.
 
 
-## Real-World Example
+## Example
 
 Consider a production team deciding how to use encryption at rest and in transit in a high-traffic feature. The team first identifies the user promise, then applies the mechanism: REST-style APIs expose resources and standard HTTP methods. They are easy to consume when resources and status codes are modeled clearly. Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on. Encryption protects data in transit or at rest. Key management and access control are as important as algorithms.
 

@@ -1,12 +1,12 @@
 # Clock Time and Ordering
 
-## Beginner-Friendly Intuition
+## Intuition
 
 Clock Time and Ordering is a practical system design concept, not a vocabulary word to memorize. Think of it as a tool for answering one concrete question: how should a real system move data, protect correctness, serve users quickly, and continue working when something goes wrong?
 
 A beginner-friendly way to study it is to trace one user action from start to finish. Ask where the request starts, which component owns the decision, where state is stored, what can be cached, what can be delayed, and what happens if a dependency is slow or unavailable.
 
-## Formal Explanation
+## Explanation
 
 Clock Time and Ordering is about the concrete mechanism behind Clock. Distributed clocks are imperfect. Ordering should use logical sequence, versioning, or causal metadata when correctness depends on order.
 
@@ -17,7 +17,7 @@ In an architecture, this means deciding where clock time and ordering appears in
 
 - **Clock:** Distributed clocks are imperfect. Ordering should use logical sequence, versioning, or causal metadata when correctness depends on order.
 
-## Why the Concept Matters in Real Jobs
+## Why It Matters
 
 Real teams care about coordinating independent machines despite partial failure, imperfect clocks, and network partitions. This topic matters because production systems fail in connected ways. A slow database query can create queue buildup. Queue buildup can trigger retries. Retries can overload the same database. A strong engineer can see those loops before they become incidents.
 
@@ -34,7 +34,7 @@ The concept also affects teamwork. Clear boundaries, contracts, metrics, and fai
 7. Measure the outcome with user-visible latency, error rate, saturation, correctness, and cost signals.
 
 
-## Real-World Example
+## Example
 
 Consider a production team deciding how to use clock time and ordering in a high-traffic feature. The team first identifies the user promise, then applies the mechanism: Distributed clocks are imperfect. Ordering should use logical sequence, versioning, or causal metadata when correctness depends on order.
 

@@ -1,18 +1,18 @@
 # What Is System Design
 
-## Beginner-Friendly Intuition
+## Intuition
 
 What Is System Design is best learned by following one real user action through a system. A user clicks, uploads, pays, searches, sends a message, or asks an AI assistant for help. The system must decide where the request goes, which data is trusted, how long the user waits, and what happens when one component is slow or broken.
 
 In this topic area, you are learning basic system design thinking: users, workflows, data, limits, and tradeoffs. Treat the concept as a decision tool: it should help you simplify a design, explain a tradeoff, or avoid a production failure.
 
-## Formal Explanation
+## Explanation
 
 System design turns product goals into components, data flows, contracts, and operational decisions.
 
 A complete explanation also names the actors, source of truth, consistency expectation, latency target, scaling limit, failure behavior, and metric that proves the design works.
 
-## Why the Concept Matters in Real Jobs
+## Why It Matters
 
 Real production systems fail through chains of effects. A slow query can create queue buildup, queue buildup can trigger retries, retries can overload the same dependency, and overload can become user-visible errors. What Is System Design matters because it gives engineers a concrete way to break that chain.
 
@@ -28,7 +28,7 @@ It also matters for collaboration. Teams can reason about ownership, contracts, 
 6. Measure the user-visible signal.
 7. Revisit the decision when scale or risk changes.
 
-## Real-World Example
+## Example
 
 - **System Design:** A photo app design begins with upload, storage, feed, sharing, and moderation.
 

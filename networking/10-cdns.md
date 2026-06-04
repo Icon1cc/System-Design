@@ -1,12 +1,12 @@
 # CDNs
 
-## Beginner-Friendly Intuition
+## Intuition
 
 CDNs is a practical system design concept, not a vocabulary word to memorize. Think of it as a tool for answering one concrete question: how should a real system move data, protect correctness, serve users quickly, and continue working when something goes wrong?
 
 A beginner-friendly way to study it is to trace one user action from start to finish. Ask where the request starts, which component owns the decision, where state is stored, what can be cached, what can be delayed, and what happens if a dependency is slow or unavailable.
 
-## Formal Explanation
+## Explanation
 
 CDNs is about the concrete mechanism behind Networking, Dns, Cdn. Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood. DNS translates names into addresses and can be cached at several layers. TTL choices affect failover speed and lookup load. A CDN places content near users. It reduces latency and origin load, but cache keys, invalidation, and personalization must be designed carefully.
 
@@ -19,7 +19,7 @@ In an architecture, this means deciding where cdns appears in the read path or w
 - **Dns:** DNS translates names into addresses and can be cached at several layers. TTL choices affect failover speed and lookup load.
 - **Cdn:** A CDN places content near users. It reduces latency and origin load, but cache keys, invalidation, and personalization must be designed carefully.
 
-## Why the Concept Matters in Real Jobs
+## Why It Matters
 
 Real teams care about understanding how requests travel, where latency appears, and how protocols shape reliability. This topic matters because production systems fail in connected ways. A slow database query can create queue buildup. Queue buildup can trigger retries. Retries can overload the same database. A strong engineer can see those loops before they become incidents.
 
@@ -36,7 +36,7 @@ The concept also affects teamwork. Clear boundaries, contracts, metrics, and fai
 7. Measure the outcome with user-visible latency, error rate, saturation, correctness, and cost signals.
 
 
-## Real-World Example
+## Example
 
 Consider a production team deciding how to use cdns in a high-traffic feature. The team first identifies the user promise, then applies the mechanism: Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood. DNS translates names into addresses and can be cached at several layers. TTL choices affect failover speed and lookup load. A CDN places content near users. It reduces latency and origin load, but cache keys, invalidation, and personalization must be designed carefully.
 

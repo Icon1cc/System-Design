@@ -1,5 +1,21 @@
 # Full Big-Tech Loop Mock Interview
 
+## Intuition
+
+Full Big-Tech Loop Mock Interview is easiest to understand by tracing one real workflow or decision. Ask what user promise is being protected, where state lives, and what would break first if the design were wrong.
+
+## Explanation
+
+This topic connects requirements, data flow, ownership, scale, failure handling, and operational signals. Treat each section as a way to justify a design decision instead of naming technology by habit.
+
+## Why It Matters
+
+This matters because system design interviews and production reviews both reward clear tradeoff reasoning. A useful answer explains what improves, what gets worse, and how the system will be measured after launch.
+
+## Example
+
+Trace one request through the normal path, then trace the same request through a retry, cache miss, overloaded dependency, or partial failure. The second trace usually reveals the real design tradeoff.
+
 ## Round Format
 
 - Timebox: 45 minutes.
@@ -78,6 +94,21 @@ flowchart LR
 - Did I explain stale data, duplicate work, and retries?
 - Did I cover security and observability without waiting for a prompt?
 - Did I close with a concise tradeoff summary?
+
+## Interview Angle
+
+Use this topic to show judgment under constraints. Start from requirements, explain the mechanism, name the tradeoff, and state the metric or failure mode you would watch.
+
+## Common Mistakes
+
+- Starting with tools before requirements.
+- Skipping the source of truth or ownership boundary.
+- Ignoring retries, stale data, overload, security, or observability.
+- Failing to explain the tradeoff and the metric that would validate it.
+
+## Mini Exercise
+
+Write a five-minute answer for this topic. Include the user workflow, one data model choice, one failure mode, one tradeoff, and one metric.
 
 ---
 ## Navigation

@@ -2,33 +2,68 @@
 
 ## Overview
 
-Networking concepts that explain how clients and services communicate across the internet and private networks.
+Request flow, DNS, TCP, UDP, HTTP, TLS, WebSockets, gRPC, proxies, and CDNs.
+
+## Why This Folder Matters
+
+This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+
+## How to Study
+
+1. Read the files in numeric order.
+2. Explain each topic out loud without looking at the notes.
+3. Draw the main data flow or decision flow.
+4. Complete the mini exercise in each file.
+5. Revisit the common mistakes before practicing case studies or mocks.
+
+## Interview Focus
+
+- Start from requirements before naming components.
+- Name the source of truth and any derived state.
+- Explain latency, consistency, durability, cost, and operational tradeoffs.
+- Cover failure handling, security, and observability.
+- Close with the first bottleneck and the metric that would reveal it.
+
+## Practice Exercise
+
+Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+
+## Mermaid Map
+
+```mermaid
+flowchart LR
+    Read[Read in order] --> Explain[Explain out loud]
+    Explain --> Draw[Draw the flow]
+    Draw --> Exercise[Do the mini exercise]
+    Exercise --> Review[Review mistakes]
+    Review --> Practice[Use in cases or mocks]
+```
 
 ## Recommended Reading Order
 
 1. [Networking Basics](01-networking-basics.md)
-2. [IP DNS TCP UDP](02-ip-dns-tcp-udp.md)
-3. [HTTP HTTPS](03-http-https.md)
+2. [Ip DNS Tcp Udp](02-ip-dns-tcp-udp.md)
+3. [HTTP Https](03-http-https.md)
 4. [Http1 Http2 Http3](04-http1-http2-http3.md)
 5. [TLS and SSL](05-tls-and-ssl.md)
 6. [Websockets](06-websockets.md)
 7. [gRPC](07-grpc.md)
-8. [REST vs GraphQL vs gRPC](08-rest-vs-graphql-vs-grpc.md)
+8. [REST vs Graphql vs gRPC](08-rest-vs-graphql-vs-grpc.md)
 9. [Proxies Forward and Reverse](09-proxies-forward-and-reverse.md)
-10. [CDNs](10-cdns.md)
+10. [Cdns](10-cdns.md)
 
 ## Files
 
 - [Networking Basics](01-networking-basics.md)
-- [IP DNS TCP UDP](02-ip-dns-tcp-udp.md)
-- [HTTP HTTPS](03-http-https.md)
+- [Ip DNS Tcp Udp](02-ip-dns-tcp-udp.md)
+- [HTTP Https](03-http-https.md)
 - [Http1 Http2 Http3](04-http1-http2-http3.md)
 - [TLS and SSL](05-tls-and-ssl.md)
 - [Websockets](06-websockets.md)
 - [gRPC](07-grpc.md)
-- [REST vs GraphQL vs gRPC](08-rest-vs-graphql-vs-grpc.md)
+- [REST vs Graphql vs gRPC](08-rest-vs-graphql-vs-grpc.md)
 - [Proxies Forward and Reverse](09-proxies-forward-and-reverse.md)
-- [CDNs](10-cdns.md)
+- [Cdns](10-cdns.md)
 
 ## Back to Root
 
@@ -37,4 +72,4 @@ Networking concepts that explain how clients and services communicate across the
 ---
 ## Navigation
 
-[⬅ Previous](../fundamentals/10-system-design-interview-mindset.md) | [🏠 Home](../README.md) | [➡ Next](01-networking-basics.md)
+[⬅ Previous](../fundamentals/README.md) | [🏠 Home](../README.md) | [➡ Next](01-networking-basics.md)

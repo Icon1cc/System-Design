@@ -1,6 +1,6 @@
 # Transactions and ACID
 
-## Beginner-Friendly Intuition
+## Intuition
 
 A transaction is a promise that a group of database changes behaves like one safe operation. If you transfer money, reserve the last hotel room, or confirm a payment, the system should not complete only half of the work.
 
@@ -11,13 +11,13 @@ ACID is the set of properties that makes that promise useful:
 - **Isolation:** concurrent transactions do not observe unsafe intermediate states.
 - **Durability:** committed changes survive crashes.
 
-## Formal Explanation
+## Explanation
 
 A database transaction groups reads and writes into a unit of work. The database tracks the transaction, applies concurrency control, writes enough recovery information, and commits or rolls back the unit.
 
 Atomicity is usually implemented with transaction logs and rollback behavior. Consistency is enforced through constraints, application invariants, and correct transaction boundaries. Isolation is implemented with locks, MVCC, timestamps, or serializable validation. Durability is implemented with write-ahead logs, fsync policies, replication, and recovery procedures.
 
-## Why the Concept Matters in Real Jobs
+## Why It Matters
 
 Transactions are where business correctness meets infrastructure. A payment system, booking system, inventory system, bank ledger, subscription system, or marketplace payout system can lose trust quickly if a write partially succeeds.
 
@@ -34,7 +34,7 @@ Transactions also shape scale. Stronger transactional guarantees usually increas
 7. The write-ahead log or equivalent recovery mechanism ensures committed data can be recovered after a crash.
 8. Replication may copy the committed change to other nodes, synchronously or asynchronously.
 
-## Real-World Example
+## Example
 
 For hotel booking, the system may need to create a reservation, mark inventory unavailable, store a payment authorization, and record an audit event. If the reservation is created but inventory is not updated, two guests may book the same room. If inventory is updated but the reservation is missing, the room may disappear from sale.
 

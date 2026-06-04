@@ -1,12 +1,12 @@
 # Cache Performance
 
-## Beginner-Friendly Intuition
+## Intuition
 
 Cache Performance is a practical system design concept, not a vocabulary word to memorize. Think of it as a tool for answering one concrete question: how should a real system move data, protect correctness, serve users quickly, and continue working when something goes wrong?
 
 A beginner-friendly way to study it is to trace one user action from start to finish. Ask where the request starts, which component owns the decision, where state is stored, what can be cached, what can be delayed, and what happens if a dependency is slow or unavailable.
 
-## Formal Explanation
+## Explanation
 
 Cache Performance is about the concrete mechanism behind Cache, Performance. A cache stores a faster copy of data. It must define ownership, TTL, invalidation, and what stale data means to users. Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
 
@@ -18,7 +18,7 @@ In an architecture, this means deciding where cache performance appears in the r
 - **Cache:** A cache stores a faster copy of data. It must define ownership, TTL, invalidation, and what stale data means to users.
 - **Performance:** Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
 
-## Why the Concept Matters in Real Jobs
+## Why It Matters
 
 Real teams care about meeting latency and throughput targets with measurement-driven changes. This topic matters because production systems fail in connected ways. A slow database query can create queue buildup. Queue buildup can trigger retries. Retries can overload the same database. A strong engineer can see those loops before they become incidents.
 
@@ -35,7 +35,7 @@ The concept also affects teamwork. Clear boundaries, contracts, metrics, and fai
 7. Measure the outcome with user-visible latency, error rate, saturation, correctness, and cost signals.
 
 
-## Real-World Example
+## Example
 
 Consider a production team deciding how to use cache performance in a high-traffic feature. The team first identifies the user promise, then applies the mechanism: A cache stores a faster copy of data. It must define ownership, TTL, invalidation, and what stale data means to users. Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
 

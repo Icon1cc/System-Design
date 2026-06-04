@@ -1,5 +1,21 @@
 # Google Docs Collaboration
 
+## Intuition
+
+Google Docs Collaboration is easiest to understand by tracing one real workflow or decision. Ask what user promise is being protected, where state lives, and what would break first if the design were wrong.
+
+## Explanation
+
+This topic connects requirements, data flow, ownership, scale, failure handling, and operational signals. Treat each section as a way to justify a design decision instead of naming technology by habit.
+
+## Why It Matters
+
+This matters because system design interviews and production reviews both reward clear tradeoff reasoning. A useful answer explains what improves, what gets worse, and how the system will be measured after launch.
+
+## Example
+
+Trace one request through the normal path, then trace the same request through a retry, cache miss, overloaded dependency, or partial failure. The second trace usually reveals the real design tradeoff.
+
 ## Problem Statement
 
 Design a production-grade system that can let many users edit the same document concurrently. The system should support real users, high traffic, operational visibility, abuse resistance, and clear recovery behavior during partial failure.
@@ -114,6 +130,10 @@ The first bottleneck to watch is Conflict resolution, presence, and reconnect be
 - How would this design work across multiple regions?
 - What is the first metric that would alert you to a bad user experience?
 - How would you backfill, reprocess, or rebuild derived data?
+
+## Interview Angle
+
+Use this topic to show judgment under constraints. Start from requirements, explain the mechanism, name the tradeoff, and state the metric or failure mode you would watch.
 
 ## Common Mistakes
 
