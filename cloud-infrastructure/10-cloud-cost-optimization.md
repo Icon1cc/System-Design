@@ -74,6 +74,14 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Senior Engineer Lens
+
+- Cost optimization is architecture quality, not only finance cleanup.
+- Tie spend to workload shape: bandwidth, storage retention, compute utilization, managed-service calls, and human operations.
+- Watch unit cost per request, idle capacity, data egress, retention growth, and alert fatigue cost.
+
+In a senior interview, connect the mechanism to blast radius, rollout, ownership, and the first operational signal that proves the design is failing.
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

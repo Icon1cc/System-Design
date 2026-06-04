@@ -52,6 +52,14 @@ A useful sentence pattern is: "I would use this because it improves this require
 
 Design a small service where what is system design is the main decision. Write the read path, write path, source of truth, failure path, and one metric that would tell you the design is not working.
 
+## Beginner Learning Path
+
+- Start with one user action, such as sending a message.
+- Draw the request path, the data that changes, and the response path.
+- Only then ask what happens when traffic grows or a dependency fails.
+
+A useful beginner test is to explain the concept using one concrete workflow, then explain the first thing that breaks when traffic, data size, or failure probability increases.
+
 ## Mermaid Diagram
 
 ```mermaid

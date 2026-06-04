@@ -28,6 +28,23 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## Case Study Audit Checklist
+
+Use this checklist after reading each case study. A case study is not strong enough until every row has a concrete answer.
+
+| Area | Question to answer |
+|---|---|
+| Requirements | What is the primary user workflow and what is explicitly out of scope? |
+| Capacity | Which estimate changes the architecture: QPS, storage, bandwidth, fanout, or external quota? |
+| API | Which operation needs idempotency, pagination, authorization, or asynchronous status? |
+| Data | What is the source of truth and which stores are derived? |
+| Cache | What stale data is acceptable and what invalidation path is required? |
+| Scaling | What is the first bottleneck at 10x load and what partition key reduces it? |
+| Reliability | What partial failure is most likely and how does the system degrade? |
+| Security | What abuse, privacy, or authorization failure would be unacceptable? |
+| Observability | Which user-facing metric and internal saturation metric should alert first? |
+| Tradeoff | What design choice did you make and what did it make worse? |
+
 ## Mermaid Map
 
 ```mermaid

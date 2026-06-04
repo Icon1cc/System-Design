@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Letting one tenant exhaust shared capacity.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate use caching without breaking correctness? |
+| Strong answer | Strong candidates define keys, TTLs, invalidation, stale meaning, and purge paths. |
+| Weak answer | Weak candidates add Redis everywhere. |
+| Common trap | Trap: caching authorization-sensitive or financial state blindly. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

@@ -74,6 +74,14 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Senior Engineer Lens
+
+- Traces should answer why a user request was slow or wrong across service boundaries.
+- Propagate trace IDs through queues and async jobs, not only synchronous HTTP calls.
+- Watch sampling gaps, missing spans, high-cardinality attributes, and trace-query cost.
+
+In a senior interview, connect the mechanism to blast radius, rollout, ownership, and the first operational signal that proves the design is failing.
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

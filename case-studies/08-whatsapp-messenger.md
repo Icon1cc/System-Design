@@ -71,12 +71,17 @@ Indexes should follow access patterns. If users fetch by owner and time, index `
 ## High-Level Architecture
 
 ```mermaid
+%% production-audit-diagram
 flowchart LR
-    Sender[Sender] --> Gateway[Realtime gateway]
-    Gateway --> Fanout[Message fanout]
-    Fanout --> Store[(Message store)]
-    Fanout --> Recipient[Recipient connection]
-    Fanout --> Queue[(Offline queue)]
+    Sender[Sender device] --> Gateway[Realtime gateway]
+    Gateway --> Auth[Auth and device registry]
+    Gateway --> Store[(Encrypted envelope store)]
+    Store --> Fanout[Per-device fanout queues]
+    Fanout --> Recipient[Recipient devices]
+    Sender --> Media[Encrypted media upload]
+    Media --> ObjectStore[(Object storage)]
+    Recipient --> Sync[Reconnect sync]
+    Sync --> Store
 ```
 
 ## Detailed Component Design
@@ -117,6 +122,38 @@ The first bottleneck to watch is End-to-end encryption metadata, multi-device sy
 - Precomputation lowers read latency but increases write complexity and invalidation risk.
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
+
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a WhatsApp-style messenger problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Encrypted message envelopes, device membership, delivery state, and key metadata. The server should not be able to read message plaintext. |
+| Derived systems | Push fanout queues, ephemeral presence, media thumbnails, spam signals, and unread counters. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Mobile reconnect bursts, multi-device fanout, and media upload bandwidth dominate. Offline queues grow when users are unreachable. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache device routing and public key bundles briefly. Never cache decrypted content because the service should not have it. State what stale data means to the user. |
+| Security boundary | End-to-end encryption, abuse throttling, device verification, media scanning where policy allows, and metadata minimization are central design points. |
+
+## Concrete Failure Scenarios
+
+- A recipient offline for days needs bounded retention and replay from the message log. Device-key rotation must not silently drop messages.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track send-to-delivered latency, offline queue age, device fanout errors, key-fetch failures, and spam enforcement actions.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+End-to-end encryption protects privacy but limits server-side search, moderation, and recovery. Multi-device support improves usability but complicates key management.
+
+## Staff-Level Interview Drills
+
+- How are new devices added without exposing old messages improperly?
+- How do you handle message delivery when the recipient is offline for weeks?
+- Which metadata must the service retain for abuse prevention?
 
 ## Interview Explanation Script
 

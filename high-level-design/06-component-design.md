@@ -73,6 +73,16 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Practical Interview Upgrade
+
+- Draw ownership boundaries: which component validates, stores, computes, fans out, and observes.
+- Keep slow or bursty work asynchronous only when delayed completion is acceptable.
+- Explain the failure behavior at each boundary.
+
+## Design Pressure Test
+
+Before moving on, answer: what breaks first at 10x load, what data can be stale, what operation must be idempotent, and what alert catches user pain before executives do?
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

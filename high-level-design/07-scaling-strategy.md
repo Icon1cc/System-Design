@@ -73,6 +73,16 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Practical Interview Upgrade
+
+- Identify the first scaling bottleneck before adding replicas or queues.
+- Distinguish horizontal scaling of stateless services from partitioning of stateful data.
+- Discuss hot keys, regional skew, write amplification, and cache invalidation.
+
+## Design Pressure Test
+
+Before moving on, answer: what breaks first at 10x load, what data can be stale, what operation must be idempotent, and what alert catches user pain before executives do?
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

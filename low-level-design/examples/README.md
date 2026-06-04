@@ -28,6 +28,26 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## LLD Review Checklist
+
+| Area | What to verify |
+|---|---|
+| Classes | Each class owns behavior, not only data. |
+| Invariants | The design names invalid states and where they are prevented. |
+| Relationships | Associations match the real domain: ownership, composition, dependency, or policy. |
+| Sequence | The sequence diagram includes validation, state load, domain action, persistence, and response. |
+| Extensibility | New policies, providers, algorithms, or channels can be added through focused interfaces. |
+| Concurrency | Duplicate commands, races, and retries have an explicit behavior. |
+| Tests | Happy path, invalid state, and boundary failure are testable without real infrastructure. |
+
+## Interview Practice Loop
+
+1. State requirements and constraints.
+2. List entities and invariants.
+3. Define classes and relationships.
+4. Walk one sequence diagram.
+5. Add one extension requirement and identify the smallest class or interface that changes.
+
 ## Mermaid Map
 
 ```mermaid

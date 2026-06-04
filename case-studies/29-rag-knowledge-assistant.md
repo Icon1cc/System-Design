@@ -71,13 +71,21 @@ Indexes should follow access patterns. If users fetch by owner and time, index `
 ## High-Level Architecture
 
 ```mermaid
+%% production-audit-diagram
 flowchart LR
-    Docs[Documents] --> Embed[Embedding pipeline]
-    Embed --> VectorDB[(Vector database)]
-    User[User] --> Query[Query service]
-    Query --> VectorDB
-    Query --> LLM[LLM]
-    LLM --> Answer[Grounded answer]
+    Source[Private sources] --> Ingest[Ingestion API]
+    Ingest --> Metadata[(Document metadata and ACLs)]
+    Ingest --> Chunk[Chunk and normalize]
+    Chunk --> Embed[Embedding workers]
+    Embed --> Vector[(Vector index)]
+    User[User question] --> Query[Query service]
+    Query --> Retriever[Hybrid retrieval]
+    Retriever --> Vector
+    Retriever --> ACL[Post-retrieval ACL filter]
+    ACL --> Rerank[Reranker]
+    Rerank --> LLM[LLM answer generator]
+    LLM --> Eval[Grounding and citation checks]
+    Eval --> User
 ```
 
 ## Detailed Component Design
@@ -118,6 +126,38 @@ The first bottleneck to watch is Permission filtering, hallucination risk, and s
 - Precomputation lowers read latency but increases write complexity and invalidation risk.
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
+
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a RAG knowledge assistant problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Document metadata, ACLs, source version, chunk records, embedding version, and answer audit logs. |
+| Derived systems | Vector index entries, keyword index, retrieval cache, prompt context, evaluations, and citation summaries. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Ingestion chunking and embedding are asynchronous. Query latency is dominated by retrieval, reranking, and model generation. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache embeddings and retrieval results only when tenant, ACL, source version, and query normalization match. State what stale data means to the user. |
+| Security boundary | Tenant isolation, document permissions, prompt-injection defense, citation grounding, data retention, and model-provider boundaries are central. |
+
+## Concrete Failure Scenarios
+
+- A stale vector index can answer from deleted or unauthorized content. Enforce ACLs after retrieval and before generation.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track retrieval recall, citation coverage, hallucination reports, ACL-filter drops, embedding lag, and model timeout rate.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+More context can improve answer quality but increases latency, cost, and prompt-injection surface area.
+
+## Staff-Level Interview Drills
+
+- Where are permissions enforced in the retrieval path?
+- How do you know an answer is grounded?
+- What happens when a document is deleted but embeddings remain?
 
 ## Interview Explanation Script
 

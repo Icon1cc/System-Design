@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Skipping privacy filtering in derived timelines.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate draw data flow, ownership, and failure boundaries? |
+| Strong answer | Strong candidates keep diagrams small, label stores and async paths, and deep dive one flow. |
+| Weak answer | Weak candidates draw many unlabeled boxes. |
+| Common trap | Trap: diagrams that do not match APIs or data model. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

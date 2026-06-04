@@ -120,6 +120,38 @@ The first bottleneck to watch is Large uploads, resumability, and permission che
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a file storage problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Metadata store for users, folders, versions, permissions, and content-addressed block references. |
+| Derived systems | Sync cursors, thumbnail previews, search index, deduplicated block index, and activity feed. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Upload bandwidth, block storage growth, sync fanout, and metadata writes dominate. Small file metadata can be more expensive than raw bytes. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache metadata lists and previews. Do not cache permission decisions without short TTLs and invalidation on ACL changes. State what stale data means to the user. |
+| Security boundary | Encrypt blocks, validate sharing permissions, scan malware, and audit external shares. |
+
+## Concrete Failure Scenarios
+
+- Partial uploads need resumable sessions. Conflicting edits need deterministic versioning rather than last-writer hidden data loss.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track upload completion rate, sync lag, metadata p99, block dedupe ratio, and conflict rate.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Content-addressed blocks reduce storage and support resumable sync, but they require metadata correctness and careful access control.
+
+## Staff-Level Interview Drills
+
+- How do clients recover after losing connectivity mid-upload?
+- How are shared-folder permission changes propagated?
+- What is the conflict resolution policy for simultaneous edits?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

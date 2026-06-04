@@ -119,6 +119,38 @@ The first bottleneck to watch is Large abusive uploads and hot public pastes. Ot
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a paste sharing problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Paste metadata and content pointer, with immutable content blobs and mutable moderation/status records. |
+| Derived systems | Rendered-cache entries, search index, abuse signals, and expiration queues. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Reads for public pastes and bot scraping dominate writes. Storage growth is controlled by expiry, size limits, and deduplication. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache rendered public pastes and metadata. Purge immediately on privacy change, expiry, or abuse takedown. State what stale data means to the user. |
+| Security boundary | Limit anonymous creation, scan public content, protect private paste tokens, and rate limit scraping. |
+
+## Concrete Failure Scenarios
+
+- Expired or private pastes must not reappear from cache. Abuse scanning delays should not block private draft creation unless policy requires it.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track create latency, read p99, abuse queue lag, cache purge latency, and storage growth per retention class.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Immutable content simplifies caching and audit. Mutable pastes improve user experience but complicate history, invalidation, and moderation.
+
+## Staff-Level Interview Drills
+
+- How would you stop automated scraping of popular public pastes?
+- What changes if pastes can be edited?
+- Which data must be deleted after expiry versus only hidden?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

@@ -73,6 +73,16 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Practical Interview Upgrade
+
+- Convert vague requirements into observable behavior: latency target, durability expectation, consistency need, and abuse boundary.
+- Ask which users, workflows, and data types are out of scope.
+- State the tradeoff created by each non-functional requirement.
+
+## Design Pressure Test
+
+Before moving on, answer: what breaks first at 10x load, what data can be stale, what operation must be idempotent, and what alert catches user pain before executives do?
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

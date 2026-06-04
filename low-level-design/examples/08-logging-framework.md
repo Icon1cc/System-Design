@@ -78,6 +78,27 @@ GET /v1/logs/search
 PUT /v1/logging/config
 ```
 
+## Design Review Upgrade
+
+| Review point | Strong design answer |
+|---|---|
+| Core classes | Logger, LogEvent, Formatter, Appender, Sink, LevelFilter, AsyncDispatcher |
+| Main invariant | Filtering must happen before expensive formatting when possible, and async logging must define behavior when the queue is full. |
+| Pattern fit | Chain of responsibility for filters, Strategy for formatters, Adapter for sinks, Producer-consumer for async dispatch. |
+| Test focus | Cover invalid state, duplicate commands, concurrent updates, and boundary failures before adding convenience methods. |
+
+## Class Relationship Diagram
+
+```mermaid
+classDiagram
+    Logger --> LevelFilter
+    Logger --> LogEvent
+    LogEvent --> Formatter
+    Logger --> AsyncDispatcher
+    AsyncDispatcher --> Appender
+    Appender --> Sink
+```
+
 ## Sequence Diagram
 
 ```mermaid

@@ -28,6 +28,25 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## Diagram Quality Rules
+
+- Draw the user-facing workflow before drawing infrastructure details.
+- Label source-of-truth stores differently from caches, queues, indexes, and analytics stores.
+- Show asynchronous paths with queues or event streams when completion can lag.
+- Keep diagrams small enough to explain in one minute.
+- Add failure-relevant boundaries: external providers, regional edges, auth checks, and derived stores.
+- Make the diagram match the APIs and data model in the text.
+
+## Diagram Review Checklist
+
+| Problem | Better fix |
+|---|---|
+| Too many generic boxes | Replace labels like service and database with ownership: payment intent service, ledger, idempotency store. |
+| Missing data ownership | Mark the source of truth and derived systems explicitly. |
+| No failure path | Add the queue, retry worker, fallback, or degradation path that matters most. |
+| Unclear scale story | Show partitioning, fanout, cache placement, or regional boundary only where it changes the design. |
+| Diagram contradicts text | Update the diagram or the explanation before practicing the answer. |
+
 ## Mermaid Map
 
 ```mermaid

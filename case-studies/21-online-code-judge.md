@@ -119,6 +119,38 @@ The first bottleneck to watch is Sandbox escapes, noisy neighbors, and queue lat
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a online code judge problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Submission record, problem definitions, test-case versions, verdict state, and user identity. |
+| Derived systems | Queue status, leaderboard, plagiarism signals, cached compile artifacts, and analytics. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Execution workers, sandbox isolation, and burst submissions during contests dominate. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache problem statements and compile artifacts where safe. Do not cache verdicts across changed test-case versions. State what stale data means to the user. |
+| Security boundary | Sandbox untrusted code, isolate tenants, strip secrets, prevent network access, and audit admin test updates. |
+
+## Concrete Failure Scenarios
+
+- A stuck or malicious submission must not exhaust worker capacity. Time, memory, process, and network limits need enforcement.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track queue age, compile failure rate, worker saturation, sandbox escapes, verdict latency, and contest p99.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+More accurate judging with large hidden tests increases cost and latency. Parallel judging improves speed but complicates resource fairness.
+
+## Staff-Level Interview Drills
+
+- How do you isolate untrusted code safely?
+- How do test-case changes affect old submissions?
+- What happens when contest traffic spikes 100x?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

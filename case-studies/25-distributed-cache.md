@@ -119,6 +119,38 @@ The first bottleneck to watch is Hot keys, node churn, and stale replicated valu
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a distributed cache problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Cache configuration, ownership ring, health state, and optional backing store for authoritative data. |
+| Derived systems | Replica placement, hot-key telemetry, eviction stats, and client routing maps. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Read QPS, hot keys, memory pressure, and network bandwidth dominate. Write traffic matters for invalidation and replication. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | This is the cache, so explain TTLs, eviction, consistency, replication, warmup, and stale-read semantics clearly. State what stale data means to the user. |
+| Security boundary | Protect tenant isolation, encrypt sensitive values, and prevent cache poisoning from untrusted clients. |
+
+## Concrete Failure Scenarios
+
+- Node loss must remap keys without a total cache miss storm. Hot keys need replication or request coalescing.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track hit rate, p99 get/set latency, eviction rate, memory fragmentation, key skew, and remap storms.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Replication improves availability and hot-key handling but increases memory and write amplification. Consistent hashing limits remapping but complicates balancing.
+
+## Staff-Level Interview Drills
+
+- How does the cluster rebalance after node failure?
+- How do you handle a single extremely hot key?
+- What stale data is acceptable?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

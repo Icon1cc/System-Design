@@ -87,6 +87,27 @@ POST /v1/parking/tickets/{ticket_id}/checkout
 GET /v1/parking/availability
 ```
 
+## Design Review Upgrade
+
+| Review point | Strong design answer |
+|---|---|
+| Core classes | ParkingLot, ParkingFloor, ParkingSpot, Vehicle, Ticket, PricingPolicy, PaymentService |
+| Main invariant | A spot cannot be assigned to two active tickets, and a ticket cannot be closed before payment or a manual override. |
+| Pattern fit | Strategy for pricing and spot assignment, Repository for persistence, State pattern for ticket lifecycle. |
+| Test focus | Cover invalid state, duplicate commands, concurrent updates, and boundary failures before adding convenience methods. |
+
+## Class Relationship Diagram
+
+```mermaid
+classDiagram
+    ParkingLot --> ParkingFloor
+    ParkingFloor --> ParkingSpot
+    Ticket --> Vehicle
+    Ticket --> ParkingSpot
+    Ticket --> PricingPolicy
+    Ticket --> PaymentService
+```
+
 ## Sequence Diagram
 
 ```mermaid

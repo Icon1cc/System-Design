@@ -28,6 +28,12 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## Beginner Progression
+
+- Learn partial failure before algorithms: one node can be slow, partitioned, stale, or duplicated while the product is still running.
+- For each coordination mechanism, name what it protects and what availability or latency cost it adds.
+- Practice distinguishing strong consistency, eventual consistency, idempotency, replay, and repair.
+
 ## Mermaid Map
 
 ```mermaid

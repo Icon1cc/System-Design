@@ -28,6 +28,12 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## Beginner Progression
+
+- Study caching as a correctness tradeoff: faster reads in exchange for invalidation and stale-data risk.
+- For each cache, define key, value, TTL, owner, invalidation event, and stale behavior.
+- Practice explaining why some data should not be cached.
+
 ## Mermaid Map
 
 ```mermaid

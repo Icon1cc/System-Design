@@ -71,13 +71,19 @@ Indexes should follow access patterns. If users fetch by owner and time, index `
 ## High-Level Architecture
 
 ```mermaid
+%% production-audit-diagram
 flowchart LR
-    Writer[Post writer] --> Fanout[Fanout service]
-    Fanout --> FeedCache[(Feed cache)]
+    Author[Author] --> PostAPI[Post service]
+    PostAPI --> PostStore[(Post store)]
+    PostAPI --> Fanout[Fanout workers]
+    Fanout --> Timeline[(Candidate timeline cache)]
+    Graph[(Social graph)] --> Fanout
     Viewer[Viewer] --> FeedAPI[Feed API]
-    FeedAPI --> FeedCache
-    FeedAPI --> Ranking[Ranking service]
-    Ranking --> Viewer
+    FeedAPI --> Timeline
+    FeedAPI --> Privacy[Privacy filter]
+    FeedAPI --> Ranker[Ranking service]
+    Privacy --> Ranker
+    Ranker --> Response[Personalized feed]
 ```
 
 ## Detailed Component Design
@@ -118,6 +124,38 @@ The first bottleneck to watch is Ranking latency, privacy filtering, and stale s
 - Precomputation lowers read latency but increases write complexity and invalidation risk.
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
+
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a Facebook-style news feed problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Post store, social graph, privacy settings, block lists, and moderation state. |
+| Derived systems | Precomputed timeline cache, ranking feature store, notification fanout, and engagement analytics. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Feed reads dominate, but privacy and ranking make the read path expensive. Popular publishers and viral posts create fanout skew. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache candidate timelines, not final unchecked feeds. Reapply privacy and deletion filters close to read time. State what stale data means to the user. |
+| Security boundary | Privacy is a correctness requirement: enforce audience, block, group, and moderation state on every feed assembly path. |
+
+## Concrete Failure Scenarios
+
+- A privacy change must take effect even if timeline invalidation is delayed. Ranking failure should fall back to chronological or cached candidates.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track feed p99, candidate count, privacy-filter drops, fanout lag, ranking timeouts, and stale-feed rate.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Precomputed feeds reduce latency but risk stale or privacy-invalid content. On-demand assembly is fresher but can be too slow at high fanout.
+
+## Staff-Level Interview Drills
+
+- How do you handle a user with millions of followers?
+- Where is privacy enforced for cached timelines?
+- What happens if the ranking service times out?
 
 ## Interview Explanation Script
 

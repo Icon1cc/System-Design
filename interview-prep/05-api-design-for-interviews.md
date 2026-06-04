@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Relying on frontend tenant IDs.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate express workflows as safe contracts? |
+| Strong answer | Strong candidates include idempotency, pagination, status transitions, auth, and errors. |
+| Weak answer | Weak candidates expose database tables as endpoints. |
+| Common trap | Trap: omitting retry behavior for unsafe writes. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

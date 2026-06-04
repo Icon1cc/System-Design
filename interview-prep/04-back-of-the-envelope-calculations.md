@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Ignoring data residency and replica lag.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate do quick approximations under pressure? |
+| Strong answer | Strong candidates show units, assumptions, and the decision each number affects. |
+| Weak answer | Weak candidates chase precision and lose the architecture. |
+| Common trap | Trap: mixing daily volume, average QPS, and peak QPS. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

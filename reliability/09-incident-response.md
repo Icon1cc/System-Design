@@ -73,6 +73,14 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Senior Engineer Lens
+
+- Incident response is a system feature: detection, triage, mitigation, communication, and learning.
+- Good design includes runbooks, feature flags, rollback paths, and ownership before incidents happen.
+- Watch mean time to detect, mitigate, recover, and complete follow-up actions.
+
+In a senior interview, connect the mechanism to blast radius, rollout, ownership, and the first operational signal that proves the design is failing.
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

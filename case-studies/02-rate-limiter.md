@@ -118,6 +118,38 @@ The first bottleneck to watch is Clock skew, hot API keys, and inconsistent deci
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a rate limiter problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Policy definitions and atomic usage counters for each subject, endpoint, tenant, and time window. |
+| Derived systems | Local policy cache, decision logs, and abuse dashboards. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Decision latency is the product. Every protected request adds one limiter check, so counter storage hot keys matter more than policy writes. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache policies locally, but keep counters atomic in Redis, a purpose-built counter service, or sharded in-memory replicas with bounded inconsistency. State what stale data means to the user. |
+| Security boundary | Protect against IP rotation, shared NAT unfairness, bot token farming, and tenant-level quota bypass. |
+
+## Concrete Failure Scenarios
+
+- Decide fail-open for low-risk endpoints and fail-closed for write, payment, login, or abuse-sensitive endpoints. Document the blast radius.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track allow/deny rate, counter-store p99, hot subjects, policy-cache staleness, and fail-open decisions.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Token bucket allows bursts and simpler operation. Sliding window is fairer but more expensive. Fixed window is cheap but creates boundary spikes.
+
+## Staff-Level Interview Drills
+
+- What happens if the counter store is unavailable?
+- How do you prevent one tenant from creating hot counter keys?
+- How would regional limits combine with a global tenant quota?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

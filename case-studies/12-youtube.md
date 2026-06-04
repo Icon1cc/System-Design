@@ -71,12 +71,21 @@ Indexes should follow access patterns. If users fetch by owner and time, index `
 ## High-Level Architecture
 
 ```mermaid
+%% production-audit-diagram
 flowchart LR
-    Creator[Uploader] --> Transcode[Transcoding pipeline]
-    Transcode --> ObjectStore[(Video object storage)]
-    ObjectStore --> CDN[CDN edges]
-    Viewer[Viewer] --> CDN
-    Viewer --> Playback[Playback service]
+    Creator[Creator] --> UploadAPI[Upload API]
+    UploadAPI --> Metadata[(Video metadata)]
+    UploadAPI --> Raw[(Raw object storage)]
+    Raw --> TranscodeQ[[Transcode queue]]
+    TranscodeQ --> Workers[Transcode workers]
+    Workers --> Encoded[(Segment storage)]
+    Encoded --> CDN[CDN edges]
+    Viewer[Viewer] --> Playback[Playback service]
+    Playback --> Metadata
+    Playback --> CDN
+    Viewer --> Events[Watch event stream]
+    Events --> Analytics[(Analytics and ranking features)]
+    Metadata --> SearchIndex[Search indexing]
 ```
 
 ## Detailed Component Design
@@ -117,6 +126,38 @@ The first bottleneck to watch is Transcoding delay, CDN misses, and watch-event 
 - Precomputation lowers read latency but increases write complexity and invalidation risk.
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
+
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a YouTube-style video platform problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Video metadata, ownership, upload state, moderation state, and encoded asset manifest. |
+| Derived systems | Transcoded renditions, thumbnails, search index, recommendation features, and watch analytics. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Video delivery bandwidth and transcode queue capacity dominate. Watch-event volume can dwarf write volume. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Use CDN for segments and thumbnails, metadata caches for hot videos, and versioned manifests for safe rollout of new encodes. State what stale data means to the user. |
+| Security boundary | Content ownership, copyright takedown, abuse moderation, signed playback URLs, and upload scanning matter. |
+
+## Concrete Failure Scenarios
+
+- Transcoding can lag or fail without losing the raw upload. Playback should degrade by bitrate, region, or recommendations before failing the core video.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track upload-to-playable time, transcode queue age, CDN miss rate, rebuffering, startup latency, and watch-event backlog.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Pre-positioning popular videos improves playback but costs storage and bandwidth. On-demand fill is cheaper but creates regional cold-start pain.
+
+## Staff-Level Interview Drills
+
+- How do you keep playback working if recommendations are down?
+- What is the source of truth for a video after transcoding?
+- How do you handle a viral video with cold regional caches?
 
 ## Interview Explanation Script
 

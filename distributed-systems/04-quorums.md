@@ -73,6 +73,14 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Senior Engineer Lens
+
+- Quorums are a tunable contract between consistency, latency, and availability.
+- Explain read quorum, write quorum, overlap, stale reads, and hinted handoff or repair.
+- Watch p99 quorum latency and regions or nodes that frequently miss quorum.
+
+In a senior interview, connect the mechanism to blast radius, rollout, ownership, and the first operational signal that proves the design is failing.
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Skipping privacy filtering in derived timelines.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate drive the full loop without turning it into a memorized script? |
+| Strong answer | Strong candidates keep a visible structure, adapt to follow-ups, and summarize tradeoffs. |
+| Weak answer | Weak candidates jump to boxes, skip scope, and lose the interviewer. |
+| Common trap | Trap: treating the framework as a checklist instead of a conversation. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

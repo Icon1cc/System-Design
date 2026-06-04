@@ -73,6 +73,14 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Senior Engineer Lens
+
+- Use consensus only for state that truly needs agreement, such as leader election, membership, locks, or strongly consistent metadata.
+- Name quorum size, failure tolerance, leader behavior, and what happens during a network partition.
+- Watch commit latency, leader changes, log replication lag, and unavailable quorum incidents.
+
+In a senior interview, connect the mechanism to blast radius, rollout, ownership, and the first operational signal that proves the design is failing.
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

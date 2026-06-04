@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Relying on frontend tenant IDs.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate avoid behaviors that reduce trust? |
+| Strong answer | Strong candidates are explicit about assumptions, uncertainty, and tradeoffs. |
+| Weak answer | Weak candidates overstate certainty and skip failure modes. |
+| Common trap | Trap: sounding confident while the design has no correctness boundary. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

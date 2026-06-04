@@ -119,6 +119,38 @@ The first bottleneck to watch is Conflict resolution, large file sync, and permi
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a Dropbox/Drive-style sync problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Namespace metadata, file versions, block references, permissions, and sync cursors. |
+| Derived systems | Client sync queues, preview cache, search index, dedupe map, and activity feed. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Block upload/download bandwidth, metadata churn, and client reconnect storms dominate. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache folder listings and previews. Use versioned metadata and cursors so clients can resume safely. State what stale data means to the user. |
+| Security boundary | Encrypt data, enforce share permissions, scan malware, and audit public-link access. |
+
+## Concrete Failure Scenarios
+
+- Conflicting offline edits require explicit conflict files or merge rules. Partial block upload must be resumable and deduplicated.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track sync lag, upload resume rate, conflict count, metadata p99, and public-link abuse reports.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Block-level sync reduces bandwidth but complicates metadata and deduplication. Whole-file sync is simpler but expensive for large files.
+
+## Staff-Level Interview Drills
+
+- How do clients detect and resolve conflicts?
+- How do permissions apply to deduplicated blocks?
+- What happens after a client has been offline for months?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

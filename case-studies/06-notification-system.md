@@ -119,6 +119,38 @@ The first bottleneck to watch is Provider rate limits, duplicate sends, and pref
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a notification system problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Notification intent, user preferences, templates, delivery attempts, and provider response state. |
+| Derived systems | Rendered payload cache, provider health scores, digest batches, and suppression lists. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Fanout and provider throughput dominate. One product event can produce millions of channel-specific deliveries. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache templates and preferences with explicit invalidation. Do not cache consent or suppression data beyond a short safe TTL. State what stale data means to the user. |
+| Security boundary | Respect consent, unsubscribe, quiet hours, tenant boundaries, and PII minimization in provider payloads. |
+
+## Concrete Failure Scenarios
+
+- Provider outage should trigger fallback, delay, or suppression based on channel criticality. Duplicate sends need idempotency keys per recipient and channel.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track delivery success by provider, queue age, duplicate sends, template errors, and time-to-notify for critical events.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Immediate delivery improves timeliness but increases provider load. Digesting reduces noise and cost but delays information.
+
+## Staff-Level Interview Drills
+
+- Which notifications are transactional versus marketing?
+- How do retries avoid duplicate SMS charges?
+- What happens when preferences change while messages are queued?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

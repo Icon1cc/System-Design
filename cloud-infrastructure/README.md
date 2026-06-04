@@ -28,6 +28,12 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## Senior Review Lens
+
+- Use cloud primitives to express reliability, scale, security, and cost boundaries.
+- Discuss deployment, rollout, autoscaling, data residency, managed-service limits, and egress cost.
+- A senior answer explains operational ownership, not only which managed service to pick.
+
 ## Mermaid Map
 
 ```mermaid

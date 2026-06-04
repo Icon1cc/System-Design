@@ -84,6 +84,27 @@ POST /v1/elevators/{id}/car-requests
 GET /v1/elevators/{id}/state
 ```
 
+## Design Review Upgrade
+
+| Review point | Strong design answer |
+|---|---|
+| Core classes | ElevatorController, Scheduler, ElevatorCar, Door, Request, FloorButton, CarButton, Sensor |
+| Main invariant | An elevator car must not move with doors open, and scheduler decisions must preserve passenger safety before efficiency. |
+| Pattern fit | Strategy for scheduling, State pattern for car movement, Observer for sensor events. |
+| Test focus | Cover invalid state, duplicate commands, concurrent updates, and boundary failures before adding convenience methods. |
+
+## Class Relationship Diagram
+
+```mermaid
+classDiagram
+    ElevatorController --> Scheduler
+    Scheduler --> ElevatorCar
+    ElevatorCar --> Door
+    ElevatorCar --> Sensor
+    Request --> FloorButton
+    Request --> CarButton
+```
+
 ## Sequence Diagram
 
 ```mermaid

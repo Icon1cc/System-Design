@@ -28,6 +28,12 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## Beginner Progression
+
+- Learn databases through data promises: durability, consistency, query shape, indexes, transactions, replication, and recovery.
+- For each database type, ask what access pattern it optimizes and what operation becomes expensive.
+- Separate source-of-truth storage from caches, search indexes, analytics, and backups.
+
 ## Mermaid Map
 
 ```mermaid

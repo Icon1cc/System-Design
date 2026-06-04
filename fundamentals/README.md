@@ -28,6 +28,12 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## Beginner Progression
+
+- Start with users, workflows, data, latency, availability, and scaling vocabulary.
+- Practice by explaining one request path without naming any vendor technology.
+- Advance only when you can describe the source of truth, failure path, and tradeoff in plain language.
+
 ## Mermaid Map
 
 ```mermaid

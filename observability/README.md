@@ -28,6 +28,12 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## Senior Review Lens
+
+- Design observability around questions operators need to answer during incidents.
+- Connect logs, metrics, traces, dashboards, alerts, and sampling to concrete workflows.
+- A senior answer avoids vanity dashboards and names actionability, cost, and data retention.
+
 ## Mermaid Map
 
 ```mermaid

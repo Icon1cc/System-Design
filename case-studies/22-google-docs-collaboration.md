@@ -119,6 +119,38 @@ The first bottleneck to watch is Conflict resolution, presence, and reconnect be
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a Google Docs-style collaboration problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Document operation log or CRDT state, permissions, snapshots, and revision history. |
+| Derived systems | Presence, comments index, search index, export cache, and collaborator notifications. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Concurrent editing fanout, operation ordering, and document hot spots dominate. Most documents are cold, but shared live sessions are hot. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache snapshots and recent operations. Presence is ephemeral and should not be used for document correctness. State what stale data means to the user. |
+| Security boundary | Authorize document access on every connection, protect share links, and audit permission changes. |
+
+## Concrete Failure Scenarios
+
+- Clients can disconnect and reconnect with divergent local edits. The system needs deterministic merge and replay from a known version.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track operation latency, merge conflicts, reconnect replay size, document hot spots, and failed permission checks.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Operational transform can be efficient but complex. CRDTs simplify offline merge at the cost of metadata overhead and harder compaction.
+
+## Staff-Level Interview Drills
+
+- How do you merge edits from offline clients?
+- How are permissions enforced on a long-lived collaboration socket?
+- When do you snapshot or compact the operation log?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

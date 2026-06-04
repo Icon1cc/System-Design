@@ -32,31 +32,56 @@ Design a low-level model to decide whether a subject may perform an action under
 
 ```python
 from dataclasses import dataclass
-import time
+from typing import Protocol
 
 @dataclass
-class TokenBucket:
+class RateLimitPolicy:
+    policy_id: str
+    subject_key: str
     capacity: int
     refill_per_second: float
-    tokens: float
-    last_refill: float
+    version: int
 
-    def allow(self, now: float) -> bool:
-        elapsed = now - self.last_refill
-        self.tokens = min(self.capacity, self.tokens + elapsed * self.refill_per_second)
-        self.last_refill = now
-        if self.tokens < 1:
-            return False
-        self.tokens -= 1
-        return True
+@dataclass
+class Decision:
+    allowed: bool
+    remaining: int
+    retry_after_seconds: float
+    policy_version: int
+
+class Clock(Protocol):
+    def now_seconds(self) -> float:
+        ...
+
+class PolicyRepository(Protocol):
+    def policy_for(self, subject_id: str, action: str) -> RateLimitPolicy:
+        ...
+
+class CounterStore(Protocol):
+    def consume_token_atomic(
+        self,
+        key: str,
+        capacity: int,
+        refill_per_second: float,
+        now_seconds: float,
+    ) -> tuple[bool, int, float]:
+        ...
 
 class RateLimiter:
-    def __init__(self):
-        self.buckets: dict[str, TokenBucket] = {}
+    def __init__(self, policies: PolicyRepository, counters: CounterStore, clock: Clock):
+        self.policies = policies
+        self.counters = counters
+        self.clock = clock
 
-    def check(self, subject_id: str) -> bool:
-        bucket = self.buckets.setdefault(subject_id, TokenBucket(100, 10, 100, time.time()))
-        return bucket.allow(time.time())
+    def check(self, subject_id: str, action: str) -> Decision:
+        policy = self.policies.policy_for(subject_id, action)
+        allowed, remaining, retry_after = self.counters.consume_token_atomic(
+            key=f"{policy.policy_id}:{policy.subject_key}",
+            capacity=policy.capacity,
+            refill_per_second=policy.refill_per_second,
+            now_seconds=self.clock.now_seconds(),
+        )
+        return Decision(allowed, remaining, retry_after, policy.version)
 ```
 
 ## Relationships
@@ -69,6 +94,26 @@ The API layer converts requests into commands. The service layer coordinates the
 POST /v1/rate-limits/check
 PUT /v1/rate-limits/policies/{policy_id}
 GET /v1/rate-limits/usage/{subject_id}
+```
+
+## Design Review Upgrade
+
+| Review point | Strong design answer |
+|---|---|
+| Core classes | RateLimiter, RateLimitPolicy, Algorithm, CounterStore, Clock, Decision |
+| Main invariant | A decision must be based on one policy version and one atomic counter update for the selected subject key. |
+| Pattern fit | Strategy for algorithms, Repository for policies, Adapter for counter storage, Clock injection for tests. |
+| Test focus | Cover invalid state, duplicate commands, concurrent updates, and boundary failures before adding convenience methods. |
+
+## Class Relationship Diagram
+
+```mermaid
+classDiagram
+    RateLimiter --> RateLimitPolicy
+    RateLimiter --> Algorithm
+    Algorithm --> CounterStore
+    Algorithm --> Clock
+    RateLimiter --> Decision
 ```
 
 ## Sequence Diagram

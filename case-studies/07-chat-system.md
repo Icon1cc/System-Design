@@ -118,6 +118,38 @@ The first bottleneck to watch is Large groups, offline delivery, and ordering gu
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a chat system problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Message log per conversation, membership state, and delivery/read receipts. |
+| Derived systems | Inbox previews, push notifications, presence, unread counts, and search index. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Connection count, message fanout, and offline sync dominate. Large groups change the fanout strategy. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache recent messages and conversation metadata. Presence should be ephemeral and never the source of truth for membership. State what stale data means to the user. |
+| Security boundary | Authorize membership on send and read, encrypt transport, protect attachments, and audit admin access. |
+
+## Concrete Failure Scenarios
+
+- WebSocket delivery is not durable. Clients must resume from last acknowledged sequence number after reconnect.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track connected clients, send-to-ack latency, reconnect sync duration, dropped pushes, and per-conversation backlog.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Per-conversation ordering is practical. Global ordering is costly and not useful for most chat products.
+
+## Staff-Level Interview Drills
+
+- How do clients recover missed messages after reconnect?
+- How does a 100,000 member group change fanout?
+- What is the ordering guarantee and where is it enforced?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

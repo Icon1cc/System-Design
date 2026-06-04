@@ -74,6 +74,14 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Senior Engineer Lens
+
+- Retries are load multipliers unless bounded by deadlines, jitter, budgets, and idempotency.
+- Circuit breakers protect dependencies but must define fallback and recovery behavior.
+- Watch retry rate, timeout rate, breaker open duration, and downstream saturation together.
+
+In a senior interview, connect the mechanism to blast radius, rollout, ownership, and the first operational signal that proves the design is failing.
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

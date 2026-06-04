@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Routing to instances that are alive but not ready.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate identify the first real bottleneck? |
+| Strong answer | Strong candidates separate stateless scaling, partitioning, replication, queues, and backpressure. |
+| Weak answer | Weak candidates scale everything before measuring anything. |
+| Common trap | Trap: ignoring hot partitions and write amplification. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

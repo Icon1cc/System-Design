@@ -72,6 +72,26 @@ PUT /v1/cache/{key}
 DELETE /v1/cache/{key}
 ```
 
+## Design Review Upgrade
+
+| Review point | Strong design answer |
+|---|---|
+| Core classes | Cache, CacheEntry, Storage, EvictionPolicy, Loader, MetricsCollector |
+| Main invariant | A get operation must not return an expired entry, and eviction must keep storage within capacity after writes. |
+| Pattern fit | Strategy for eviction, Decorator for metrics, Adapter for storage backends. |
+| Test focus | Cover invalid state, duplicate commands, concurrent updates, and boundary failures before adding convenience methods. |
+
+## Class Relationship Diagram
+
+```mermaid
+classDiagram
+    Cache --> Storage
+    Cache --> EvictionPolicy
+    Cache --> Loader
+    Storage --> CacheEntry
+    Cache --> MetricsCollector
+```
+
 ## Sequence Diagram
 
 ```mermaid

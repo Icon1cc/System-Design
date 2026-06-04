@@ -119,6 +119,38 @@ The first bottleneck to watch is Inventory races, flash sales, and checkout reli
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a Amazon-style ecommerce problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Product catalog, inventory reservations, order state, payment state, and fulfillment state. |
+| Derived systems | Search index, recommendation features, cart cache, price cache, and delivery estimates. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Catalog reads dominate, but checkout correctness depends on inventory and payment coordination. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache catalog and price displays with versioning. Revalidate price, inventory, and promotions at checkout. State what stale data means to the user. |
+| Security boundary | Protect payment data, account takeover paths, seller abuse, fake reviews, and inventory manipulation. |
+
+## Concrete Failure Scenarios
+
+- Overselling and stuck orders are critical. Use reservation holds, order state machines, and compensating actions.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track checkout conversion, reservation expiry, payment failures, inventory mismatch, search p99, and fulfillment lag.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Strong inventory checks reduce oversell but increase checkout latency. Optimistic reservations improve throughput but require cancellation and customer messaging.
+
+## Staff-Level Interview Drills
+
+- How do you handle inventory changing during checkout?
+- Which catalog data can be stale?
+- How do you recover an order when payment succeeds but fulfillment fails?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

@@ -72,6 +72,26 @@ POST /v1/groups/{id}/expenses
 GET /v1/users/{id}/balances
 ```
 
+## Design Review Upgrade
+
+| Review point | Strong design answer |
+|---|---|
+| Core classes | Group, Member, Expense, SplitStrategy, Ledger, SettlementService |
+| Main invariant | Every expense must balance: sum(debits) equals sum(credits), and settlements must reduce outstanding balances deterministically. |
+| Pattern fit | Strategy for split calculation, Value objects for money, Repository for ledger persistence. |
+| Test focus | Cover invalid state, duplicate commands, concurrent updates, and boundary failures before adding convenience methods. |
+
+## Class Relationship Diagram
+
+```mermaid
+classDiagram
+    Group --> Member
+    Group --> Expense
+    Expense --> SplitStrategy
+    Expense --> Ledger
+    Ledger --> SettlementService
+```
+
 ## Sequence Diagram
 
 ```mermaid

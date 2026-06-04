@@ -28,6 +28,12 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## Beginner Progression
+
+- Study networking as the path one request takes: DNS, connection, TLS, protocol, proxy, load balancer, and response.
+- For each layer, ask what can timeout, retry, cache, or fail independently.
+- Connect network choices to latency, reliability, security, and observability.
+
 ## Mermaid Map
 
 ```mermaid

@@ -75,6 +75,14 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Senior Engineer Lens
+
+- Tail latency dominates fanout systems because the slowest dependency controls the response.
+- Use deadlines, hedged requests, request coalescing, cache warming, and load shedding deliberately.
+- Watch p95, p99, p999, queue wait, and dependency contribution to user-visible latency.
+
+In a senior interview, connect the mechanism to blast radius, rollout, ownership, and the first operational signal that proves the design is failing.
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

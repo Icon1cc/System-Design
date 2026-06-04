@@ -28,6 +28,12 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## Senior Review Lens
+
+- Optimize the percentile that matters to users, not the easiest average.
+- Separate CPU, memory, disk, network, lock contention, queueing, and dependency latency.
+- A senior answer states the measurement plan before proposing the optimization.
+
 ## Mermaid Map
 
 ```mermaid

@@ -71,13 +71,17 @@ Indexes should follow access patterns. If users fetch by owner and time, index `
 ## High-Level Architecture
 
 ```mermaid
+%% production-audit-diagram
 flowchart LR
-    Merchant[Merchant] --> API[Payment API]
-    API --> Idempotency[Idempotency store]
-    API --> Ledger[(Ledger)]
+    Merchant[Merchant client] --> API[Payment API]
+    API --> Idempotency[(Idempotency store)]
+    API --> Intent[(Payment intent state)]
+    API --> Ledger[(Append-only ledger)]
     API --> Processor[External processor]
-    Processor --> Webhook[Webhook handler]
-    Webhook --> Ledger
+    Processor --> Webhook[Webhook receiver]
+    Webhook --> Reconcile[Reconciliation worker]
+    Reconcile --> Ledger
+    Ledger --> Reports[Merchant reports]
 ```
 
 ## Detailed Component Design
@@ -118,6 +122,38 @@ The first bottleneck to watch is Idempotency, reconciliation, and exactly-once u
 - Precomputation lowers read latency but increases write complexity and invalidation risk.
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
+
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a Stripe-style payment system problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Append-only ledger, payment intent state, idempotency records, processor interactions, and reconciliation records. |
+| Derived systems | Merchant dashboards, risk features, settlement reports, and webhook delivery state. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Payment writes are moderate compared with reads, but correctness, idempotency, and external processor latency dominate architecture. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache merchant configuration and public keys. Never cache ledger balance as authoritative payment state. State what stale data means to the user. |
+| Security boundary | PCI scope reduction, tokenization, least-privilege merchant access, fraud checks, and immutable audit logs are non-negotiable. |
+
+## Concrete Failure Scenarios
+
+- External processors and webhooks are unreliable. The system needs durable retries, reconciliation, and idempotent state transitions.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track authorization latency, duplicate idempotency keys, ledger imbalance, webhook retry age, processor error rate, and reconciliation gaps.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Synchronous confirmation improves merchant UX but couples latency to processors. Asynchronous confirmation is safer under failures but needs explicit state in APIs.
+
+## Staff-Level Interview Drills
+
+- How do you guarantee a card is not charged twice after client retries?
+- How does reconciliation find missing processor events?
+- Which operations require strong consistency?
 
 ## Interview Explanation Script
 

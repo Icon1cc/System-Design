@@ -60,6 +60,14 @@ A concise interview sentence is: "For this requirement, networking basics helps 
 
 Design a tiny service where networking basics is the central decision. Write the functional requirement, non-functional requirement, data model, happy path, failure path, and the first metric you would alert on.
 
+## Beginner Learning Path
+
+- A network is how components talk, not magic between boxes.
+- Learn DNS, TCP, TLS, HTTP, and load balancers as a chain in one request.
+- When confused, ask what connection is opened, what bytes are sent, and what timeout applies.
+
+A useful beginner test is to explain the concept using one concrete workflow, then explain the first thing that breaks when traffic, data size, or failure probability increases.
+
 ## Mermaid Diagram
 
 ```mermaid

@@ -60,6 +60,14 @@ A concise interview sentence is: "For this requirement, distributed systems basi
 
 Design a tiny service where distributed systems basics is the central decision. Write the functional requirement, non-functional requirement, data model, happy path, failure path, and the first metric you would alert on.
 
+## Beginner Learning Path
+
+- A distributed system is many machines pretending to be one product.
+- Learn partial failure first: one machine can be slow while the others look healthy.
+- Ask where coordination is required and where eventual repair is acceptable.
+
+A useful beginner test is to explain the concept using one concrete workflow, then explain the first thing that breaks when traffic, data size, or failure probability increases.
+
 ## Mermaid Diagram
 
 ```mermaid

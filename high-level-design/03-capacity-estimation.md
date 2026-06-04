@@ -74,6 +74,16 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Practical Interview Upgrade
+
+- Estimate only numbers that change the design: QPS, peak multiplier, payload size, storage growth, and fanout.
+- Call out the dominant resource: CPU, memory, disk, network, external API quota, or human operations.
+- Use estimates to justify partitioning, cache placement, queue depth, and retention.
+
+## Design Pressure Test
+
+Before moving on, answer: what breaks first at 10x load, what data can be stale, what operation must be idempotent, and what alert catches user pain before executives do?
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

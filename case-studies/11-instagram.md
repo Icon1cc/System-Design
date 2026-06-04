@@ -119,6 +119,38 @@ The first bottleneck to watch is Media processing backlogs and hot influencer po
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a Instagram-style media feed problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Media metadata, object pointers, author graph, captions, comments, likes, and visibility state. |
+| Derived systems | Feed cache, story trays, thumbnail variants, search tags, and recommendation features. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | CDN bandwidth, image/video transformations, feed reads, and celebrity writes dominate. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Use versioned media objects and CDN caching. Keep social graph and visibility checks fresh enough to avoid exposing private media. State what stale data means to the user. |
+| Security boundary | Moderation, copyright reports, private accounts, comment abuse controls, and secure media URLs are core. |
+
+## Concrete Failure Scenarios
+
+- Upload can succeed while processing is incomplete. Clients need status and fallback thumbnails rather than broken posts.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track upload-to-visible time, CDN hit rate, transform failures, feed p99, and moderation queue age.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Precomputing feeds and media variants improves reads but increases storage, invalidation, and write amplification.
+
+## Staff-Level Interview Drills
+
+- How are stories different from permanent posts?
+- How do private-account changes affect cached feeds?
+- Which video variants are generated eagerly?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

@@ -71,12 +71,18 @@ Indexes should follow access patterns. If users fetch by owner and time, index `
 ## High-Level Architecture
 
 ```mermaid
+%% production-audit-diagram
 flowchart LR
-    Creator[Uploader] --> Transcode[Transcoding pipeline]
-    Transcode --> ObjectStore[(Video object storage)]
-    ObjectStore --> CDN[CDN edges]
-    Viewer[Viewer] --> CDN
-    Viewer --> Playback[Playback service]
+    Device[Client device] --> Control[Playback control plane]
+    Control --> Entitlement[Entitlement and licensing]
+    Control --> Manifest[Manifest service]
+    Manifest --> CDN[Nearest CDN edge]
+    CDN --> Device
+    Origin[(Encoded title origin)] --> CDN
+    Device --> Events[Viewing events]
+    Events --> Reco[Recommendation pipeline]
+    Reco --> Rows[Personalized rows]
+    Rows --> Control
 ```
 
 ## Detailed Component Design
@@ -117,6 +123,38 @@ The first bottleneck to watch is Regional licensing, device adaptation, and CDN 
 - Precomputation lowers read latency but increases write complexity and invalidation risk.
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
+
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a Netflix-style streaming service problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Catalog metadata, licensing windows, entitlement state, playback sessions, and encoded title manifests. |
+| Derived systems | Personalized rows, recommendation candidates, CDN placement plans, viewing analytics, and device profiles. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Peak evening streaming bandwidth dominates. Control-plane requests are small compared with segment delivery. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | CDN-cache encoded segments aggressively. Cache personalization carefully because entitlement, maturity rating, and regional licensing can change. State what stale data means to the user. |
+| Security boundary | Enforce regional licensing, account entitlement, DRM, device limits, and signed playback manifests. |
+
+## Concrete Failure Scenarios
+
+- If personalization is degraded, serve safe fallback rows. If an edge cache misses, origin fill should be protected from thundering herds.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track startup time, rebuffer ratio, CDN fill errors, entitlement denials, device-specific failures, and recommendation timeout rate.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Deep personalization improves engagement but creates tail latency and correctness risks. Separating control plane from video data plane keeps playback resilient.
+
+## Staff-Level Interview Drills
+
+- How do licensing changes propagate to cached manifests?
+- What fails open and what fails closed during an outage?
+- How do you protect origin storage during a regional cache miss storm?
 
 ## Interview Explanation Script
 

@@ -60,6 +60,14 @@ A concise interview sentence is: "For this requirement, database basics helps be
 
 Design a tiny service where database basics is the central decision. Write the functional requirement, non-functional requirement, data model, happy path, failure path, and the first metric you would alert on.
 
+## Beginner Learning Path
+
+- A database is the system of record for facts the product cannot lose.
+- Learn tables, indexes, transactions, replication, and backups through one write and one read.
+- Ask what must be correct immediately and what can be rebuilt later.
+
+A useful beginner test is to explain the concept using one concrete workflow, then explain the first thing that breaks when traffic, data size, or failure probability increases.
+
 ## Mermaid Diagram
 
 ```mermaid

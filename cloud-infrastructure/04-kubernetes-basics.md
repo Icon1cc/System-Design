@@ -74,6 +74,14 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Senior Engineer Lens
+
+- Kubernetes solves deployment and orchestration problems, not poor service boundaries.
+- Discuss readiness, liveness, requests, limits, rollout strategy, pod disruption budgets, and autoscaling.
+- Watch restart loops, throttling, eviction, rollout error rate, and noisy-neighbor effects.
+
+In a senior interview, connect the mechanism to blast radius, rollout, ownership, and the first operational signal that proves the design is failing.
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

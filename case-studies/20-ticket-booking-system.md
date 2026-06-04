@@ -119,6 +119,38 @@ The first bottleneck to watch is Hot events, hold expiry, and fairness. Other co
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a ticket booking problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Event inventory, seat map, holds, orders, payment state, and admission entitlement. |
+| Derived systems | Search cache, availability summaries, virtual queue position, fraud signals, and notifications. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Sale launches create burst traffic, seat contention, and bot pressure far beyond steady state. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache event metadata and seat-map snapshots, but validate individual seat holds against the source of truth. State what stale data means to the user. |
+| Security boundary | Bot mitigation, account limits, fraud scoring, payment security, and ticket transfer controls are central. |
+
+## Concrete Failure Scenarios
+
+- Seat double-sell is the critical failure. Holds need expiry, payment timeout handling, and deterministic release.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track queue wait, hold success rate, payment timeout, double-book prevention errors, and bot rejection rate.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+A virtual queue sacrifices immediacy to protect fairness and system stability. Real-time seat selection improves UX but raises contention.
+
+## Staff-Level Interview Drills
+
+- How do you keep a Taylor-scale launch stable?
+- How long should seat holds last?
+- What changes for assigned seats versus general admission?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

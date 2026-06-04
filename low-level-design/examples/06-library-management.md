@@ -71,6 +71,27 @@ POST /v1/loans
 POST /v1/loans/{id}/return
 ```
 
+## Design Review Upgrade
+
+| Review point | Strong design answer |
+|---|---|
+| Core classes | Catalog, BookTitle, BookCopy, Member, Loan, Reservation, FinePolicy |
+| Main invariant | One physical copy can have at most one active loan, and a reservation can only be fulfilled by an available eligible copy. |
+| Pattern fit | State pattern for copy availability, Strategy for fine policy, Repository for catalog lookup. |
+| Test focus | Cover invalid state, duplicate commands, concurrent updates, and boundary failures before adding convenience methods. |
+
+## Class Relationship Diagram
+
+```mermaid
+classDiagram
+    Catalog --> BookTitle
+    BookTitle --> BookCopy
+    Member --> Loan
+    Member --> Reservation
+    Loan --> BookCopy
+    Loan --> FinePolicy
+```
+
 ## Sequence Diagram
 
 ```mermaid

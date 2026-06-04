@@ -119,6 +119,38 @@ The first bottleneck to watch is Variant generation backlog and CDN invalidation
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a image hosting problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Image metadata, owner, visibility, original object pointer, transformation state, and moderation status. |
+| Derived systems | Thumbnail variants, CDN cache, search tags, EXIF-stripped copies, and abuse classifier results. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Image delivery bandwidth and thumbnail fanout dominate. Uploads create asynchronous transformation and moderation load. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache public thumbnails and resized variants at CDN edges. Use versioned object keys to avoid stale image replacement bugs. State what stale data means to the user. |
+| Security boundary | Strip sensitive metadata, scan uploads, enforce visibility, and isolate transformation workers from untrusted image parser input. |
+
+## Concrete Failure Scenarios
+
+- Transformation failures should preserve the original and surface processing status. CDN purge must honor deletion and visibility changes.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track upload success, transform queue lag, CDN hit rate, moderation backlog, and delete propagation time.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Pre-generating variants reduces read latency but increases write cost and storage. On-demand transforms save storage but risk p99 spikes.
+
+## Staff-Level Interview Drills
+
+- Which image sizes do you precompute?
+- How fast must deleted private images disappear from CDN?
+- How do you defend image decoders from malicious files?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

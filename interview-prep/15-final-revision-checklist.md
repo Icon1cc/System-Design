@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Confusing complexity with seniority.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate close with a coherent production story? |
+| Strong answer | Strong candidates summarize requirements, architecture, bottlenecks, failures, and metrics. |
+| Weak answer | Weak candidates end abruptly after drawing. |
+| Common trap | Trap: no final tradeoff statement. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

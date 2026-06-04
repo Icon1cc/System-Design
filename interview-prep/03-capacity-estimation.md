@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Forgetting indexes and replication increase write cost.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate use rough math to change architecture? |
+| Strong answer | Strong candidates estimate peak QPS, storage, bandwidth, fanout, and dominant resource. |
+| Weak answer | Weak candidates calculate many numbers that do not affect the design. |
+| Common trap | Trap: forgetting peak load and payload size. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

@@ -119,6 +119,38 @@ The first bottleneck to watch is Celebrity fanout, ranking freshness, and abuse 
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a Twitter/X feed problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Post store, follow graph, visibility policy, and author account state. |
+| Derived systems | Home timeline cache, ranking features, search index, notifications, and analytics. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Read-heavy feed traffic, celebrity fanout, and write bursts dominate. Hot authors create uneven load. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache home timelines and author timelines separately. Invalidate or filter when posts are deleted or visibility changes. State what stale data means to the user. |
+| Security boundary | Enforce blocks, mutes, protected accounts, spam limits, and account compromise controls. |
+
+## Concrete Failure Scenarios
+
+- Fanout worker lag should degrade freshness, not block posting. Timeline caches must filter deleted or private content at read time if invalidation lags.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track timeline generation latency, fanout lag, cache hit rate, celebrity queue depth, and ranking feature freshness.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Push fanout gives fast reads for normal users. Pull avoids write explosions for celebrities. Hybrid is usually the interview answer.
+
+## Staff-Level Interview Drills
+
+- How do celebrity accounts change the architecture?
+- Where do privacy and deletion filters run?
+- What ranking features can lag without breaking correctness?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

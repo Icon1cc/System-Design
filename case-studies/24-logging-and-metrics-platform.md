@@ -119,6 +119,38 @@ The first bottleneck to watch is High-cardinality metrics, ingestion spikes, and
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a logging and metrics platform problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Ingested telemetry records, tenant configuration, retention policy, and alert rules. |
+| Derived systems | Aggregations, dashboards, indexes, anomaly results, and alert notification state. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Write ingestion, cardinality, compression, and retention dominate. Query load is spiky during incidents. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache dashboard queries and common aggregations. Limit high-cardinality labels before they poison storage and query cost. State what stale data means to the user. |
+| Security boundary | Enforce tenant isolation, redact secrets, protect logs containing PII, and audit query access. |
+
+## Concrete Failure Scenarios
+
+- Telemetry ingestion should shed low-priority data before affecting critical control paths. Alert pipelines need dedupe and suppression.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- The platform must observe itself: ingest lag, dropped samples, query p99, cardinality growth, alert delay, and storage cost.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+High-resolution metrics improve debugging but explode cost. Sampling and aggregation reduce cost but hide rare events.
+
+## Staff-Level Interview Drills
+
+- How do you control metric cardinality?
+- What happens if ingestion falls behind during an incident?
+- How are alerts deduplicated and routed?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

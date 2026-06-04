@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Splitting code while keeping shared mutable data.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate name what gets worse? |
+| Strong answer | Strong candidates compare options against latency, consistency, cost, operability, and risk. |
+| Weak answer | Weak candidates list pros and cons without choosing. |
+| Common trap | Trap: refusing to make a decision. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

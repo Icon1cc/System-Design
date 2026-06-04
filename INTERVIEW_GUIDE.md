@@ -23,6 +23,38 @@ Strong candidates lead the conversation without ignoring the interviewer. They e
 
 Weak candidates memorize diagrams, skip requirements, overcomplicate early, avoid numbers, ignore failure modes, or treat observability and security as optional. They often draw many boxes but cannot explain ownership, data flow, or operational behavior.
 
+## Interview Scorecard
+
+| Area | Strong signal | Weak signal |
+|---|---|---|
+| Requirements | Clarifies users, workflows, exclusions, and success criteria before drawing. | Accepts the prompt as-is and designs for an undefined product. |
+| Scale | Uses rough numbers to choose storage, cache, queue, partitioning, and bandwidth strategy. | Calculates numbers without explaining what design decision they change. |
+| APIs | Defines workflow-oriented endpoints, idempotency, pagination, authorization, and explicit statuses. | Exposes database tables as endpoints and ignores retries or errors. |
+| Data model | Names source of truth, derived stores, indexes, and invariants. | Picks a database by slogan and cannot explain access patterns. |
+| Architecture | Separates control plane, data plane, async work, caches, and external dependencies. | Draws generic boxes that do not map to requirements. |
+| Reliability | Explains timeouts, retries, backpressure, degradation, replay, and recovery. | Designs only the healthy path. |
+| Operations | Names metrics, alerts, logs, traces, dashboards, rollout, and incident response. | Adds "monitoring" as a final checkbox. |
+| Tradeoffs | Chooses an option and states what gets worse. | Lists pros and cons without a decision. |
+
+## Seven-Minute Answer Drill
+
+1. Spend one minute on scope: users, primary workflow, and out-of-scope features.
+2. Spend one minute on scale: peak QPS, storage, bandwidth, fanout, and dominant bottleneck.
+3. Spend one minute on APIs and data model: source of truth, key entities, and unsafe retries.
+4. Spend two minutes on architecture: read path, write path, async path, and derived stores.
+5. Spend one minute on failure: overload, dependency outage, duplicate request, and stale cache.
+6. Spend one minute on senior topics: security, observability, cost, rollout, and tradeoff summary.
+
+## Deep-Dive Prompts
+
+- What is the most important invariant and where is it enforced?
+- Which data can be stale, for how long, and what does the user see?
+- What happens after a client retries the same write three times?
+- Which component becomes hot first at 10x traffic?
+- Which dependency failure should degrade the product instead of failing it?
+- What metric alerts before the user-visible failure becomes widespread?
+- How would you rebuild a derived index, cache, or analytics table after corruption?
+
 ## Interview Decision Tree
 
 ```mermaid
@@ -36,6 +68,10 @@ flowchart TD
     DeepDive --> Tradeoffs[Tradeoffs]
     Tradeoffs --> Summary[Summary]
 ```
+
+## Closing Summary Pattern
+
+Close with a short decision summary: "The source of truth is this store, the critical path is this request flow, the first bottleneck is this component, the most important failure mode is this one, and I chose this tradeoff because it protects this user promise."
 
 ## Final Advice
 

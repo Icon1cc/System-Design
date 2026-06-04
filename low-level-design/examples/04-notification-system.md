@@ -70,6 +70,26 @@ GET /v1/notifications/{id}
 PUT /v1/preferences/{user_id}
 ```
 
+## Design Review Upgrade
+
+| Review point | Strong design answer |
+|---|---|
+| Core classes | NotificationService, TemplateRenderer, PreferenceService, ChannelSender, DeliveryAttempt, RetryPolicy |
+| Main invariant | A user must not receive a notification through a channel they disabled, and a retry must not duplicate a successful provider delivery. |
+| Pattern fit | Strategy for channels, Template Method for rendering, Retry policy object, Provider adapters. |
+| Test focus | Cover invalid state, duplicate commands, concurrent updates, and boundary failures before adding convenience methods. |
+
+## Class Relationship Diagram
+
+```mermaid
+classDiagram
+    NotificationService --> PreferenceService
+    NotificationService --> TemplateRenderer
+    NotificationService --> ChannelSender
+    ChannelSender --> DeliveryAttempt
+    DeliveryAttempt --> RetryPolicy
+```
+
 ## Sequence Diagram
 
 ```mermaid

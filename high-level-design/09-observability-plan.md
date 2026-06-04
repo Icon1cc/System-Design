@@ -73,6 +73,16 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Practical Interview Upgrade
+
+- Instrument the user journey first, then the internal dependencies.
+- Use metrics for trends, logs for facts, traces for causality, and dashboards for decisions.
+- Avoid alerting on symptoms that no one can act on.
+
+## Design Pressure Test
+
+Before moving on, answer: what breaks first at 10x load, what data can be stale, what operation must be idempotent, and what alert catches user pain before executives do?
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

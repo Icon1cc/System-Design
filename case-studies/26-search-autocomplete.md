@@ -118,6 +118,38 @@ The first bottleneck to watch is Hot prefixes, freshness, and abuse/spam suggest
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a search autocomplete problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Query corpus, popularity counts, language/locale rules, and moderation filters. |
+| Derived systems | Prefix indexes, top-k suggestions, personalization features, and cache entries. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Every keystroke can create a request, so latency and QPS dominate. Updates are usually asynchronous. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache hot prefixes by locale and device class. Invalidate through index versioning and moderation filters. State what stale data means to the user. |
+| Security boundary | Filter abusive suggestions, protect query privacy, and avoid leaking private or low-frequency sensitive searches. |
+
+## Concrete Failure Scenarios
+
+- A bad suggestion can be a product or safety issue. Apply blocklists close to serving even if the prefix cache is stale.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track p99 by prefix length, cache hit rate, suggestion quality, blocklist drops, and index freshness.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Trie or FST structures are fast for prefixes but require rebuilds. Online counters adapt quickly but can be noisy and abuse-prone.
+
+## Staff-Level Interview Drills
+
+- How do suggestions differ by locale?
+- How quickly should trending queries appear?
+- How do you prevent private queries from becoming suggestions?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

@@ -73,6 +73,14 @@ flowchart LR
     Failure --> Tradeoff
 ```
 
+## Senior Engineer Lens
+
+- Use distributed transactions sparingly because they couple availability across services.
+- Prefer local transactions plus durable events or sagas when business compensation is acceptable.
+- Watch coordinator availability, lock duration, orphaned transactions, and compensation failures.
+
+In a senior interview, connect the mechanism to blast radius, rollout, ownership, and the first operational signal that proves the design is failing.
+
 ## Quick Check
 
 You understand this topic when you can explain the problem it solves, the mechanism it uses, the tradeoff it introduces, and the production signal that shows whether it is working.

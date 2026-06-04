@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Forgetting indexes and replication increase write cost.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate recognize patterns without forcing them? |
+| Strong answer | Strong candidates use fanout, queues, caches, indexes, and sharding only when workload demands them. |
+| Weak answer | Weak candidates memorize company-specific diagrams. |
+| Common trap | Trap: pattern matching before requirements. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

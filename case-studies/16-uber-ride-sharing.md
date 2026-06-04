@@ -71,12 +71,19 @@ Indexes should follow access patterns. If users fetch by owner and time, index `
 ## High-Level Architecture
 
 ```mermaid
+%% production-audit-diagram
 flowchart LR
-    Rider[Rider app] --> Matching[Matching service]
-    Driver[Driver app] --> Location[Location stream]
-    Location --> Matching
-    Matching --> Trip[(Trip store)]
-    Matching --> Notify[Notification service]
+    Rider[Rider app] --> RideAPI[Ride request API]
+    Driver[Driver app] --> LocationStream[Location stream]
+    LocationStream --> GeoIndex[(Regional geo index)]
+    RideAPI --> Matcher[Matching service]
+    GeoIndex --> Matcher
+    Matcher --> TripStore[(Trip state store)]
+    Matcher --> Dispatch[Dispatch and offer queue]
+    Dispatch --> Driver
+    Driver --> Accept[Accept API]
+    Accept --> TripStore
+    TripStore --> Payment[Payment workflow]
 ```
 
 ## Detailed Component Design
@@ -117,6 +124,38 @@ The first bottleneck to watch is Location freshness, race conditions, and paymen
 - Precomputation lowers read latency but increases write complexity and invalidation risk.
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
+
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a Uber-style ride sharing problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Trip state machine, rider and driver identities, accepted match, fare state, and payment status. |
+| Derived systems | Active driver geospatial index, ETA estimates, heat maps, surge features, and notification queues. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Location update ingestion, nearby-driver queries, and dispatch race handling dominate. Dense cities create hot geohashes. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache nearby candidates for seconds, not minutes. Use location freshness and driver status to discard stale matches. State what stale data means to the user. |
+| Security boundary | Protect real-time location, prevent spoofing, enforce driver eligibility, and audit support actions. |
+
+## Concrete Failure Scenarios
+
+- Two riders must not be assigned the same driver. Dispatch needs compare-and-set or reservation state with expiry.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track match latency, acceptance rate, stale-location rate, dispatch conflicts, ETA error, and payment completion latency.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Regional matching reduces latency and data movement but makes cross-region failover harder. Strong trip state prevents duplicate rides but adds coordination.
+
+## Staff-Level Interview Drills
+
+- How do you prevent double assignment of a driver?
+- How do dense city hot spots change partitioning?
+- What happens if payment succeeds but trip completion update fails?
 
 ## Interview Explanation Script
 

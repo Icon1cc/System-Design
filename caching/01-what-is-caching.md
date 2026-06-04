@@ -60,6 +60,14 @@ A concise interview sentence is: "For this requirement, what is caching helps be
 
 Design a tiny service where what is caching is the central decision. Write the functional requirement, non-functional requirement, data model, happy path, failure path, and the first metric you would alert on.
 
+## Beginner Learning Path
+
+- A cache is a shortcut, not the source of truth.
+- Learn cache hit, miss, TTL, invalidation, and stale data through one repeated read.
+- Ask what happens if the cache lies, disappears, or becomes too popular.
+
+A useful beginner test is to explain the concept using one concrete workflow, then explain the first thing that breaks when traffic, data size, or failure probability increases.
+
 ## Mermaid Diagram
 
 ```mermaid

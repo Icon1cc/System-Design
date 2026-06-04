@@ -119,6 +119,38 @@ The first bottleneck to watch is Fraud detection, deduplication, and billing cor
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a ad click tracking problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Ad impression and click events, campaign configuration, billing rules, and attribution windows. |
+| Derived systems | Aggregated reports, fraud scores, budget counters, and real-time pacing state. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Event ingestion and aggregation dominate. Click spikes and bot traffic can exceed normal user traffic. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache campaign metadata and budget snapshots, but validate spend-impacting state with atomic counters or durable logs. State what stale data means to the user. |
+| Security boundary | Fraud detection, bot filtering, advertiser isolation, and auditability are core requirements. |
+
+## Concrete Failure Scenarios
+
+- Duplicate clicks and delayed events must not overbill. Use event IDs, idempotent ingestion, and reconciliation.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track ingest lag, duplicate rate, fraud rejection, budget overspend, aggregation delay, and reconciliation mismatch.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Real-time reporting is valuable but expensive and approximate. Batch reconciliation is slower but more accurate for billing.
+
+## Staff-Level Interview Drills
+
+- How do you avoid charging twice for duplicate clicks?
+- How do late events affect attribution?
+- What is the difference between analytics and billing correctness?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

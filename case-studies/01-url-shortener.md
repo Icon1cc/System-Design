@@ -121,6 +121,38 @@ The first bottleneck to watch is Hot celebrity links and abuse detection latency
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a URL shortener problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | URL mapping row keyed by short code, with owner, destination, expiry, status, and abuse state. |
+| Derived systems | Redirect cache, click analytics, search/admin views, and abuse classifiers. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Redirect QPS and hot-link skew dominate. Creation writes are small, while analytics events can exceed mapping writes by orders of magnitude. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache enabled mappings by short code with fast purge on disable. Do not put click analytics on the redirect critical path. State what stale data means to the user. |
+| Security boundary | Validate destinations, rate limit creation, scan malware/phishing, and keep an operator path for emergency disable. |
+
+## Concrete Failure Scenarios
+
+- A cache miss storm or disabled malicious link must not overload the mapping store. Serve stale only for known safe enabled links and make takedown invalidation explicit.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track redirect p99, cache hit rate, mapping-store saturation, takedown propagation delay, and click-event backlog.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Random keys avoid collisions but are less human friendly. Custom aliases improve product value but need ownership checks and collision handling.
+
+## Staff-Level Interview Drills
+
+- How would you handle one short link receiving 10 million requests per minute?
+- How fast can a malicious link be disabled globally?
+- What analytics are allowed to lag without hurting redirect latency?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

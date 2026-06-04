@@ -71,12 +71,18 @@ Indexes should follow access patterns. If users fetch by owner and time, index `
 ## High-Level Architecture
 
 ```mermaid
+%% production-audit-diagram
 flowchart LR
-    User[User goal] --> Planner[Planner]
-    Planner --> ToolRouter[Tool router]
-    ToolRouter --> Tools[Tools and APIs]
-    ToolRouter --> Memory[(Memory)]
-    Tools --> Evaluator[Safety and result evaluator]
+    User[User goal] --> RunAPI[Run API]
+    RunAPI --> State[(Run state and audit log)]
+    State --> Planner[Planner]
+    Planner --> Budget[Budget and policy guard]
+    Budget --> ToolRouter[Tool router]
+    ToolRouter --> Approval[Human approval gate]
+    Approval --> Sandbox[Tool sandbox]
+    Sandbox --> Tools[External tools]
+    Tools --> State
+    State --> Evaluator[Safety and success evaluator]
     Evaluator --> User
 ```
 
@@ -118,6 +124,38 @@ The first bottleneck to watch is Runaway loops, tool permissions, and evaluation
 - Precomputation lowers read latency but increases write complexity and invalidation risk.
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
+
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a LLM agent platform problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Run state, agent configuration, tool permissions, tool-call ledger, approvals, budgets, and audit events. |
+| Derived systems | Conversation memory, cached tool schemas, evaluation results, traces, and usage dashboards. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Long-running runs, tool latency, model throughput, and per-tenant budget enforcement dominate. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache static tool schemas and safe context. Do not cache tool results across users unless authorization and freshness are explicit. State what stale data means to the user. |
+| Security boundary | Sandbox tool execution, scope credentials, require approval for sensitive actions, isolate tenants, and log every tool call. |
+
+## Concrete Failure Scenarios
+
+- Agents can loop, call unsafe tools, or leave partially completed external actions. Add budgets, approvals, cancellation, and compensating workflows.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track run duration, tool-call latency, loop stops, approval waits, budget exhaustion, unsafe action blocks, and success evaluations.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+More autonomy improves task completion but increases safety, audit, and recovery complexity. Human approval reduces risk but adds latency.
+
+## Staff-Level Interview Drills
+
+- How do you stop runaway tool loops?
+- Which tool calls require human approval?
+- How do you resume or cancel a partially completed run?
 
 ## Interview Explanation Script
 

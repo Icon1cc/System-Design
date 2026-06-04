@@ -70,13 +70,19 @@ Indexes should follow access patterns. If users fetch by owner and time, index `
 ## High-Level Architecture
 
 ```mermaid
+%% production-audit-diagram
 flowchart LR
-    Crawler[Document source] --> Indexer[Indexer]
-    Indexer --> Index[(Search index)]
+    Web[Web pages] --> Frontier[Crawl frontier]
+    Frontier --> Fetchers[Crawlers]
+    Fetchers --> Canonical[(Canonical document store)]
+    Canonical --> Indexers[Index builders]
+    Indexers --> Index[(Versioned inverted index)]
     User[User query] --> Query[Query service]
     Query --> Index
-    Query --> Ranker[Ranking service]
-    Ranker --> Results[Results]
+    Query --> Ranker[Ranker and snippet service]
+    Ranker --> Results[Results page]
+    Spam[Spam and policy systems] --> Indexers
+    Spam --> Ranker
 ```
 
 ## Detailed Component Design
@@ -117,6 +123,38 @@ The first bottleneck to watch is Index freshness, spam, and tail latency across 
 - Precomputation lowers read latency but increases write complexity and invalidation risk.
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
+
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a Google-style search problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Crawl metadata, canonical documents, index versions, ranking model metadata, and spam policy state. |
+| Derived systems | Inverted indexes, cached result pages, query suggestions, snippets, and ranking features. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Query fanout across shards and crawl/index freshness dominate. Long-tail queries stress ranking and spelling systems. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache hot queries, snippets, and query plans. Invalidate by index version rather than trying to surgically purge every result. State what stale data means to the user. |
+| Security boundary | Respect robots directives, remove illegal content, defend against SEO spam, and protect user query privacy. |
+
+## Concrete Failure Scenarios
+
+- A slow shard should not hold the entire query hostage. Return partial results only if the product accepts freshness or completeness tradeoffs.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track query p99, shard timeout rate, index freshness, crawl error rate, spam classifier drift, and cache hit rate by query class.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Term-sharded indexes simplify postings lookup but require fanout. Document-sharded indexes simplify updates but complicate query evaluation.
+
+## Staff-Level Interview Drills
+
+- How do you handle one slow index shard?
+- How fresh must the index be for news queries?
+- Where do spam and quality signals enter the ranking path?
 
 ## Interview Explanation Script
 

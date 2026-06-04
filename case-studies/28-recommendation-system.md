@@ -119,6 +119,38 @@ The first bottleneck to watch is Freshness, feedback loops, and evaluation quali
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a recommendation system problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | User/item catalog, interaction logs, eligibility policy, and model/version metadata. |
+| Derived systems | Candidate sets, embeddings, ranking features, experiment assignments, and cached recommendation pages. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Feature generation, model serving, and candidate retrieval dominate. Offline training is separate from online p99. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache candidate sets and popular recommendations, but reapply eligibility, inventory, and policy filters at serve time. State what stale data means to the user. |
+| Security boundary | Respect privacy, consent, policy constraints, and experiment isolation. Avoid leaking sensitive inferences. |
+
+## Concrete Failure Scenarios
+
+- Model service failure should fall back to popular, recent, or rule-based recommendations with safe filtering.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track click-through, conversion, model latency, feature freshness, fallback rate, and segment-level quality.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Complex models can improve relevance but raise latency, cost, explainability, and operational risk.
+
+## Staff-Level Interview Drills
+
+- What is computed offline versus online?
+- How do you prevent stale recommendations after inventory changes?
+- What fallback is acceptable when ranking is down?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."

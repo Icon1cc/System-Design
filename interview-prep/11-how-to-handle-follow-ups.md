@@ -103,6 +103,17 @@ This file turns system design knowledge into interview behavior. Use it to pract
 **Common traps:** Forgetting that retrieval must obey authorization.
 
 
+## Answer Calibration Rubric
+
+| Signal | Calibration |
+|---|---|
+| What interviewer is testing | Can the candidate adapt under new constraints? |
+| Strong answer | Strong candidates restate the changed constraint and alter one part of the design precisely. |
+| Weak answer | Weak candidates restart from scratch or defend the old design. |
+| Common trap | Trap: changing many components without explaining the trigger. |
+
+Use this rubric after each timed answer. If the answer does not include a requirement, source of truth, bottleneck, failure mode, and metric, it is not yet interview-ready.
+
 ## Practice Diagram
 
 ```mermaid

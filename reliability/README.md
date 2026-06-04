@@ -28,6 +28,12 @@ This folder turns broad system design knowledge into concrete decisions. Study i
 
 Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
 
+## Senior Review Lens
+
+- Tie every reliability mechanism to a user-visible promise and a blast radius.
+- Expect follow-ups about overload, retries, regional failure, rollback, and incident ownership.
+- A senior answer names what degrades, what fails closed, and what gets paged.
+
 ## Mermaid Map
 
 ```mermaid

@@ -119,6 +119,38 @@ The first bottleneck to watch is Double booking, search freshness, and payment f
 - Queues absorb bursts but introduce delayed completion and duplicate processing.
 - Multi-region serving improves latency but complicates data ownership and conflict handling.
 
+## Production Design Audit
+
+| Dimension | Stronger design move |
+|---|---|
+| Product boundary | Treat this as a Airbnb-style booking problem, not a generic CRUD service. Name the user-visible promise first, then decide which workflows can lag. |
+| Source of truth | Listing calendar, reservation state, guest/host identities, pricing, and payment authorization. |
+| Derived systems | Search index, availability cache, recommendation features, fraud signals, and host dashboards. Derived data must be rebuildable or explain why it cannot be. |
+| Capacity driver | Search reads dominate normal traffic, while booking writes require correctness under contention. Use estimates to choose partition keys, queue depth, and cache placement. |
+| Cache policy | Cache search results and listing details, but validate calendar availability and price at booking commit. State what stale data means to the user. |
+| Security boundary | Protect host and guest PII, payment tokens, fraud checks, and listing abuse reports. |
+
+## Concrete Failure Scenarios
+
+- Double booking is the critical failure. Use reservation holds with expiry and transactional commit around inventory.
+- Watch for retry storms, queue buildup, thundering herds, hot partitions, and stale derived data. Each needs a mitigation, not only a metric.
+- Decide which dependencies can fail without breaking the core user promise and which ones require fail-closed behavior.
+
+## Operational Signals
+
+- Track search p99, booking conflict rate, hold expiry rate, payment authorization failures, and calendar cache staleness.
+- Add an alert for the first user-visible symptom and a second alert for the internal saturation signal that usually precedes it.
+
+## Senior Tradeoff
+
+Cached availability makes search fast but can be stale. Final booking must recheck source-of-truth inventory.
+
+## Staff-Level Interview Drills
+
+- How do you prevent double booking during a flash sale?
+- When is payment authorized versus captured?
+- How do host calendar changes invalidate search results?
+
 ## Interview Explanation Script
 
 "I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."
