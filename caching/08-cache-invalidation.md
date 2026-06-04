@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cache:** A cache stores a faster copy of data. It must define ownership, TTL, invalidation, and what stale data means to users.
-- **Invalidation:** Invalidation removes or updates stale cache entries. It is one of the hardest parts of caching because writes and reads race.
+<!-- deep-dive:hand-tailored -->
+
+- "There are only two hard things in computer science: cache invalidation and naming things." - Phil Karlton.
+- Strategies, simplest to most precise: TTL expiry, write-time invalidation, version tag (key includes version), purge-by-tag (CDN-style).
+- Pub-sub invalidation: writer publishes invalidation event, all cache nodes subscribe and evict. Eventual; small lag window.
+- Race conditions: read fetches stale, writer updates DB and publishes invalidation, read fills cache with stale value. Mitigate with version/timestamp on cache entries.
+- Negative cache invalidation: if you cache "not found", what invalidates it when the entity is created? Often a short TTL is the only practical answer.
+- Multi-region invalidation is its own problem: replication lag means an invalidation hits one region first; reads in another can briefly see stale data.
 
 ## Why It Matters
 

@@ -14,9 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Sql:** SQL systems are strong for relational data, transactions, constraints, and flexible queries. They are often the safest default for correctness-heavy workflows.
-- **Nosql:** NoSQL systems trade some relational features for scale, flexible schemas, or specialized access patterns. The access pattern must justify the tradeoff.
+<!-- deep-dive:hand-tailored -->
+
+- SQL = structured schema, joins, ACID transactions, mature tooling. Strong for relational data and complex queries.
+- NoSQL = umbrella for everything else: KV, document, wide-column, graph. Each trades a SQL feature for scale, schema flexibility, or specific access shape.
+- "NoSQL scales SQL doesn't" is mostly false in 2024: managed Postgres goes to TB and 100K+ QPS routinely. Modern NoSQL adds transaction features.
+- Decision rule: pick relational by default; pick NoSQL when access pattern is well-known, single-key dominant, and scale exceeds what a managed relational store gives you.
+- Mixing is normal: relational for transactions, KV for cache + sessions, document for variable schema (events, configs), search index for full-text.
+- Anti-pattern: choosing NoSQL for "flexibility" then writing application code to enforce the schema and joins you skipped.
 
 ## Why It Matters
 

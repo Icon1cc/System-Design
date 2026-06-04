@@ -14,7 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Low-Level Design:** This topic belongs to low-level design. Focus on modeling classes, interfaces, state transitions, and collaboration boundaries, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- LLD = the internal structure of a component: classes, interfaces, relationships, methods, sequence flows.
+- LLD starts from requirements and entities, not from implementation. Name the "things" in the domain first.
+- The output: a class diagram + sequence diagrams for the key workflows + API contracts + extensibility discussion.
+- SOLID principles are the coding conventions of LLD. Treat them as constraints, not goals in themselves.
+- The senior signal: the LLD is minimal enough to implement without ambiguity, but does not over-specify implementation details.
 
 ## Why It Matters
 

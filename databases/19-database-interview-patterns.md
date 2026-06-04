@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
+<!-- deep-dive:hand-tailored -->
+
+- Lead with: source of truth, access pattern, scale, consistency need, transaction boundary. The choice falls out of these.
+- Always show: schema, primary key, partition key (if sharded), key indexes for the hot queries.
+- Talk about migrations and online schema change unprompted. Adding a column on a billion-row table is non-trivial.
+- Discuss replication topology (primary-replica, multi-primary), failover behavior, and what happens during a partition.
+- Mention backup and PITR (point-in-time recovery) for production realism.
+- Strong signal: you can articulate when to denormalize, when to add a cache, and when the answer is a different database for that workload.
 
 ## Why It Matters
 

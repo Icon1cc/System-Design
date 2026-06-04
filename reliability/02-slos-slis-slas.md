@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Reliability:** Reliability is user trust over time. It includes design, operations, incident response, and learning from failures.
-- **SLO:** SLOs define measurable reliability targets. They guide alerting, error budgets, and engineering priorities.
+<!-- deep-dive:hand-tailored -->
+
+- SLI = Service Level Indicator: measurable signal (latency, error rate, throughput).
+- SLO = Service Level Objective: target for an SLI (99.9% of requests in <200ms over 28 days).
+- SLA = Service Level Agreement: contractual commitment to customers, with penalties; usually weaker than internal SLO.
+- Error budget = 1 - SLO. 99.9% SLO = 43m/month error budget. Drives release cadence: budget exhausted -> freeze.
+- Choose SLIs that reflect user experience, not internal metrics: success rate of feed renders, not CPU usage.
+- Multi-window, multi-burn-rate alerts: page on fast burn (5% in 1h) and slow burn (10% in 6h). Avoids alarm fatigue.
+- The senior point: SLOs are a forcing function for prioritization, not a vanity metric.
 
 ## Why It Matters
 

@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Rest:** REST-style APIs expose resources and standard HTTP methods. They are easy to consume when resources and status codes are modeled clearly.
+<!-- deep-dive:hand-tailored -->
+
+- Use HTTP verbs faithfully: GET (safe + idempotent), PUT (idempotent), DELETE (idempotent), POST (neither), PATCH (partial update).
+- Resource naming: nouns in URLs (`/users/{id}/orders`), not verbs (`/getOrders`). Sub-resources for relationships, query params for filtering.
+- Status codes carry meaning. Do not return 200 with `{"error": ...}` - clients cannot distinguish success from failure without parsing the body.
+- Hypermedia (HATEOAS) is rarely worth the complexity in practice; document the API and let clients hardcode flow.
+- Pagination is required from day one (cursor preferred over offset). Filtering, sorting, and field selection are query-param conventions, not REST mandates.
+- Error body shape: `{"code": "user.not_found", "message": "...", "details": {...}, "trace_id": "..."}`. Stable codes are the contract.
 
 ## Why It Matters
 

@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **API Design:** This topic belongs to API design. Focus on building stable contracts that clients and services can use safely over time, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Offset-based pagination (`?page=10&size=50`) is simple but wrong at scale: skipping rows is O(N) and pages drift when underlying data changes.
+- Cursor-based pagination (`?cursor=abc&size=50`) carries an opaque token (encoded sort key); stable, efficient, supports large datasets.
+- Sort keys must be deterministic, total, and indexed. Composite sort (`(created_at, id)`) breaks ties and makes cursors stable.
+- Filtering: a small whitelisted set of fields, server-side validation, indexed columns. Free-form filters become DDoS vectors.
+- Always include `next_cursor` and a clear "no more pages" signal. Do not require clients to count results to detect end-of-list.
+- Cap page size (e.g., 100 max) to bound server work. Document the cap.
 
 ## Why It Matters
 

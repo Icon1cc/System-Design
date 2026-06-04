@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of Netflix:
+
+- **Subscribers**: 250M subs; 20% concurrent at evening peak = 50M concurrent streams.
+- **Watch time**: 2 hours/sub/day average; 500M sub-hours/day total.
+- **Average bitrate**: 5 Mbps mixed across HD/4K/SD.
+- **Bandwidth at peak**: 50M streams x 5 Mbps = 250 Tbps egress; ~95% served from in-ISP Open Connect appliances, so origin egress = ~12 Tbps.
+- **Catalog storage**: 50K titles x 50 bitrate-codec combos x avg 5 GB = 12.5 PB master catalog; replicated to thousands of edge appliances.
+- **Recommendations**: 250M subs x ~5 reco refreshes/day = 14K reco QPS; ML inference < 50 ms p95.
+- **Dominant pressure**: egress at the edge and licensing-driven catalog freshness.
+- **Design implication**: aggressive edge pre-positioning by predicted regional demand, control plane for licensing windows, manifest invalidation on takedown, ABR ladder optimized per device class.
+
 ## API Design
 
 ```text
@@ -120,6 +133,16 @@ Track request rate, error rate, p50/p95/p99 latency, saturation, queue depth, re
 ## Bottlenecks
 
 The first bottleneck to watch is Regional licensing, device adaptation, and CDN capacity. Other common bottlenecks include hot keys, slow external dependencies, database write contention, large fanout, cache misses, and expensive queries.
+
+## Domain-Specific Gotchas
+
+- **Licensing window enforcement**: titles enter and leave catalogs by region per contract. Enforcement is at manifest serve time, not at metadata cache time, because catalog caches lag and a still-cached entry must not serve a removed title.
+- **ABR ladder source**: server selects the bitrate ladder per device class (smart TV, mobile, browser) and per network tier; client may downshift on bandwidth pressure but cannot upshift past the server-allowed cap. Avoids burning expensive 4K on phones with poor decoders.
+- **Cold cache hedge**: when a region's CDN cache misses on a popular title (e.g., new release evening peak), origin shield issues hedged fills to multiple parent caches; first to respond serves; others cancel. Bounds origin egress.
+- **Concurrent stream limits**: account-level concurrency cap (e.g., 4 streams) is enforced at session start with a distributed counter; existing oldest stream is preempted on overage with a clear UX message.
+- **Manifest invalidation on takedown**: legal takedowns must propagate within minutes. Versioned manifest URLs plus targeted CDN purge by tag, not full purge, keep the rest of the catalog hot.
+
+<!-- gotchas:hand-tailored -->
 
 ## Tradeoffs
 

@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Reliability:** Reliability is user trust over time. It includes design, operations, incident response, and learning from failures.
+<!-- deep-dive:hand-tailored -->
+
+- Phases: detect -> triage -> mitigate -> resolve -> learn. Mitigate before resolve - stop the bleed first.
+- Incident commander role: one person owns coordination, comms, decisions. Not the same as the deep technical responder.
+- War room or chat channel; clear roles (IC, scribe, technical leads, comms); regular updates on cadence.
+- Mitigations come from a runbook (preferably) or improvisation; rollback is usually safest before deep root-cause analysis.
+- Post-incident review (blameless): timeline, contributing factors, action items. Never "person X did Y" without "the system allowed Y".
+- Action items: specific, owned, dated. "Improve monitoring" is not actionable; "add latency alert on /v1/feed at p99 >500ms by 2026-07-15" is.
+- The senior signal: every incident produces measurable systemic improvement, not just a slap on the wrist.
 
 ## Why It Matters
 

@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a chat service:
+
+- **DAU and concurrency**: 50M DAU; 20% online concurrently at peak = 10M concurrent connections.
+- **Core action rate**: 50 messages sent per user per day.
+- **Average QPS**: 50M x 50 / 86,400 = 29K msg/s; peak (5x) = 145K msg/s.
+- **Storage growth**: 2.5B messages/day x 200 bytes (text + metadata) = 500 GB/day; 1-year retention at 3x replication = ~550 TB.
+- **Connection memory**: 10M concurrent connections x 4 KB per socket = 40 GB across the gateway fleet; ~250K connections per node = 40 nodes minimum.
+- **Bandwidth at peak**: 145K msg/s x 500 bytes (with framing) = 580 Mbps in + similar out per recipient.
+- **Dominant pressure**: persistent-connection state at the gateway and per-user offline message queues.
+- **Design implication**: stateless gateways routed by user_id hash, durable message store as source of truth, push-on-write fanout for online users, pull-on-reconnect for offline users, idempotency keys for retried sends.
+
 ## API Design
 
 ```text

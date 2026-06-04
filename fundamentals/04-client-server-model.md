@@ -14,7 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Client Server:** The client-server model separates user interaction from centralized computation and storage. The server usually owns trusted business logic, while the client optimizes user experience.
+<!-- deep-dive:hand-tailored -->
+
+- Client-server defines who initiates, who holds state, and who is reachable. All three flip in peer-to-peer.
+- Thick client (browser, mobile app) holds session state and renders; thin client (terminal) does almost nothing locally. The split shifts compute, latency, and offline capability.
+- Servers are the source of truth for shared state. Clients are eventually consistent caches by default.
+- Authentication, authorization, and rate limits live on the server side; never trust client-supplied claims about identity or quota.
+- The interview move: name what each side owns, what it caches, what it validates, and what happens when one is offline.
 
 ## Why It Matters
 

@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Throughput:** Throughput is completed work per unit time. Increase it by adding capacity, batching, reducing contention, and eliminating bottlenecks.
-- **Performance:** Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
+<!-- deep-dive:hand-tailored -->
+
+- Throughput = requests served per second. Bounded by the slowest stage (Little's Law: L = lambda * W).
+- Batching: process N items in one operation instead of N separate ones. Amortizes per-call overhead (connection setup, serialization, DB round trip).
+- Parallelism: run independent work concurrently. Amdahl's Law caps gains at the serial fraction of the work.
+- Pipelining: overlap I/O and computation; while one batch is in flight, prepare the next.
+- Connection pooling: reuse connections instead of establishing per-request. Critical for DB, HTTP/1.1, gRPC.
+- Async I/O: one thread handles many concurrent I/O operations (event loop). Removes thread-per-request ceiling.
+- The bottleneck shifts: CPU -> memory -> network -> lock contention. Profile after each optimization to find the next constraint.
 
 ## Why It Matters
 

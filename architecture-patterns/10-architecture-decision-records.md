@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Architecture Patterns:** This topic belongs to architecture patterns. Focus on choosing service boundaries and evolution paths that fit team and product constraints, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- ADR = short markdown document capturing a single architectural decision, its context, options considered, choice, and consequences.
+- Format: title, status (proposed/accepted/superseded), context, decision, consequences. Numbered, immutable, kept in repo.
+- Strengths: searchable history of "why", onboarding artifact, prevents re-litigating settled decisions, shows tradeoff thinking.
+- Granularity: one decision per ADR. "Use Postgres" is one. "Postgres + Redis cache + Kafka" is three ADRs.
+- Workflow: proposed -> reviewed -> accepted; superseded ADRs link to the new one. Never delete.
+- Tooling: light - any markdown directory works. ADR-tools CLI, MADR template, or just convention.
+- The senior signal: you write ADRs for genuinely-debatable decisions, not for settled defaults.
 
 ## Why It Matters
 

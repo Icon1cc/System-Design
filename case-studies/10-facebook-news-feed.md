@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a Facebook-style news feed:
+
+- **User base**: 2B users; 25% DAU x 30% concurrent = 150M concurrent at peak.
+- **Core action rate**: 1 post or interaction + 30 feed reads per user per day.
+- **Average QPS**: posts 2B x 0.25 / 86,400 = 5.8K/s; reads 2B x 0.25 x 30 / 86,400 = 175K/s.
+- **Peak QPS** (5x): posts ~29K/s, reads ~870K/s.
+- **Ranking compute**: each feed render scores ~500 candidates with an ML model at ~5 ms/candidate batch = ~250 ms ranking latency per request; horizontal scaling required for sub-200ms p95.
+- **Storage growth**: 500M new posts + edges/day x 1 KB = 500 GB/day text + edge data; 3x replication = 1.5 TB/day.
+- **Dominant pressure**: ranking compute per feed render, privacy-filter joins on every candidate.
+- **Design implication**: candidate generation precomputed and cached, ranking service stateless and horizontally scaled, privacy filter applied at read time as the source of truth, fallback to chronological feed if ranking SLO breaches.
+
 ## API Design
 
 ```text
@@ -121,6 +134,16 @@ Track request rate, error rate, p50/p95/p99 latency, saturation, queue depth, re
 ## Bottlenecks
 
 The first bottleneck to watch is Ranking latency, privacy filtering, and stale stories. Other common bottlenecks include hot keys, slow external dependencies, database write contention, large fanout, cache misses, and expensive queries.
+
+## Domain-Specific Gotchas
+
+- **Privacy filter placement**: enforce privacy and block lists POST-ranking but BEFORE returning to the client. Pre-ranking filtering wastes ranking compute on rejected candidates; post-return is too late and leaks data. Pre-filter at candidate generation when a clear audience tag exists.
+- **Candidate staleness window**: timeline candidates refresh every 5 minutes via fanout workers. Ranking model retrains nightly. The user-visible feed is therefore 0-5 minutes stale on candidates and up to 24 hours stale on ranking weights. Acceptable for product, important to monitor.
+- **Ranking SLO and fallback**: 200ms p95 ranking budget. If exceeded, fall back to either (a) cached ranked candidates from last successful run, or (b) chronological. Always degrade rather than block the render.
+- **Audience invalidation**: changing post visibility (public to friends-only) must invalidate cached timeline entries for all viewers. Use audience version stamps so a stale cache entry can be detected and rejected at read time.
+- **Multi-actor edge writes**: comments, reactions, and reshares all generate edges that update candidate timelines. Coalesce edge writes per post within short windows to avoid timeline write amplification.
+
+<!-- gotchas:hand-tailored -->
 
 ## Tradeoffs
 

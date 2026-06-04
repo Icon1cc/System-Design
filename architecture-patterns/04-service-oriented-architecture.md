@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Architecture Patterns:** This topic belongs to architecture patterns. Focus on choosing service boundaries and evolution paths that fit team and product constraints, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- SOA predates microservices: services aligned to business functions, often with an enterprise service bus (ESB).
+- ESB: central messaging hub doing routing, transformation, orchestration. Single point of failure and complexity in practice.
+- SOA services tend to be coarser-grained than microservices, often share databases, often follow heavy contracts (SOAP, WSDL).
+- Modern microservices learned from SOA pain: avoid the central ESB, embrace small services + smart endpoints + dumb pipes.
+- SOA still exists in enterprise contexts and integrations; the patterns (canonical data model, service registry, contract-first) remain useful.
+- Anti-pattern: rebadging SOAP services as "microservices" without changing coupling, deploy cadence, or team ownership.
 
 ## Why It Matters
 

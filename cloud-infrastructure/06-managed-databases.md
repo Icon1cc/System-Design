@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Cloud:** Cloud infrastructure provides managed building blocks, but teams still own architecture, configuration, cost, and failure behavior.
+<!-- deep-dive:hand-tailored -->
+
+- Managed = cloud handles provisioning, patching, backups, failover, replication. You handle schema, queries, and connection pooling.
+- RDS/Cloud SQL: managed relational (Postgres, MySQL, SQL Server). Multi-AZ standby, automated backups, read replicas.
+- DynamoDB/Spanner/Bigtable: managed NoSQL at global scale. Spanner is uniquely distributed-relational.
+- ElastiCache/Cloud Memorystore: managed Redis or Memcached. No need to manage replication, failover, or patching.
+- Aurora: cloud-native MySQL/Postgres-compatible. Separates storage from compute; storage replicates across 6 AZs automatically; faster failover than RDS.
+- Trade-offs: managed reduces ops burden but limits tuning (no custom kernel params, limited storage engine choice) and can lock in to cloud vendor.
+- Connection pooling: managed DBs still have connection limits; PgBouncer or RDS Proxy between app and DB.
 
 ## Why It Matters
 

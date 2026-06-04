@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Distributed Locks:** Distributed locks coordinate exclusive work across nodes. They need leases, fencing tokens, and careful failure handling.
+<!-- deep-dive:hand-tailored -->
+
+- Distributed lock = mutual exclusion across machines. Used for "only one worker should run this job at a time" or "no two writers on this key".
+- Implementations: Redis with `SET NX PX` + Redlock, ZooKeeper ephemeral nodes, etcd leases, DynamoDB conditional writes.
+- Locks need TTL: a node holding a lock and dying without releasing it would block everyone forever. TTL fixes that, but introduces a window where another node thinks the lock is free while the old holder is still working.
+- Fencing tokens: each lock acquisition gets a monotonic ID. Storage layer rejects writes with older tokens. Necessary for correctness when GC pauses or network glitches occur.
+- Redlock controversy: Martin Kleppmann showed Redlock is not safe under network/clock anomalies; Antirez disagrees. Use ZooKeeper/etcd for safety-critical, Redis for best-effort.
+- Often "distributed lock" is the wrong tool: idempotency keys, optimistic concurrency, or partition-by-key avoid the lock entirely.
 
 ## Why It Matters
 

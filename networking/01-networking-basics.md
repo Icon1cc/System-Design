@@ -14,7 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Networking:** Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood.
+<!-- deep-dive:hand-tailored -->
+
+- Layers matter for reasoning about failure: physical, link, network (IP), transport (TCP/UDP/QUIC), application (HTTP/gRPC). A failure at one layer rarely surfaces with that layer's name.
+- Round-trip time (RTT) is the dominant cost; an extra hop or extra layer of TLS adds milliseconds that compound for chatty protocols.
+- Packets are lost, reordered, duplicated, and delayed. Every reliable protocol on top of IP solves these explicitly.
+- Bandwidth-delay product = RTT x bandwidth. It bounds how much in-flight data a single TCP connection can usefully carry.
+- The interview move: state which layer the design depends on (DNS, TCP, TLS, HTTP/2, WebSocket) and what changes if that layer is unhealthy.
 
 ## Why It Matters
 

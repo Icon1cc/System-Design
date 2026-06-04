@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Observability:** Observability answers why the system behaves a certain way. Logs, metrics, and traces should be designed with questions in mind.
+<!-- deep-dive:hand-tailored -->
+
+- Start with the user-visible symptom: which request, which user, which time, which error code.
+- Trace the request end-to-end: distributed tracing tells you where time and errors live.
+- Compare to baseline: same request 1h/1d/1w ago. Was it always slow? When did it start?
+- Check deploys, config changes, and infra events on the timeline. Most incidents correlate with a recent change.
+- Look at saturation: dependency CPU, memory, queue depth, connection pool. Saturation often precedes latency.
+- Common patterns to recognize: cascading timeouts, retry storms, hot keys, GC pauses, leaked connections, slow DNS.
+- The senior signal: you can isolate "is this our problem, dependency's problem, or network's problem?" with a few targeted queries, not a full investigation.
 
 ## Why It Matters
 

@@ -156,6 +156,16 @@ Explain entities first, then invariants, then class relationships, then one sequ
 
 Add one requirement to this design and identify the smallest class or interface that should change. If many unrelated classes must change, the boundary is too weak.
 
+## Concurrency Considerations
+
+<!-- concurrency:hand-tailored -->
+
+The single-threaded scheduler has races when called from multiple floors at once.
+
+- **Concurrent request submission**: two riders press the call button on different floors at the same instant; the scheduler reads queue, picks an elevator, but a third request slips in between read and write. Fix: lock the request queue around enqueue + scheduler-pick.
+- **Elevator state race**: the elevator's current floor and direction are mutated by both the motion thread and the scheduler thread. Fix: a mutex on elevator state, or message-passing with a single owning thread per elevator.
+- **Multi-elevator coordination**: two schedulers (one per elevator car) might both pick the same request. Fix: a single dispatcher thread that owns the queue, fanning out to elevator workers.
+
 ---
 ## Navigation
 

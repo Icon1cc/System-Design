@@ -14,8 +14,17 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
-- **Inference:** Inference systems serve model predictions under latency, cost, and availability constraints. Batching and caching can help but affect freshness.
+<!-- deep-dive:hand-tailored -->
+
+- Latency vs throughput tradeoff: online inference (sub-100ms, one request) vs batch inference (high throughput, async, many requests).
+- Model serving: TorchServe, TensorFlow Serving, Triton Inference Server, vLLM (LLMs), custom FastAPI. Choose for model type and batching needs.
+- Dynamic batching: collect multiple in-flight requests, batch them, run one forward pass. Improves GPU utilization.
+- Hardware: GPU for neural nets, CPU for tree models, TPU for large-scale transformer training. Rightsize to model type.
+- Model versioning: A/B routing by model version, shadow mode (new model runs in parallel, results not served), canary.
+- Caching inference results: for deterministic or slow-changing models (embeddings, recommendations). TTL matched to model update frequency.
+- Operational signals: p99 inference latency, GPU utilization, error rate, model version distribution across traffic.
+- **Quantization**: 8-bit and 4-bit weight quantization (GPTQ, AWQ, bitsandbytes) cut GPU memory by 2-4x with small quality loss; enables 70B-class models on a single A100. Quantize-aware training preserves more quality than post-training quantization.
+- **KV cache reuse**: for LLMs, the KV cache (attention key/value tensors) is the single largest memory consumer at long contexts. Prefix cache (vLLM, TensorRT-LLM PagedAttention) shares KV across requests with the same system prompt - massive throughput win.
 
 ## Why It Matters
 

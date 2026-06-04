@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
+<!-- deep-dive:hand-tailored -->
+
+- Isolation models: silo (per-tenant infra, max isolation, max cost), pool (shared infra + tenant_id, min cost, blast-radius risk), bridge (hybrid per sensitivity tier).
+- Data isolation options: per-tenant database (silo), per-tenant schema in shared DB (partial silo), shared tables with row-level security (pool).
+- Row-level security (RLS): enforce `WHERE tenant_id = current_tenant_id()` at the database layer. Prevents app bugs from leaking data.
+- Compute isolation: containers are pool-level; VMs and Firecracker microVMs are silo-level for untrusted workloads.
+- Noisy neighbor: rate-limit per tenant, queue per tenant, separate worker pools for large vs small tenants.
+- Blast radius planning: a bug in tenant A should not expose or affect tenant B. Test cross-tenant access explicitly in the test suite.
+- Comparison: silo is safest but 10-100x more expensive; pool is cheapest but requires disciplined RLS + audit; bridge matches isolation to data sensitivity.
 
 ## Why It Matters
 

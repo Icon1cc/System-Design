@@ -14,9 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Networking:** Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood.
-- **Http:** HTTP is an application protocol for request-response communication. Methods, headers, status codes, caching, and connection behavior all matter.
-- **Https:** HTTPS adds encryption and server authenticity through TLS. It protects traffic but adds handshake work that must be optimized with reuse.
+<!-- deep-dive:hand-tailored -->
+
+- HTTP is request-response, stateless on the wire. Cookies, headers, and tokens add the appearance of state.
+- HTTPS = HTTP over TLS. TLS adds 1-2 RTT to the handshake (0-RTT with TLS 1.3 resumption). Certificate validity, chain trust, and SNI all introduce failure modes.
+- HTTP semantics matter: idempotent methods (GET, PUT, DELETE) are retry-safe; non-idempotent (POST, PATCH) require idempotency keys.
+- Status codes carry intent: 4xx = client error (do not retry blindly), 5xx = server error (retry with backoff), 429 = rate limited (honor Retry-After).
+- Caching headers (`Cache-Control`, `ETag`, `Last-Modified`) decide CDN and browser behavior. Misconfigured headers cause stale content or thundering herds.
+- Mutual TLS (mTLS) adds client cert authentication; common in service meshes for zero-trust between services.
 
 ## Why It Matters
 

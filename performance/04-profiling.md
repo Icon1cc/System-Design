@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Performance:** Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
+<!-- deep-dive:hand-tailored -->
+
+- CPU flamegraph: x-axis = sample count (not wall time), y-axis = call stack depth. Wide bars at the top = hot leaf functions; wide bars in the middle = expensive callers.
+- Tools by runtime: Linux perf + FlameGraph.pl (any native process), async-profiler (JVM, low overhead), py-spy (Python, no code changes), pprof (Go), Instruments (macOS).
+- Off-CPU flamegraph: shows time waiting on I/O, locks, sleep. Complements on-CPU; often reveals the real bottleneck.
+- Differential flamegraph: compare before/after. Regressions show as new red bars; improvements as green. Essential for release gating.
+- Continuous profiling: Pyroscope, Parca, Datadog Continuous Profiler. Always-on, low overhead (< 1%), linked to traces.
+- Heap profiling: tracks allocation sites, not just retention. Identifies memory pressure sources before they become OOMs.
+- Rule: never optimize a hot path without a flamegraph confirming it is actually hot.
 
 ## Why It Matters
 

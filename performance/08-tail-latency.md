@@ -14,9 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Latency:** Latency is elapsed time for one operation. Reduce it by removing hops, caching, parallelizing independent work, and controlling tail behavior.
-- **Performance:** Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
-- **Tail Latency:** Tail latency is the slow end of the distribution. In fanout systems, one slow dependency can dominate user experience.
+<!-- deep-dive:hand-tailored -->
+
+- Tail latency (p99, p999) is disproportionately worse than median because it is driven by rare, compounded delays.
+- Fan-out amplifies tail: a query to 100 backends sees the slowest of 100. p99 backend latency becomes p95+ for the aggregated response.
+- Hedged requests: send the same request to two replicas after a deadline (p95 latency); cancel the slower once any responds. Reduces tail at the cost of 5% extra load.
+- Tied requests: send to two replicas simultaneously; cancel the slower once any responds. More aggressive; higher load amplification.
+- Sources of tail: GC pauses, lock contention, OS scheduling jitter, log flushing, disk I/O spikes, noisy-neighbor CPU.
+- Measure with histograms (not averages): p50, p90, p95, p99, p999. Alert on p99, investigate p999.
+- Target SLO: p99 within budget rather than average. Averages hide the tail.
 
 ## Why It Matters
 

@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Scalability:** This topic belongs to scalability. Focus on adding capacity without losing control of bottlenecks, cost, and reliability, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Scalability is the ability to handle growth (users, data, traffic) without redesign. It is a property of architecture, not a feature.
+- Vertical (bigger machine) vs horizontal (more machines). Vertical is simpler but bounded; horizontal is unlimited but distributed.
+- Linear scaling = doubling resources doubles capacity. Sub-linear = diminishing returns (coordination overhead). Super-linear (rare, usually a bug or measurement error).
+- Universal Scalability Law: capacity = N / (1 + alpha*(N-1) + beta*N*(N-1)). Contention (alpha) and coherency (beta) cap scaling.
+- Identify the next bottleneck before scaling: CPU, memory, network, disk IO, lock contention, single-point coordination.
+- The senior question: at what scale does the current design break, and what is the next step (cache, shard, region, async)?
 
 ## Why It Matters
 

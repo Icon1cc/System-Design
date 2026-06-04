@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Storage:** Block storage exposes raw volumes; design around I/O latency, snapshots, attachment, and durability.
+<!-- deep-dive:hand-tailored -->
+
+- Raw block device exposed to OS: filesystem and database engines build on top. Examples: AWS EBS, GCP PD, Azure Disk.
+- Latency: sub-ms to single-digit ms for SSD-backed; throughput scales with IOPS allocation.
+- Mount semantics: typically attached to one VM at a time. Multi-attach possible but rare and tricky.
+- Use cases: relational databases (need fsync semantics), VMs, anything needing a real filesystem.
+- Performance tiers: gp3/io2 (general/high IOPS), st1 (throughput-optimized HDD), local NVMe (fastest, ephemeral).
+- Snapshots: incremental, stored in object storage. Cheap, fast point-in-time recovery.
+- Failure modes: noisy-neighbor on shared underlying hardware, IOPS limits during burst, connection drops.
 
 ## Why It Matters
 

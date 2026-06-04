@@ -32,30 +32,83 @@ Design a low-level model to create notifications, choose channels, render templa
 ## Classes
 
 ```python
-from dataclasses import dataclass
+from __future__ import annotations
+from dataclasses import dataclass, field
 from typing import Protocol
+from collections import deque
 
 @dataclass
 class Notification:
     notification_id: str
     user_id: str
     channel: str
-    body: str
+    template_id: str
+    params: dict[str, str]
+    attempts: int = 0
+
+@dataclass
+class Preference:
+    user_id: str
+    enabled_channels: set[str] = field(default_factory=set)
+
+class TemplateRenderer:
+    def __init__(self, templates: dict[str, str]):
+        self.templates = templates
+
+    def render(self, template_id: str, params: dict[str, str]) -> str:
+        return self.templates[template_id].format(**params)
+
+class PreferenceService(Protocol):
+    def get(self, user_id: str) -> Preference: ...
 
 class ChannelSender(Protocol):
-    def send(self, notification: Notification) -> None: ...
+    def send(self, user_id: str, body: str) -> None: ...
 
 class EmailSender:
-    def send(self, notification: Notification) -> None:
-        print(f"email:{notification.user_id}:{notification.body}")
+    def send(self, user_id: str, body: str) -> None:
+        # Real implementation would call SMTP/SES.
+        print(f"email:{user_id}:{body}")
+
+@dataclass
+class RetryPolicy:
+    max_attempts: int = 5
+    base_delay_ms: int = 100
+
+    def should_retry(self, attempts: int) -> bool:
+        return attempts < self.max_attempts
 
 class NotificationDispatcher:
-    def __init__(self, senders: dict[str, ChannelSender]):
+    def __init__(
+        self,
+        senders: dict[str, ChannelSender],
+        renderer: TemplateRenderer,
+        preferences: PreferenceService,
+        retry_policy: RetryPolicy,
+    ):
         self.senders = senders
+        self.renderer = renderer
+        self.preferences = preferences
+        self.retry_policy = retry_policy
+        self.retry_queue: deque[Notification] = deque()
+        self.seen_ids: set[str] = set()  # idempotency
 
-    def dispatch(self, notification: Notification) -> None:
-        sender = self.senders[notification.channel]
-        sender.send(notification)
+    def dispatch(self, n: Notification) -> None:
+        # Idempotency: skip duplicates by notification_id.
+        if n.notification_id in self.seen_ids:
+            return
+        # Re-check preference at send time, not at enqueue.
+        pref = self.preferences.get(n.user_id)
+        if n.channel not in pref.enabled_channels:
+            return
+        body = self.renderer.render(n.template_id, n.params)
+        try:
+            self.senders[n.channel].send(n.user_id, body)
+            self.seen_ids.add(n.notification_id)
+        except Exception:
+            n.attempts += 1
+            if self.retry_policy.should_retry(n.attempts):
+                self.retry_queue.append(n)
+            # Otherwise: surface to dead-letter queue (omitted).
 ```
 
 ## Relationships
@@ -140,6 +193,16 @@ Explain entities first, then invariants, then class relationships, then one sequ
 ## Mini Exercise
 
 Add one requirement to this design and identify the smallest class or interface that should change. If many unrelated classes must change, the boundary is too weak.
+
+## Concurrency Considerations
+
+<!-- concurrency:hand-tailored -->
+
+The dispatcher and the channel senders are concurrent.
+
+- **Send-once guarantee**: the same notification can be enqueued twice (retry, duplicate event); without dedup, the user receives two emails. Fix: idempotency key on the notification record; sender checks the key before send.
+- **Provider rate limits**: the dispatcher fans out to N providers, each with its own rate limit. Fix: per-provider thread pool with bounded queue and per-provider token bucket.
+- **Preference change race**: user unsubscribes while a notification is in flight; the in-flight send must respect the latest preference. Fix: re-check preferences immediately before send, not at enqueue time.
 
 ---
 ## Navigation

@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a recommendation system:
+
+- **DAU**: 100M; 50 reco requests per user per day.
+- **Average QPS**: 100M x 50 / 86,400 = ~58K QPS; peak (5x) ~290K QPS.
+- **Latency SLO**: < 100 ms p95 end-to-end including candidate generation and ranking.
+- **Candidate set**: ~1,000 candidates per request, scored by an ML model at ~0.1 ms/candidate batch = ~100 ms.
+- **Feature store**: 10K features x 100M users = 1T feature lookups/day if naively fetched; need batching and caching.
+- **Model refresh**: retrained nightly; A/B-tested incremental rollout.
+- **Dominant pressure**: feature lookup throughput and ranking-model inference latency.
+- **Design implication**: feature store with hot-tier in-memory cache, candidate generators with staged retrieval (popular -> graph -> embeddings), batched scoring, model server with versioned A/B routing, fallback to popularity-based recommendations on SLO breach.
+
 ## API Design
 
 ```text
@@ -115,6 +128,16 @@ Track request rate, error rate, p50/p95/p99 latency, saturation, queue depth, re
 ## Bottlenecks
 
 The first bottleneck to watch is Freshness, feedback loops, and evaluation quality. Other common bottlenecks include hot keys, slow external dependencies, database write contention, large fanout, cache misses, and expensive queries.
+
+## Domain-Specific Gotchas
+
+- **Feature-store hot cache size**: 100M users x 10K features per user x 8 bytes = 8 TB of feature state. Hot cache cannot hold all of it. Tier: 20M most active users in hot cache (~1.6 TB), rest fetched on-demand from warm tier with batch reads.
+- **Model versioning canary**: production model `vN` serves 90% of traffic; canary `vN+1` serves 5%; shadow `vN+1` runs on remaining 5% with results discarded but compared offline. Promotion requires both online metrics (CTR, dwell) and offline metrics (NDCG) to clear thresholds.
+- **Cold-start fallback**: brand-new user has zero features. Return popularity-based recommendations bucketed by inferred locale and category from sign-up signals. After 3-5 interactions, switch to personalized model. Document the switchover criterion.
+- **Feature freshness vs cost**: streaming features (Flink) are fresh within seconds but expensive; batch features (daily Spark) are 24 hours stale but cheap. Mix per feature: clicks streaming, demographic batch.
+- **Counterfactual evaluation**: A/B testing recommendations is biased because the system shapes the feedback loop. Run interleaving experiments and off-policy evaluation to break the loop.
+
+<!-- gotchas:hand-tailored -->
 
 ## Tradeoffs
 

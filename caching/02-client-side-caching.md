@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Caching:** This topic belongs to caching. Focus on trading freshness and complexity for lower latency and lower backend load, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Browser cache is controlled by HTTP headers: `Cache-Control: max-age`, `ETag`, `Last-Modified`. Mobile apps roll their own equivalents.
+- Use cases: static assets (JS, CSS, images, fonts), user profile snapshots, infrequently-changing config.
+- Cache-bust by versioned URLs (`/static/app.abc123.js`) for assets; far-future expiry is then safe.
+- Service workers add an offline-first cache for SPAs; powerful but easy to ship broken caches that pin users to old versions.
+- Privacy: never cache user-specific data publicly (`Cache-Control: private`); never cache responses with auth tokens at shared caches.
+- Failure mode: client-side cache outliving server-side schema changes. Always validate response shape on client.
 
 ## Why It Matters
 

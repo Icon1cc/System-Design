@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Architecture Patterns:** This topic belongs to architecture patterns. Focus on choosing service boundaries and evolution paths that fit team and product constraints, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Single deployable, but with strong internal module boundaries (separate packages, clear interfaces, ownership rules).
+- Captures most monolith benefits (single deploy, atomic transactions, simple ops) without the coupling chaos of an unstructured monolith.
+- Module boundaries are enforced by code review, ArchUnit-style tests, build-tool boundaries, or domain rules.
+- Each module owns its data; cross-module access goes through public API only. No reaching into another module's tables.
+- Easier path to microservices later: when a module needs independent scale or deploy, extract it. Boundaries are already clear.
+- The senior signal: you treat module boundaries as architecture, not folder layout.
 
 ## Why It Matters
 

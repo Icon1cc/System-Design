@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
-- **Authorization:** Authorization decides whether an authenticated caller can perform an action on a resource.
+<!-- deep-dive:hand-tailored -->
+
+- Authorization answers "what are you allowed to do?" Separate from authentication; they fail independently.
+- RBAC: roles aggregate permissions; users get roles. Simple, auditable, poor fit for fine-grained ownership.
+- ABAC: policy rules over attributes (user.department == resource.owner.department). Flexible, complex to reason about.
+- ReBAC: permissions follow relationships in a graph (owns, member-of, viewer-of). Used by Google Zanzibar, SpiceDB, Ory Keto. Best for multi-tenant hierarchies.
+- Check at every layer: API gateway, service, and data layer. Never rely on a single enforcement point.
+- Insecure Direct Object Reference (IDOR): user accesses resource by guessing ID without ownership check. One of the most common real-world bugs.
+- Audit logs: every authorization decision, especially denials. Alert on elevated-privilege access.
 
 ## Why It Matters
 

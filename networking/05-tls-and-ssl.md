@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Networking:** Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood.
-- **TLS:** TLS protects confidentiality and integrity in transit. Certificate management and renewal are operational requirements, not optional details.
+<!-- deep-dive:hand-tailored -->
+
+- TLS 1.3 is the only version to design with. TLS 1.2 is acceptable on legacy clients; SSL is dead.
+- The handshake establishes a session key via asymmetric crypto (ECDHE), then encrypts with symmetric crypto (AES-GCM, ChaCha20).
+- Certificate chain validation: client checks CN/SAN, signature, validity, revocation (OCSP stapling, CRL). Misconfigured chain = silent breakage on some clients.
+- Session resumption (PSK, ticket) cuts handshake to 1 RTT or 0 RTT, but 0-RTT replays are a known risk for non-idempotent operations.
+- Cipher suites and curves should follow current Mozilla guidance; weak suites enable downgrade attacks.
+- Operational realities: cert rotation must be automated (Let's Encrypt, ACM), SAN lists must include all served names, and HSTS prevents downgrade after first visit.
 
 ## Why It Matters
 

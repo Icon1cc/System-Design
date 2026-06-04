@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Core mechanism:** Capacity estimates translate product usage into architecture pressure. Rough numbers are enough when they change decisions.
+<!-- deep-dive:hand-tailored -->
+
+- Estimation goal: determine dominant pressures (reads, writes, storage, bandwidth, compute) to justify component choices.
+- Formula chain: DAU -> daily ops -> QPS (÷86400) -> peak QPS (x5) -> storage growth (ops x bytes) -> bandwidth (QPS x payload).
+- Orders of magnitude matter more than exact numbers: 1K vs 10K vs 100K QPS drive completely different architecture choices.
+- Name the dominant pressure: "write-heavy with high fanout" drives a different design than "read-heavy with cacheable responses".
+- Avoid false precision: "11,574 QPS" signals bad calibration. "~10K QPS" is the right answer.
+- Use estimates to size: cache working set, partition count, connection pool, queue depth, CDN egress budget.
 
 ## Why It Matters
 
@@ -34,9 +41,37 @@ The teamwork value is just as important. Clear boundaries, contracts, metrics, a
 
 ## Example
 
-Design one product flow, then state requirements, estimates, API, data model, read path, write path, failure path, and first bottleneck. Then repeat the same flow under retry, overload, stale data, or partial dependency failure.
+<!-- example:hand-tailored -->
 
-The design is not complete until the team explains what stale data, duplicate work, failed dependencies, or overloaded components would look like to users. That is what separates a real architecture discussion from a vocabulary answer.
+A worked end-to-end estimation for a notification service at 10M DAU.
+
+**Inputs**:
+- 10M daily active users.
+- Average 10 notifications per user per day (mix of push, email, SMS).
+- Mix: 70% push (free), 25% email (cheap), 5% SMS (paid, $0.01 per message).
+
+**Step 1, daily ops**: 10M x 10 = 100M notifications per day.
+
+**Step 2, average QPS**: 100M / 86,400 = ~1,160 notifications per second.
+
+**Step 3, peak QPS** (5x burst for marketing campaigns and morning send windows): ~5,800 per second.
+
+**Step 4, channel breakdown at peak**:
+- Push: 5,800 x 0.70 = ~4,060 per second.
+- Email: 5,800 x 0.25 = ~1,450 per second.
+- SMS: 5,800 x 0.05 = ~290 per second.
+
+**Step 5, storage growth**: 100M records per day x 1 KB per record (id, user, channel, template, status, attempts, timestamp) = 100 GB per day. With 30-day retention and replication factor 3 = 9 TB of hot operational data; older records archived.
+
+**Step 6, bandwidth**: notifications themselves are small (less than 1 KB body). Outbound to providers is bounded by per-provider API limits, not bandwidth.
+
+**Step 7, cost-driving dimension**: SMS at 5M per day x $0.01 = $50K per day = $1.5M per month. SMS dwarfs every other cost line.
+
+**Step 8, dominant pressure**: external provider rate limits (FCM, APNs, SES, SMS gateway) and per-user-channel quotas. Compute and storage are not the bottleneck at this scale.
+
+**Step 9, design implication**: durable queue per channel sized for 5x burst; per-provider worker pool with bounded concurrency and circuit breaker; rate limit per user per channel to prevent spam and cost runaway; SMS budget cap with automatic fallback to email or push.
+
+This example shows the calculation chain in action. Numbers are interview-scale anchors; the point is to demonstrate which line item dominates and why that drives the architecture.
 
 ## Common Mistakes
 

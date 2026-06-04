@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **CAP:** CAP explains that during a network partition a distributed data system must choose between serving all requests and preserving strong consistency.
+<!-- deep-dive:hand-tailored -->
+
+- During a network partition you must choose: consistency (refuse stale reads) or availability (serve, possibly stale). C and A both during a partition are impossible.
+- The "P" is not optional in a real distributed system - partitions happen; CAP is really CP-vs-AP under partition.
+- PACELC extends CAP for the no-partition case: also choose latency vs consistency normally.
+- CP systems: ZooKeeper, etcd, HBase, Spanner (with TrueTime). Reject writes/reads to maintain invariant.
+- AP systems: Cassandra (default), DynamoDB, Riak. Always serve; reconcile divergence later.
+- Misuse: "we picked AP for performance" with no plan for conflict resolution. AP without convergence rules = silent data corruption.
+- The senior framing: name the user-visible promise that cannot be violated, and pick the side that protects it.
 
 ## Why It Matters
 

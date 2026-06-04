@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Component:** Component design assigns responsibility. Each box in a diagram should own a clear behavior and have a reason to exist.
+<!-- deep-dive:hand-tailored -->
+
+- Decompose into: user-facing API layer, business logic services, async workers, data stores, external integrations.
+- Name the owner of each component. Every component has one team, one deployment unit, one on-call rotation.
+- Interaction pattern for each edge: sync (HTTP/gRPC), async (queue/stream), or event-driven.
+- Data flow direction: who reads from whom, who writes to whom. Avoid circular dependencies.
+- Failure isolation: if component A fails, which components degrade and which fail hard?
+- The senior signal: you can explain the component diagram in 60 seconds without referring to the implementation details.
 
 ## Why It Matters
 

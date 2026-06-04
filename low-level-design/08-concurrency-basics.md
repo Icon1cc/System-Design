@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Concurrency:** Concurrency means multiple operations make progress at once. Correctness needs locks, immutability, queues, or transactional boundaries.
+<!-- deep-dive:hand-tailored -->
+
+- Race condition: two threads read and write shared state without coordination, producing incorrect results.
+- Critical section: code that must execute atomically or under exclusive access.
+- Mutex: one thread at a time. Lock + unlock around the critical section.
+- Read-write lock: multiple concurrent readers, exclusive writer. Better throughput for read-heavy state.
+- Deadlock: A holds lock X waiting for Y; B holds Y waiting for X. Prevent by lock ordering or try-lock with timeout.
+- Optimistic concurrency: read without lock, detect conflict on write (CAS, version number), retry on conflict. Avoids lock contention.
+- The interview signal: you know when to use locks, when to use lock-free structures, and when to restructure the design to eliminate sharing.
 
 ## Why It Matters
 

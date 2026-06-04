@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Caching:** This topic belongs to caching. Focus on trading freshness and complexity for lower latency and lower backend load, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Always name the source of truth before adding a cache. The cache is a derived view; describe what stale means to the user.
+- Cover: cache key strategy, TTL choice, invalidation path, hot-key plan, stampede protection, eviction policy.
+- Pick the layer first (browser, CDN, app, DB) based on where the latency dominates, not based on what is fashionable.
+- Capacity question: what is your hit rate target, working set size, and per-request latency budget?
+- Failure mode question: what happens if the cache is empty (cold start), unhealthy (degraded service), or stale (wrong answer)?
+- Strong signal: you know which kind of staleness is acceptable - bounded (eventual consistency), monotonic (read-your-writes), or strict (linearizable).
 
 ## Why It Matters
 

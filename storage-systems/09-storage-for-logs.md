@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Storage:** Log storage is append-heavy; design ingestion, retention, indexing, compression, and query paths deliberately.
+<!-- deep-dive:hand-tailored -->
+
+- Append-only by nature; storage shape: time-partitioned files, often columnar (Parquet, ORC) for query speed.
+- Hot tier (last 7 days, fast queries) + cold tier (compressed object storage) + glacier (compliance/audit).
+- Compression: gzip/zstd typical 5-10x; columnar Parquet 10-20x with right encoding.
+- Indexing: time + tags or labels; full-text inverted index expensive at log scale, often skipped in favor of structured filters.
+- Cardinality control: every unique label combination is a series; bound it. Prometheus and Datadog charge per series for a reason.
+- Retention policy: legal-hold flags, lifecycle rules, downsampling for old metrics (1m -> 5m -> 1h).
+- Pipeline: agent (Fluentd, Vector) -> queue (Kafka) -> storage (Loki, Elasticsearch, S3+Athena, ClickHouse) -> query layer.
 
 ## Why It Matters
 

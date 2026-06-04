@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
+<!-- deep-dive:hand-tailored -->
+
+- AI systems have unique failure modes: model drift, training-serving skew, hallucination, stale embeddings, prompt injection.
+- Components: feature store, training pipeline, model registry, inference service, evaluation harness, monitoring + feedback loop.
+- The data flywheel: better data -> better model -> better product -> more users -> more data.
+- Correctness definition is harder than for CRUD: "accuracy 87%" is not a binary pass/fail like "transaction committed".
+- Separation of concerns: data pipeline, training, evaluation, serving, and monitoring are independent systems with separate SLOs.
+- The senior signal: you treat the model as a dependency with its own versioning, rollback, and canary strategy.
+- **2024-2025 baseline**: prompt caching cuts repeated-system-prompt cost by 50-90%; function calling is now table stakes for agentic flows; multimodal (image, audio, video) inputs are common and bring their own validation, cost, and safety surface.
 
 ## Why It Matters
 

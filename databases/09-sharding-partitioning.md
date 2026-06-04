@@ -14,9 +14,16 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Sharding:** Sharding splits data across partitions. A good shard key spreads load while keeping common queries local.
-- **Partitioning:** Partitioning divides data for scale or manageability. It can be logical, physical, range-based, hash-based, or tenant-based.
+<!-- deep-dive:hand-tailored -->
+
+- Range partitioning: rows assigned by key range (e.g., dates). Easy to query a range; hot ranges (latest data) cause skew.
+- Hash partitioning: hash(key) % N selects shard. Even distribution; range queries become scatter-gather.
+- Directory partitioning: lookup table maps key to shard. Flexible but adds a dependency.
+- Consistent hashing: hash both keys and nodes onto a ring; each node owns a range. Adding/removing nodes remaps only ~1/N keys.
+- Virtual nodes (vnodes): each physical node holds many ring positions for better balance. 100-200 vnodes per node is typical.
+- Resharding: dual-write old + new, backfill, switch reads, retire old. Skipping any step loses data.
+- Hot shards: identify with per-shard QPS metrics; mitigate with key salting, splitting, or moving the hot tenant to its own shard.
+- Pseudocode: `shard = vnodes_in_ring[ first_position_after(hash(key)) ].physical_node`.
 
 ## Why It Matters
 

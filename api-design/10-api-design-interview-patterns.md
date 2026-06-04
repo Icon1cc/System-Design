@@ -14,7 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **API Design:** This topic belongs to API design. Focus on building stable contracts that clients and services can use safely over time, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Start by clarifying who calls the API, how often, with what auth, and what failure mode is acceptable. The answer shapes everything else.
+- Pick one resource, design CRUD with proper verbs and pagination, then add the workflow-specific endpoints. Avoid speculative features.
+- Always show: idempotency keys on writes, structured error model, versioning strategy, rate limits, and one auth flow.
+- Bring up the deprecation story unprompted - it is a senior signal that you think about API longevity.
+- Common pitfalls: putting auth in query params, using POST for everything, returning 200 with error bodies, no pagination, no rate limiting.
 
 ## Why It Matters
 

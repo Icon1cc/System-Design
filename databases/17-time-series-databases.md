@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Time Series:** Time-series databases optimize timestamped measurements. They need retention, rollups, and high-cardinality controls.
+<!-- deep-dive:hand-tailored -->
+
+- Time-series: append-mostly, ordered by timestamp, aggregated by time windows. InfluxDB, TimescaleDB, Prometheus, VictoriaMetrics.
+- Compression is the differentiator: delta encoding on timestamps, gorilla compression on values - 10x+ smaller than relational storage.
+- Downsampling: keep raw at fine granularity for short window, then roll up to 1m/5m/1h aggregates for long retention.
+- Cardinality is the killer: every unique tag combination creates a separate series. Bound it explicitly.
+- Query patterns: range scans by time + tag filter + aggregation. Indexes are tag-based, not row-based.
+- Use for: metrics, IoT sensor data, financial ticks, application telemetry. Avoid for: general OLTP, search, ad-hoc joins.
 
 ## Why It Matters
 

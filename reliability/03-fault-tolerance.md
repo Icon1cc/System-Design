@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Reliability:** Reliability is user trust over time. It includes design, operations, incident response, and learning from failures.
+<!-- deep-dive:hand-tailored -->
+
+- Fault tolerance = continued correct operation despite component failures.
+- Mechanisms: redundancy (N+1, replicas), isolation (bulkheads, cells), graceful degradation (serve stale, partial results, fallback path), retries with backoff, circuit breakers.
+- Bulkhead: failure of one component does not drain resources from others. Per-tenant thread pools, per-dependency connection pools.
+- Cell-based architecture: shard the system into independent cells; one cell's failure does not affect others. Used by AWS, Slack.
+- Failover: automated (preferred) or manual; tested via game days and chaos experiments.
+- The senior point: fault tolerance is not "handles failures" but "the user does not notice the failure". Design for invisible recovery where possible.
 
 ## Why It Matters
 

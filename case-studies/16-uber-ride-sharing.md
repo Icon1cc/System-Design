@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a ride-sharing system:
+
+- **User base**: 100M riders, 5M drivers; 1M active drivers concurrently at peak.
+- **Driver location updates**: 4 Hz per active driver = 4M updates/s sustained; 20M/s spikes during shift handovers.
+- **Trip volume**: 20M trips/day = 230 trips/s average; ~1,200 trips/s peak in dense city evenings.
+- **Match latency SLO**: < 2 s from rider request to driver assignment; matching window scans the geohash cells around the rider.
+- **Storage growth**: location stream at 4M/s x 100 bytes = 400 MB/s = ~35 TB/day; archived after a short hot retention.
+- **Geohash hot-cells**: a single Manhattan precision-7 cell can hit 5K updates/s on Saturday night; precision and load-shedding matter.
+- **Dominant pressure**: location-stream ingest and hot-cell write contention during the matching window.
+- **Design implication**: geosharded matching workers with consistent-hash failover, in-memory hot-cell store with TTL'd entries, compare-and-set on driver state to prevent double-dispatch, persistent trip ledger with state machine for billing accuracy.
+
 ## API Design
 
 ```text

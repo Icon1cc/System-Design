@@ -14,9 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
-- **Search:** Search indexes optimize text and relevance queries. They are usually derived systems, so indexing lag and reprocessing matter.
-- **Vector Search:** Vector search retrieves semantically similar items using embeddings. It trades exactness, latency, memory, and recall.
+<!-- deep-dive:hand-tailored -->
+
+- Vector search: find K nearest vectors by cosine similarity or inner product. Used for semantic search, recommendations, de-duplication.
+- Embedding models: convert text/image/audio to dense vectors (768-4096 dimensions). Quality depends on model and task.
+- ANN algorithms: HNSW (fast, high recall, in-memory), IVF (inverted file index, compressible, disk-friendly), ScaNN (Google, good for large scale).
+- HNSW: hierarchical graph structure; query traverses from coarse to fine levels. O(log N) per query. High recall, high memory.
+- Hybrid retrieval: vector (semantic) + keyword (BM25) combined via RRF or learned fusion. Outperforms either alone.
+- Common stores: Pinecone, Weaviate, Qdrant, Milvus, pgvector (Postgres extension), ChromaDB.
+- Operational signals: recall@K, query latency, index build time, index size, freshness of embeddings.
 
 ## Why It Matters
 

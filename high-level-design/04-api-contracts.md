@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **High-Level Design:** This topic belongs to high-level design. Focus on communicating product architecture, data flow, scale, and tradeoffs clearly, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- API contract = endpoint, method, request/response shape, error codes, auth requirement, idempotency semantics.
+- Define the three to five most important endpoints only. More in an interview signals poor prioritization.
+- Every write endpoint needs: idempotency story, validation rules, auth check, error codes for common failures.
+- Every read endpoint needs: pagination strategy, caching headers or TTL, auth scope.
+- Show one example request and response per endpoint. Concrete examples expose ambiguity.
+- Versioning from day one: `/v1/` in the URL makes future breaking changes non-disruptive.
 
 ## Why It Matters
 

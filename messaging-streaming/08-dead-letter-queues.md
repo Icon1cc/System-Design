@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Queue:** A queue buffers work between producers and consumers. It smooths bursts but requires idempotent consumers and retry policies.
+<!-- deep-dive:hand-tailored -->
+
+- DLQ: holding queue for messages that repeatedly fail processing.
+- Trigger: after N retries (typically 3-10), redirect message to DLQ instead of looping.
+- Without DLQ: poison messages block processing of healthy messages behind them, or loop forever burning resources.
+- Operational practice: DLQ should be small. A growing DLQ is a signal of upstream changes, schema drift, or downstream failures.
+- DLQ replay: after fixing the bug, replay messages back to the main queue. Always preserve original message + metadata (error reason, attempt count).
+- Alerting on DLQ: alert on rate of new messages and on absolute size, not just "is non-empty".
+- Anti-pattern: silent DLQ growth ignored for weeks, masking real production issues.
 
 ## Why It Matters
 

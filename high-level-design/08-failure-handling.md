@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **High-Level Design:** This topic belongs to high-level design. Focus on communicating product architecture, data flow, scale, and tradeoffs clearly, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- For every dependency: what happens if it is slow, down, or returning wrong answers?
+- Timeouts on every outbound call. Circuit breakers on flaky dependencies.
+- Retry only on transient errors (5xx, network), with exponential backoff and jitter.
+- Graceful degradation: which features survive, which degrade, which fail hard?
+- Idempotency: every write that can be retried must be idempotent or have an idempotency key.
+- The senior signal: you name the failure mode first ("what if the cache is cold?"), then the mitigation, then the user experience.
 
 ## Why It Matters
 

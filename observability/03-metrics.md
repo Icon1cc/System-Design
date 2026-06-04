@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Observability:** Observability answers why the system behaves a certain way. Logs, metrics, and traces should be designed with questions in mind.
-- **Metrics:** Metrics quantify trends and health. They are useful for alerts and dashboards when cardinality is controlled.
+<!-- deep-dive:hand-tailored -->
+
+- Numeric measurements over time, aggregated by tags. Counters, gauges, histograms.
+- Histograms (latency distributions) are essential for p99/p999 tracking. Counters and gauges miss tail behavior.
+- USE method: Utilization, Saturation, Errors per resource (CPU, memory, disk, network).
+- RED method: Rate, Errors, Duration per service. Best for request-driven services.
+- Cardinality is the cost driver: every unique label combination is a series. Bound `user_id`, `customer_id`, `path`.
+- Stack: Prometheus (pull), StatsD/DogStatsD (push), OpenTelemetry (vendor-neutral). Storage: Prometheus, VictoriaMetrics, Mimir, Datadog, Cloud-native.
+- Aggregation: 5s -> 1m -> 5m -> 1h rollups for retention. Raw resolution for short window.
 
 ## Why It Matters
 

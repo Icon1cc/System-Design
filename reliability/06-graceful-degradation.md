@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Reliability:** Reliability is user trust over time. It includes design, operations, incident response, and learning from failures.
+<!-- deep-dive:hand-tailored -->
+
+- Degraded service > no service. Identify which features are essential, which are nice-to-have.
+- Common degradation moves: serve stale cache, return cached results, hide non-essential UI, switch to fallback model, return partial results, defer writes.
+- Feature flags drive degradation: kill switches per feature so ops can shed load instantly.
+- Tier the dependencies: P0 (must work), P1 (should work), P2 (nice to have). P2 failures should never bring down P0.
+- User experience matters: communicate degradation honestly ("comments unavailable, showing post" beats silent error).
+- Test degradation paths: chaos engineering, game days. Untested degradation paths usually do not work when needed.
 
 ## Why It Matters
 

@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cloud:** Cloud infrastructure provides managed building blocks, but teams still own architecture, configuration, cost, and failure behavior.
+<!-- deep-dive:hand-tailored -->
+
+- Managed queues: SQS (AWS), Cloud Tasks (GCP), Azure Service Bus. No cluster management; just send and receive.
+- Managed streams: Kinesis (AWS), Cloud Pub/Sub (GCP), Azure Event Hubs. Kafka-like with managed retention and scaling.
+- SQS tradeoffs: simple, no ordering by default (FIFO queues do order), at-least-once delivery, max 256KB payload, max 14-day retention.
+- Kinesis: ordered per shard, 7-day retention by default (extended up to 365 days), replay, pay per shard-hour.
+- EventBridge: serverless event bus for routing cloud events between services by rule patterns. Excellent for loosely coupled microservice fanout.
+- Selection: SQS for task queues and job scheduling; Kinesis/Pub/Sub for ordered streams and replay; EventBridge for cross-service event routing.
+- Managed vs self-hosted Kafka: managed (MSK, Confluent Cloud) has lower ops burden but higher cost; self-hosted gives more control at ops complexity.
 
 ## Why It Matters
 

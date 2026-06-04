@@ -14,9 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Index:** An index speeds reads by maintaining an additional data structure. It improves query latency but costs memory, storage, and write amplification.
-- **Search:** Search indexes optimize text and relevance queries. They are usually derived systems, so indexing lag and reprocessing matter.
+<!-- deep-dive:hand-tailored -->
+
+- Inverted index: term -> sorted list of doc IDs containing the term, with positions and term frequency. The core of full-text search.
+- Tokenization, stemming, stop-word removal, n-grams, language analysis - all happen at index time and shape result quality.
+- Scoring: TF-IDF and BM25 are the staples. BM25 has tunables `k1` (term-frequency saturation) and `b` (length normalization).
+- Postings list intersection (AND queries) uses skip lists for fast `O(min)` traversal vs `O(sum)`.
+- Segments: indexes are append-only segments, periodically merged. Refresh interval (ES default 1s) controls near-real-time visibility.
+- Distributed: documents sharded across nodes, queries fan out, top-K merged at coordinator. Replicas for availability.
+- Hybrid retrieval: combine BM25 (lexical) + vector search (semantic) with reciprocal rank fusion or learned rerankers.
 
 ## Why It Matters
 

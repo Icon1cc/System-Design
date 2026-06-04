@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of an LLM agent platform:
+
+- **Users**: 1M MAU; 10 sessions/user/day; 5 tool calls + 3 LLM steps per session.
+- **Session QPS**: 1M x 10 / 86,400 = ~115 sessions/s; peak (5x) ~580 sessions/s.
+- **Tool call rate**: 580 sessions/s x 5 tool calls = 2,900 tool calls/s peak; latency varies by tool (10 ms to 10 s).
+- **LLM inference**: 580 sessions/s x 3 LLM steps = ~1,750 LLM calls/s; each ~3K tokens average; ~5M tokens/s peak.
+- **Run state**: 100K concurrent active runs at peak; 10 KB run state each = 1 GB hot; durable storage for replay.
+- **Trace storage**: full traces for audit ~100 GB/day across all sessions.
+- **Dominant pressure**: token throughput, tool-call sandbox latency, and bounded loops to prevent runaway agents.
+- **Design implication**: per-run budgets (tokens, dollars, tool calls, wall clock) enforced before each step, sandboxed tool execution with timeouts and resource limits, durable run state with checkpoint-and-resume, audit log of every tool call and LLM message.
+
 ## API Design
 
 ```text
@@ -121,6 +134,17 @@ Track request rate, error rate, p50/p95/p99 latency, saturation, queue depth, re
 ## Bottlenecks
 
 The first bottleneck to watch is Runaway loops, tool permissions, and evaluation of success. Other common bottlenecks include hot keys, slow external dependencies, database write contention, large fanout, cache misses, and expensive queries.
+
+## Domain-Specific Gotchas
+
+- **Pre-step budget check across four dimensions**: before each agent step, verify all four budgets: tokens spent < max, tool calls < max, wall-clock < max, dollar spend < max. If any exceeds, halt with `status=budget_exhausted`. Checks happen pre-step to prevent the next call from blowing the budget.
+- **Sandbox isolation per tool**: untrusted tool execution in a per-call container with strict limits: 0.5 CPU core, 256 MB RAM, no network egress except whitelisted hosts, 10 s wall-clock timeout. Tool stdout truncated to 1 MB. A misbehaving tool cannot affect another run.
+- **Approval-gate timeout behavior**: high-stakes tools (payment, deletion, send-to-customer) require human approval. If approval not received within 5 min, run pauses with `status=approval_expired`. Resumable later, but no silent execution.
+- **Hallucinated tool calls**: agent may invent a tool name not in the registry. Validate every tool call against the registered schema before execution. Log the attempt and fail the step with clear feedback to the agent's next reasoning round.
+- **Compensation on partial completion**: agent succeeds at step 3, fails at step 4 with side effects already applied externally. Define per-tool compensation (refund, undo) where possible; otherwise mark the run for manual review and never silently retry forward.
+- **Tool parameter validation**: an LLM can produce parameters like `amount="all_money"`. Validate every parameter against the tool's schema (numeric ranges, enums, length caps) before execution. Schema rejection is a soft fail; the agent gets a chance to retry.
+
+<!-- gotchas:hand-tailored -->
 
 ## Tradeoffs
 

@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Reliability:** Reliability is user trust over time. It includes design, operations, incident response, and learning from failures.
+<!-- deep-dive:hand-tailored -->
+
+- Reliability = probability the system performs correctly for a defined period under defined conditions.
+- Hardware fails, software has bugs, networks partition, dependencies degrade, humans make mistakes. Plan for each.
+- Defense in depth: redundancy + isolation + timeouts + retries + circuit breakers + graceful degradation + observability + runbooks.
+- The N+1 rule: provision N to serve traffic, +1 for failure. Multi-AZ, multi-region for higher tiers.
+- MTBF (mean time between failures) and MTTR (mean time to recovery) drive availability. Reduce MTTR aggressively; preventing all failures is impossible.
+- Senior signal: you talk about failure modes by name (timeout cascade, retry storm, thundering herd, hot partition) and the specific defense for each.
 
 ## Why It Matters
 

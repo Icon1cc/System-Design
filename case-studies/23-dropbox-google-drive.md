@@ -54,6 +54,18 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a personal cloud storage service:
+
+- **Users**: 200M total; 30% active per day; 5% concurrent at peak = 10M concurrent.
+- **Core action rate**: 5 file ops + 10 metadata reads per active user per day.
+- **Average QPS**: metadata 200M x 0.3 x 10 / 86,400 = ~7K QPS; file ops ~3.5K QPS; peak (5x) ~35K metadata, ~17K file ops.
+- **Storage growth**: 60M file ops/day x 1 MB average = 60 TB/day raw; deduped + erasure coded = ~20 TB/day net; petabyte-scale catalog.
+- **Sync delta**: client sync polls at low frequency (websocket push for changes) keeps metadata read load manageable.
+- **Dominant pressure**: storage capacity, dedup index lookups, and metadata read fanout.
+- **Design implication**: content-addressed object storage with chunk-level dedup, metadata store sharded by user_id, push-based change notification per device, end-to-end checksums for integrity, lifecycle tiering for cold data.
+
 ## API Design
 
 ```text

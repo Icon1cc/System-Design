@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Autoscaling:** Autoscaling adjusts capacity based on signals. It must account for warm-up time, noisy metrics, and sudden traffic bursts.
+<!-- deep-dive:hand-tailored -->
+
+- Reactive scaling: trigger on metric (CPU > 70%, queue depth > N, p95 latency > X). Lag = metric window + scaling action time + warmup.
+- Predictive scaling: anticipate based on schedule or learned patterns (daily, weekly). Used for known traffic curves (e-commerce, news).
+- Scheduled scaling: pre-warm before known events (Black Friday, product launch).
+- Scale-out is usually fast (minutes); scale-in must be cautious (cool-down to avoid flapping, drain connections, preserve at-least-N safety margin).
+- HPA (Kubernetes): scales pods based on CPU, memory, or custom metrics. VPA scales pod size. Cluster autoscaler scales nodes.
+- Common pitfalls: scaling on a lagging metric (CPU after damage is done), aggressive scale-in (cold starts hurt), no minimum floor (instance churn under low traffic).
 
 ## Why It Matters
 

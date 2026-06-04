@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
-- **Training Platform:** Training platforms coordinate data, compute, experiments, artifacts, and reproducibility for model development.
+<!-- deep-dive:hand-tailored -->
+
+- Distributed training: data-parallel (split data across GPUs, aggregate gradients), model-parallel (split model layers), pipeline-parallel.
+- Experiment tracking: MLflow, Weights & Biases, Comet. Track hyperparameters, metrics, artifacts per run.
+- Hyperparameter tuning: grid search, random search, Bayesian optimization (Optuna, Ray Tune). Runs on compute cluster.
+- Model registry: versioned store of trained models with metadata (training run, metrics, dataset version). Gate deployment from registry.
+- Pipeline orchestration: Kubeflow, Airflow, Metaflow, Vertex AI Pipelines. DAG of steps: ingest -> preprocess -> train -> evaluate -> register.
+- Compute: on-demand GPU clusters (spot instances for cost), preemptible with checkpointing, autoscaling down after training.
+- Operational signal: training job success rate, GPU utilization, time-to-experiment, model quality metrics per version.
 
 ## Why It Matters
 

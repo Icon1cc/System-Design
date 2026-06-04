@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Storage:** Storage design maps bytes and metadata to the right durability, access, retention, and recovery behavior.
+<!-- deep-dive:hand-tailored -->
+
+- Three primary shapes: block (raw bytes), file (hierarchical with metadata), object (key-value with metadata, immutable mostly).
+- Choose by access pattern: block for VMs/databases, file for shared user data, object for media/backups/logs.
+- Durability via replication (3x) or erasure coding (k+m, e.g., 6+3 = 1.5x overhead with same fault tolerance).
+- Latency tiers: SSD (sub-ms), HDD (~10ms), object storage (~50-100ms first byte), tape/cold (minutes to hours).
+- Cost gradient: tape cheapest, then cold object, then hot object, then HDD, then SSD, then NVMe.
+- Operational concerns: backup, snapshots, lifecycle policies (auto-tier), encryption at rest, regional replication.
 
 ## Why It Matters
 

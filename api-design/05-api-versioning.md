@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **API Design:** This topic belongs to API design. Focus on building stable contracts that clients and services can use safely over time, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Three styles: URL (`/v1/...`), header (`Accept: application/vnd.api.v2+json`), or query param. URL is most discoverable; header is cleanest but harder to test.
+- Backward-compat rules within a version: add fields freely (clients ignore unknown), never remove or rename, never change types or meanings.
+- Breaking changes require a new version. Run versions side by side, with explicit deprecation timelines (typically 6-12 months for paid APIs).
+- Document the policy: what is breaking vs additive, how deprecations are announced, what the sunset window is.
+- Internal services: versioning is still required (different teams ship at different cadences); rolling restarts during a schema change need both versions to work simultaneously.
+- Migration path: dual-write, dual-read, cut traffic, retire. Skipping the dual phase loses data.
 
 ## Why It Matters
 

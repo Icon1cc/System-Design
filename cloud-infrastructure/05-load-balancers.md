@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cloud:** Cloud infrastructure provides managed building blocks, but teams still own architecture, configuration, cost, and failure behavior.
+<!-- deep-dive:hand-tailored -->
+
+- L4 (NLB, TCP proxy): routes by IP/port, sub-ms overhead, no HTTP awareness. Best for non-HTTP protocols and raw throughput.
+- L7 (ALB, HTTP proxy): inspects headers and paths; enables path routing, host routing, header rewriting, sticky sessions, SSL termination.
+- Global load balancers (GCLB, CloudFront + ALB, Cloudflare): route between regions based on latency, health, and capacity. Anycast IPs.
+- Health checks: active probes per backend. Unhealthy backends removed; readiness probes in Kubernetes serve the same role.
+- Stickiness: route same client to same backend (session affinity). Needed for stateful apps that cannot externalize session; avoid where possible.
+- Connection draining: stop sending new connections to draining instance; wait for in-flight to complete before termination.
+- Autoscaling integration: cloud LBs register new instances automatically when an autoscaling group scales out.
 
 ## Why It Matters
 

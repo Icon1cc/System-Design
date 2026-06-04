@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Low-Level Design:** This topic belongs to low-level design. Focus on modeling classes, interfaces, state transitions, and collaboration boundaries, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Class diagram: boxes (classes/interfaces), arrows (relationships), labels (multiplicity, role name).
+- Arrow types: inheritance (solid + closed arrowhead), realization (dashed + closed arrowhead), association (solid line), aggregation (solid + hollow diamond), composition (solid + filled diamond), dependency (dashed + open arrowhead).
+- Multiplicity: `1` (exactly one), `0..1` (zero or one), `*` or `0..*` (zero or many), `1..*` (one or many).
+- Use in interviews: sketch key classes and their relationships. Do not draw every method; show the structure.
+- Start with the domain entities, then add interfaces, then show how they interact.
+- The senior signal: the diagram is readable in 30 seconds, not exhaustive. Annotations where a relationship is non-obvious.
 
 ## Why It Matters
 

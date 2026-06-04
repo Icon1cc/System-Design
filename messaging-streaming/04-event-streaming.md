@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Messaging and Streaming:** This topic belongs to messaging and streaming. Focus on decoupling producers and consumers while controlling ordering, replay, and duplicates, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Stream = ordered, immutable, append-only log of events. Consumers read with their own offset and can rewind.
+- Partitioning: stream is split into partitions; ordering is per-partition. Choose partition key from access pattern.
+- Consumer groups: parallel consumers split partitions among themselves; each partition is read by one consumer in the group.
+- Retention: time-based (7 days default in Kafka) or size-based; can be infinite (Kafka with tiered storage, Pulsar).
+- Replay: critical capability - rebuild derived state by re-reading the log from offset 0.
+- Use for: event sourcing, change data capture (CDC), real-time analytics, audit log, system-of-record for events.
+- Failure mode: consumer lag - consumer cannot keep up with producer, lag grows. Monitor and scale consumers.
 
 ## Why It Matters
 

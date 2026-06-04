@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **gRPC:** gRPC uses strongly typed contracts and HTTP/2 features, making it common for internal service-to-service APIs.
+<!-- deep-dive:hand-tailored -->
+
+- Define services in `.proto` files; the schema is the contract. Generated stubs in every language.
+- Streaming (server, client, bidi) is the differentiator vs REST; use for long-lived results, log tailing, chat, telemetry.
+- Backward-compat rules: never reuse field numbers, never change types, mark deprecated rather than delete, use `oneof` for evolving variants.
+- Errors: use `google.rpc.Status` with stable codes; carry rich error details in `Any` for retry hints, quota state, validation breakdown.
+- Deadlines are mandatory; without them a slow leaf cascades into the whole call graph hanging.
+- gRPC for internal service-to-service; REST/JSON or gRPC-Web at the edge.
 
 ## Why It Matters
 

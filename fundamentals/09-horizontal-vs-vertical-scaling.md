@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Horizontal:** Horizontal scaling adds more machines or instances. It works best when requests are independent and data ownership is well-partitioned.
-- **Vertical:** Vertical scaling adds CPU, memory, or disk to a machine. It is simple, but eventually hits physical and cost limits.
+<!-- deep-dive:hand-tailored -->
+
+- Vertical = bigger machine. Horizontal = more machines. Vertical is simpler but bounded by hardware and single-point-of-failure risk; horizontal is unlimited but requires distribution.
+- Most systems start vertical (cheaper, simpler) and go horizontal once a single machine is no longer enough. The transition cost is real and worth deferring.
+- Stateless tiers go horizontal trivially. Stateful tiers need a sharding scheme, leader/follower replication, or a managed store.
+- Scaling math: vertical doubles cost roughly linearly until you hit a wall; horizontal scales linearly with marginal coordination overhead until cross-shard joins or queries appear.
+- A common mistake: assuming horizontal scaling solves contention. If 90% of traffic hits one row or partition, adding nodes does not help. Fix the hot key first.
+- Operational truth: horizontal systems require automated provisioning, deployment, and recovery. Manual ops do not scale past a handful of nodes.
 
 ## Why It Matters
 

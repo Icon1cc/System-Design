@@ -159,6 +159,17 @@ Explain entities first, then invariants, then class relationships, then one sequ
 
 Add one requirement to this design and identify the smallest class or interface that should change. If many unrelated classes must change, the boundary is too weak.
 
+## Concurrency Considerations
+
+<!-- concurrency:hand-tailored -->
+
+The single-threaded model has two race conditions in production.
+
+- **Spot allocation race**: two threads call `assign_spot` concurrently and both find the same spot free; both write the same spot to two different vehicles. Fix: lock the parking-lot or per-floor mutex around find-then-claim, OR use atomic compare-and-set on the spot's `occupied_by` field.
+- **Ticket counter race**: two concurrent assignments produce duplicate ticket IDs if the counter increment is not atomic. Fix: an atomic counter or UUIDs.
+
+For very high arrival rates, partition the lot by floor or zone and lock per-partition; allocations across partitions never contend.
+
 ---
 ## Navigation
 

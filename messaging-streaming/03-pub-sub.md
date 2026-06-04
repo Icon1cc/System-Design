@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Pub-Sub:** Pub-sub broadcasts events to subscribers. It supports independent consumers but needs schema and delivery governance.
+<!-- deep-dive:hand-tailored -->
+
+- Pub-sub: publishers send to a topic, subscribers receive copies. One-to-many fanout.
+- Push vs pull: push (broker delivers, e.g. webhooks, Pub/Sub push) is low-latency but sensitive to subscriber backpressure; pull (subscriber asks, e.g. Kafka) gives natural backpressure.
+- Filtering: subscribers register filters or topic patterns; reduces network and processing waste.
+- Delivery guarantees: at-least-once is the practical default; exactly-once requires idempotency on consumer side.
+- Use cases: event broadcast (user signed up, order placed), cache invalidation, fanout to many consumers (notifications, analytics, search index updates).
+- Common pitfall: assuming pub-sub gives you ordering across topics. It does not.
 
 ## Why It Matters
 

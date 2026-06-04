@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Observability:** Observability answers why the system behaves a certain way. Logs, metrics, and traces should be designed with questions in mind.
+<!-- deep-dive:hand-tailored -->
+
+- Define the top three user-facing SLIs before listing metrics.
+- Metrics: request rate, error rate, p50/p95/p99 latency per endpoint. Use RED method.
+- Logs: structured, with trace ID, correlated to traces.
+- Traces: distributed trace across every service hop. Sampling strategy for cost control.
+- Alerts: two pages maximum per on-call, aligned to SLO burn rate. More than two is noise.
+- The senior signal: you can state which single metric you would watch on a dashboard to know the system is healthy.
 
 ## Why It Matters
 

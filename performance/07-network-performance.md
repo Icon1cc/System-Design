@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Performance:** Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
+<!-- deep-dive:hand-tailored -->
+
+- Latency dominates for small payloads; bandwidth dominates for large ones. Optimize accordingly.
+- Reduce round trips: HTTP/2 multiplexing, request batching, server push (rarely useful), persistent connections.
+- Compression: gzip/brotli for text (5-10x), zstd for binary (3-5x). Do not compress already-compressed formats (images, video).
+- Content delivery: CDN edge POPs within ~50ms of users; origin can be one region. Match content to CDN shelf-life.
+- TCP window scaling: high bandwidth-delay product (cross-continent) limits single-stream throughput unless window scales with BDP.
+- DNS resolution adds latency on first connect; minimize distinct hostnames per page; warm DNS caches via connection pooling.
+- Mobile: higher latency (~80ms vs ~5ms wired), lossy links (1-2% packet loss on 3G), aggressive TCP slow start. Prefer QUIC/HTTP3.
 
 ## Why It Matters
 

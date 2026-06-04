@@ -32,8 +32,16 @@ Design a low-level model to catalog books, track physical copies, lend copies, a
 ## Classes
 
 ```python
-from dataclasses import dataclass
+from __future__ import annotations
+from dataclasses import dataclass, field
 from datetime import date, timedelta
+from collections import deque
+
+@dataclass
+class BookTitle:
+    isbn: str
+    title: str
+    author: str
 
 @dataclass
 class BookCopy:
@@ -42,21 +50,107 @@ class BookCopy:
     available: bool = True
 
 @dataclass
+class Patron:
+    patron_id: str
+    name: str
+    active_loans: int = 0
+    max_loans: int = 5
+
+@dataclass
 class Loan:
     loan_id: str
     copy_id: str
     patron_id: str
     due_date: date
+    returned: bool = False
+
+@dataclass
+class Reservation:
+    reservation_id: str
+    isbn: str
+    patron_id: str
+    placed_at: date
+
+class FinePolicy:
+    def calculate(self, loan: Loan, return_date: date) -> int:
+        days_late = (return_date - loan.due_date).days
+        return max(0, days_late) * 50  # 50 cents per day late
+
+class Catalog:
+    def __init__(self) -> None:
+        self.titles: dict[str, BookTitle] = {}
+        self.copies: dict[str, BookCopy] = {}
+        self.copies_by_isbn: dict[str, list[BookCopy]] = {}
+
+    def add_copy(self, copy: BookCopy) -> None:
+        self.copies[copy.copy_id] = copy
+        self.copies_by_isbn.setdefault(copy.isbn, []).append(copy)
+
+    def find_available(self, isbn: str) -> BookCopy | None:
+        for copy in self.copies_by_isbn.get(isbn, []):
+            if copy.available:
+                return copy
+        return None
 
 class LoanService:
-    def lend(self, copy: BookCopy, patron_id: str) -> Loan:
-        if not copy.available:
-            raise ValueError("copy is not available")
-        copy.available = False
-        return Loan(f"loan-{copy.copy_id}", copy.copy_id, patron_id, date.today() + timedelta(days=14))
+    LOAN_DAYS = 14
 
-    def return_copy(self, copy: BookCopy) -> None:
-        copy.available = True
+    def __init__(self, catalog: Catalog, fine_policy: FinePolicy) -> None:
+        self.catalog = catalog
+        self.fine_policy = fine_policy
+        self.loans: dict[str, Loan] = {}
+        self.reservations: dict[str, deque[Reservation]] = {}  # by isbn
+        self._next_loan = 1
+
+    def lend(self, isbn: str, patron: Patron) -> Loan:
+        if patron.active_loans >= patron.max_loans:
+            raise ValueError("patron at loan limit")
+        copy = self.catalog.find_available(isbn)
+        if copy is None:
+            raise ValueError("no available copy")
+        copy.available = False
+        patron.active_loans += 1
+        loan = Loan(
+            loan_id=f"loan-{self._next_loan}",
+            copy_id=copy.copy_id,
+            patron_id=patron.patron_id,
+            due_date=date.today() + timedelta(days=self.LOAN_DAYS),
+        )
+        self._next_loan += 1
+        self.loans[loan.loan_id] = loan
+        return loan
+
+    def return_copy(self, loan_id: str, return_date: date, patron: Patron) -> int:
+        loan = self.loans[loan_id]
+        if loan.returned:
+            return 0
+        copy = self.catalog.copies[loan.copy_id]
+        loan.returned = True
+        patron.active_loans -= 1
+        fine = self.fine_policy.calculate(loan, return_date)
+        # If a reservation queue exists for this isbn, fulfill the head;
+        # otherwise mark copy available.
+        queue = self.reservations.get(copy.isbn)
+        if queue:
+            head = queue.popleft()
+            # Caller would notify head.patron_id; copy stays unavailable
+            # until they pick it up (with TTL on the held copy, omitted).
+            copy.available = False
+        else:
+            copy.available = True
+        return fine
+
+    def reserve(self, isbn: str, patron: Patron) -> Reservation:
+        if self.catalog.find_available(isbn) is not None:
+            raise ValueError("copy is available; lend instead")
+        rsv = Reservation(
+            reservation_id=f"rsv-{patron.patron_id}-{isbn}",
+            isbn=isbn,
+            patron_id=patron.patron_id,
+            placed_at=date.today(),
+        )
+        self.reservations.setdefault(isbn, deque()).append(rsv)
+        return rsv
 ```
 
 ## Relationships
@@ -142,6 +236,16 @@ Explain entities first, then invariants, then class relationships, then one sequ
 ## Mini Exercise
 
 Add one requirement to this design and identify the smallest class or interface that should change. If many unrelated classes must change, the boundary is too weak.
+
+## Concurrency Considerations
+
+<!-- concurrency:hand-tailored -->
+
+Reservation and lending are inherently contended.
+
+- **Last-copy race**: two patrons request the last copy of a book at the same instant; both get a successful reservation. Fix: atomic CAS on copy state from `available` to `reserved`, with the other request getting a clear "not available" response.
+- **Return race**: patron returns a copy while another patron is checking it out; the system must either hold the existing checkout or release the copy, never both. Fix: per-copy lock or a state machine with allowed transitions.
+- **Reservation queue ordering**: when a copy returns, the reservation queue must select the next patron deterministically. Fix: persistent queue with monotonic position numbers; tie-breakers on submission time.
 
 ---
 ## Navigation

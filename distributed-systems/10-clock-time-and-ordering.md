@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Clock:** Distributed clocks are imperfect. Ordering should use logical sequence, versioning, or causal metadata when correctness depends on order.
+<!-- deep-dive:hand-tailored -->
+
+- Wall-clock time across nodes is unreliable: clock skew, NTP jumps, leap seconds. Never compare timestamps from different machines for correctness.
+- Logical clocks: Lamport timestamps give partial ordering; vector clocks detect concurrent events.
+- Hybrid clocks (HLC): combine physical + logical for monotonic, causal-consistent timestamps.
+- TrueTime (Spanner): physical clocks with bounded uncertainty (epsilon = 1-7ms in Google data centers); enables linearizable timestamps via "commit-wait".
+- Use cases: event ordering in logs, causal consistency, multi-version concurrency control.
+- Operational truth: NTP is good enough for human-readable timestamps and most correctness; PTP (Precision Time Protocol) for sub-ms; TrueTime requires GPS/atomic clocks.
+- The senior point: do not rely on wall-clock for ordering across nodes; use sequence numbers, leader-assigned IDs, or HLC.
 
 ## Why It Matters
 

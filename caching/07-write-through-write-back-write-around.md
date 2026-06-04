@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Caching:** This topic belongs to caching. Focus on trading freshness and complexity for lower latency and lower backend load, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Write-through: write to cache and DB synchronously. Cache always consistent; write latency = max(cache, DB).
+- Write-back (write-behind): write to cache, async flush to DB. Faster writes, but data loss on cache failure before flush.
+- Write-around: write to DB only, do not touch cache; cache fills lazily on read. Avoids polluting cache with cold writes.
+- Decision: write-through for correctness-sensitive data, write-back for high write throughput where some loss is tolerable, write-around for write-once-read-many.
+- Combine with read patterns: cache-aside + write-through is the safe default; cache-aside + write-around for write-heavy with rare reads.
+- Operational gotcha: write-back caches need durable storage backing or replication; otherwise a crash loses unflushed writes.
 
 ## Why It Matters
 

@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
-- **Observability:** Observability answers why the system behaves a certain way. Logs, metrics, and traces should be designed with questions in mind.
+<!-- deep-dive:hand-tailored -->
+
+- AI observability extends standard observability with model-specific signals: prediction distribution, data drift, feature drift, concept drift.
+- Data drift: input distribution shifts from training distribution. Detect with statistical tests (KS test, PSI).
+- Concept drift: the relationship between inputs and correct outputs changes over time. Harder to detect; requires ground-truth labels.
+- Prediction monitoring: log every prediction with input, output, confidence, model version. Sample for cost control.
+- Ground-truth collection: delayed labels (click-through, conversion) or human annotation. Feed back to retraining pipeline.
+- Model health signals: error rate per model version, p99 inference latency, prediction confidence distribution, feature value statistics.
+- The senior signal: you design the feedback loop: production predictions -> label collection -> drift detection -> retraining trigger -> model registry -> deployment.
 
 ## Why It Matters
 

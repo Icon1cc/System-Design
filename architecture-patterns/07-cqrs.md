@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Architecture Patterns:** This topic belongs to architecture patterns. Focus on choosing service boundaries and evolution paths that fit team and product constraints, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Command Query Responsibility Segregation: separate write model (commands) from read model (queries). Each optimized independently.
+- Write side: normalized, transactional, optimized for invariants. Read side: denormalized, indexed, optimized for query shapes.
+- Often combined with event sourcing: commands generate events, events project into read models.
+- Strengths: read and write scale independently, complex queries do not slow down writes, clear separation of concerns.
+- Weaknesses: eventual consistency between write and read sides; double the data model; more code.
+- Use when: read patterns differ wildly from write patterns, scale or complexity justifies the duplication, or you need multiple read models from the same source.
+- Anti-pattern: applying CQRS to simple CRUD; the cost is real and only pays off at meaningful complexity or scale.
 
 ## Why It Matters
 

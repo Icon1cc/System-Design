@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
+<!-- deep-dive:hand-tailored -->
+
+- Tables, rows, columns, foreign keys, joins. The model fits most business domains because they are inherently relational.
+- ACID transactions: atomicity (all or nothing), consistency (constraints upheld), isolation (concurrent txns do not interfere), durability (committed survives crash).
+- MVCC (multi-version concurrency control) underpins Postgres and InnoDB: readers do not block writers and vice versa.
+- Indexes (B-tree, hash, GIN, GIST) trade write cost for read speed; one extra index can flip a query from seconds to milliseconds.
+- Failure modes: long transactions hold locks and bloat MVCC, missing indexes turn into full table scans, schema migrations on hot tables block production.
+- Choose Postgres for almost everything; pick MySQL for ecosystem reasons; avoid sqlite for multi-writer workloads.
 
 ## Why It Matters
 

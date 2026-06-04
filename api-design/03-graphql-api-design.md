@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Core mechanism:** GraphQL lets clients request specific fields; design query limits, authorization, caching, and schema evolution.
+<!-- deep-dive:hand-tailored -->
+
+- One endpoint, one schema; clients ask for exactly the fields they need. Solves over-fetch and under-fetch.
+- Resolvers run per field, which makes N+1 queries the default failure mode. Use dataloader to batch.
+- Caching is hard: HTTP cache cannot key by GraphQL query body. Persisted queries (hash -> stored query) make CDN caching possible.
+- Schema design: nullability is part of the contract; make required fields non-null, prefer enums over strings for finite sets, use input types for mutations.
+- Authorization runs at the field level, not the endpoint level. Easy to leak data via a deeply nested query if checks are missing.
+- Cost analysis: clients can craft queries that explode (deep nesting, many connections); enforce a query-cost budget.
 
 ## Why It Matters
 

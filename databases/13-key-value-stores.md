@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Key Value:** Key-value stores are fast for direct lookups by key. They are weak for ad hoc queries unless paired with secondary systems.
+<!-- deep-dive:hand-tailored -->
+
+- Simplest possible model: byte key -> byte value. O(1) ops; trivially shardable; foundation for many higher-level stores.
+- In-memory KV (Redis, Memcached): cache, session store, leaderboards, pub-sub, locks. Sub-ms latency.
+- Persistent KV (RocksDB, LevelDB, DynamoDB): durable storage with simple access. Used inside larger systems (storage engines).
+- Lookup pattern only: no range queries unless the key encodes order (composite keys). Plan secondary indexes carefully.
+- Strong fits: configuration, feature flags, sessions, idempotency keys, rate limiter counters, caches.
+- The senior point: KV is not a relational store with fewer features; the access pattern must fit single-key gets/puts or the design fights you.
 
 ## Why It Matters
 

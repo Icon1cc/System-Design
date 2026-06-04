@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Messaging and Streaming:** This topic belongs to messaging and streaming. Focus on decoupling producers and consumers while controlling ordering, replay, and duplicates, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- At-most-once: send and forget. Messages can be lost. OK for metrics, telemetry where loss is tolerable.
+- At-least-once: retry until acked. Messages can be duplicated. Standard for most workflows; consumer must be idempotent.
+- Exactly-once: every message processed exactly once. Hard in general; achievable in bounded systems (Kafka EOS via transactional producer + read-committed consumer).
+- Effective exactly-once: at-least-once delivery + idempotent processing using a dedupe key with TTL. Practical for most systems.
+- Comparison: at-most-once is cheapest, at-least-once is the default, exactly-once is expensive (transactional state, additional coordination).
+- Failure mode mapping: producer crash before send (at-most-once loses, at-least-once retries), broker fail mid-replication (replication factor and acks decide), consumer crash mid-processing (offset commit timing decides).
+- The senior question: at which boundary do you need exactly-once, and is the cost worth it vs. idempotent at-least-once?
 
 ## Why It Matters
 

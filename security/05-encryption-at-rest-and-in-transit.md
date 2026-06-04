@@ -14,9 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Rest:** REST-style APIs expose resources and standard HTTP methods. They are easy to consume when resources and status codes are modeled clearly.
-- **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
-- **Encryption:** Encryption protects data in transit or at rest. Key management and access control are as important as algorithms.
+<!-- deep-dive:hand-tailored -->
+
+- In-transit: TLS 1.3 everywhere, no exceptions. mTLS for service-to-service in zero-trust environments.
+- At-rest: AES-256-GCM is the standard. Key management is the hard part, not the cipher.
+- Key hierarchy: Data Encryption Keys (DEK) encrypt data; Key Encryption Keys (KEK) encrypt DEKs; root keys in HSM or cloud KMS.
+- Envelope encryption: generate a unique DEK per object/row, encrypt the DEK with the KEK. Rotating the KEK does not require re-encrypting all data.
+- Hardware Security Modules (HSM): tamper-resistant key storage. Cloud equivalents: AWS CloudHSM, Google Cloud HSM, Azure Dedicated HSM.
+- End-to-end encryption: only sender and recipient hold keys; server sees only ciphertext. Cost: server cannot moderate, search, or dedup.
+- Common mistakes: hardcoding keys, storing keys next to encrypted data, rotating ciphers but not keys.
 
 ## Why It Matters
 

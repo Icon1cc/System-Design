@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cdn:** A CDN places content near users. It reduces latency and origin load, but cache keys, invalidation, and personalization must be designed carefully.
+<!-- deep-dive:hand-tailored -->
+
+- CDN caches by URL + selected headers (Vary). Bad cache key = either over-caching (data leak) or under-caching (poor hit rate).
+- Static content: long TTL + versioned URLs. Dynamic content: short TTL + revalidation via ETag.
+- Cache invalidation strategies: TTL expiry (simplest), purge by URL (precise but slow to propagate), purge by tag (atomic across many URLs).
+- Origin shielding: one cache layer between edges and origin prevents thundering herd on TTL expiry.
+- Personalized content: cache the shell, fetch user data via async client request, or use edge compute (Workers, Lambda@Edge) to assemble per request.
+- Operational signal: cache hit rate per route, origin egress bytes, edge p99 latency.
 
 ## Why It Matters
 

@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Caching:** This topic belongs to caching. Focus on trading freshness and complexity for lower latency and lower backend load, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Single-node cache hits a memory ceiling; distributed cache shards keys across nodes via consistent hashing.
+- Consistent hashing: each node owns a range of the hash ring; adding/removing a node remaps only `~1/N` keys.
+- Virtual nodes (vnodes): each physical node maps to many ring positions for better balance. 100-200 vnodes per physical node is typical.
+- Replication: each key on N replicas (RF=2 or 3) for HA; reads can hit any replica, writes go to primary or quorum.
+- Common products: Redis Cluster, Memcached + mcrouter, Hazelcast, Aerospike. Each has different consistency, replication, and failover semantics.
+- Failure modes: hot key on one shard saturates that node; mitigate with client-side hot-key detection and local caching.
+- Operational signal: per-shard QPS, per-shard hit rate, replication lag, eviction rate.
 
 ## Why It Matters
 

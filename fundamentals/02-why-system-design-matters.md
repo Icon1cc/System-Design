@@ -14,7 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
+<!-- deep-dive:hand-tailored -->
+
+- Bad designs cost money in three places: idle infrastructure, repeated outages, and slow feature velocity. Each is measurable.
+- Strong designs make tradeoffs explicit before commit. Weak designs ship a default and discover the cost in production.
+- The interview signal is whether you can connect a chosen mechanism to a user-visible failure mode and a concrete operational signal.
+- Senior engineers reject premature complexity. The right design is the simplest one that meets the named user promise under the named load.
+- Watch for "design by analogy" - copying a famous system without checking whether its constraints match yours.
 
 ## Why It Matters
 

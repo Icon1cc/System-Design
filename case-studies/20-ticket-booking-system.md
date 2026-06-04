@@ -54,6 +54,18 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of an event ticket booking system:
+
+- **Event scale**: a popular show sells 100K tickets in ~60 seconds = ~1,700 tickets/s sustained, with bursts of 10K in the first second.
+- **Demand**: 1M concurrent users hitting the queue at sale open = ~1M req/s peak landing on the queue gate.
+- **Inventory state**: 100K seats x 200 bytes per state cell = 20 MB hot per event; cluster of replicas for HA.
+- **Latency budget**: seat reservation < 500 ms p95 to keep UX usable; payment confirmation < 5 s.
+- **Hold semantics**: reservation TTL ~ 5-10 minutes; expired holds release back to inventory automatically.
+- **Dominant pressure**: thundering herd at sale open and avoiding double-sells on the same seat.
+- **Design implication**: virtual waiting room to admit users at a controlled rate, in-memory seat-state with optimistic concurrency on reservation, explicit hold + payment two-step with TTL release, durable queue for downstream confirmation and ticket issuance.
+
 ## API Design
 
 ```text
@@ -115,6 +127,16 @@ Track request rate, error rate, p50/p95/p99 latency, saturation, queue depth, re
 ## Bottlenecks
 
 The first bottleneck to watch is Hot events, hold expiry, and fairness. Other common bottlenecks include hot keys, slow external dependencies, database write contention, large fanout, cache misses, and expensive queries.
+
+## Domain-Specific Gotchas
+
+- **Hold lock semantics**: a seat hold is a hard lock with TTL (5-10 min) on a specific seat record. Only one active hold per seat at a time. Hold creation uses CAS on seat state; second hold on the same seat returns 409 immediately. Hold expiry releases the seat back to inventory atomically.
+- **Queue admission rate**: virtual waiting room admits users in batches at a controlled rate (e.g., 100/100ms) to prevent thundering herd at sale open. Queue position is stable per user and surfaced in UI; jumping the queue is forbidden.
+- **Bot mitigation**: combine rate limit per IP and per device fingerprint, CAPTCHA on bulk hold attempts, behavioral analysis (typing speed, click cadence), and post-purchase verification (3DS for cards). Bots evolve, so log every attempt for offline pattern analysis.
+- **Payment-after-hold race**: hold expires while user enters card details. Resolution: extend hold on payment-form view, but cap total hold time to 15 min absolute. If hold expired before payment commit, refund payment immediately and inform user.
+- **Group booking atomicity**: 4 seats together require atomic reservation across 4 records. Use multi-key transaction or saga with compensating release. Partial booking is a worse UX than retry.
+
+<!-- gotchas:hand-tailored -->
 
 ## Tradeoffs
 

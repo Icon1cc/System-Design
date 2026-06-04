@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a Pastebin-style service:
+
+- **DAU and concurrency**: 5M DAU; ~0.5% concurrent at peak = 25K concurrent.
+- **Core action rate**: 1 paste + 5 reads per user per day.
+- **Average QPS**: writes 5M / 86,400 = 58/s; reads 25M / 86,400 = 290/s.
+- **Peak QPS** (5x): ~290 writes/s, ~1,450 reads/s.
+- **Storage growth**: 5M new pastes/day x 10 KB average = 50 GB/day; 1-year footprint at replication factor 3 ~55 TB.
+- **Bandwidth at peak**: 1,450 reads/s x 10 KB = 116 Mbps egress; CDN handles >90% so origin = ~12 Mbps.
+- **Dominant pressure**: storage growth and read fanout for hot pastes.
+- **Design implication**: object storage for the body, metadata in a key-value store, CDN cache for popular paste IDs, TTL-based deletion to bound retention.
+
 ## API Design
 
 ```text

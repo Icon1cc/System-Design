@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Data Modeling:** Data modeling names entities, relationships, ownership, indexes, and consistency rules. It is the bridge between product and storage.
+<!-- deep-dive:hand-tailored -->
+
+- Name the source-of-truth entity for every piece of state before adding derived stores.
+- Schema: table/collection name, primary key, key indexes, partition key (if sharded), approximate row size.
+- Access pattern drives design: how the data is read determines how it should be stored.
+- Denormalize selectively for the hot read path; keep the normalized form as the write-side truth.
+- Think about record lifecycle: TTL, archival, deletion (including GDPR compliance).
+- The senior signal: you explain why the data model fits the access pattern, not just list the tables.
 
 ## Why It Matters
 

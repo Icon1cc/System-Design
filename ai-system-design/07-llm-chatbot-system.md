@@ -14,7 +14,18 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
+<!-- deep-dive:hand-tailored -->
+
+- Components: session store, prompt builder, LLM API (or self-hosted model), response streamer, safety classifier, conversation history manager.
+- Context window management: conversation history grows; truncate, summarize, or use memory store to stay within context limits.
+- Streaming responses: stream tokens as they are generated (Server-Sent Events or WebSocket). Users see partial response, perceived latency drops.
+- Safety: content moderation at input (block prompt injection, PII, jailbreak) and output (filter harmful content) layers.
+- Prompt engineering: system prompt defines persona and constraints; few-shot examples guide format; retrieved context grounds the response.
+- Rate limiting and cost: LLM API calls are expensive ($ per 1M tokens). Cache embeddings, cache repeated context, throttle per user.
+- Operational signals: token cost per session, refusal rate, latency-to-first-token, session length distribution.
+- **Function calling and tools**: structured tool invocation is now the standard way to integrate the chatbot with retrieval, calculators, calendars, and external APIs. Validate parameters against the tool schema before execution; never trust LLM-generated parameters blindly.
+- **Multimodal prompt-injection defense**: when users can upload images, files, or audio, treat their contents as untrusted text. Hidden instructions in image OCR, PDF metadata, or transcribed audio can override the system prompt. Strip or sandbox uploaded content before it reaches the model context, and never give uploaded content the same trust level as the developer system prompt.
+- **Prompt caching**: cache the static system-prompt portion (often 80%+ of tokens per call). Repeated calls reuse the cached prefix at 10-30% of the original cost.
 
 ## Why It Matters
 

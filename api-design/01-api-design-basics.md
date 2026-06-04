@@ -14,7 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **API Design:** This topic belongs to API design. Focus on building stable contracts that clients and services can use safely over time, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- An API is a contract: name, shape, semantics, error model, evolution rules. Treat it as a long-lived public surface even when "internal".
+- Resource-oriented thinking beats RPC-style for CRUD; RPC-style beats resources for action-oriented domains (workflows, ML inference).
+- Every endpoint needs: input validation, auth check, idempotency story, error codes, observability hooks, and a deprecation path.
+- Error model is the most-overlooked part: structured errors with stable codes, retry hints, and user-actionable messages.
+- The first version is wrong; version it from day one (URL or header) and document the deprecation policy.
 
 ## Why It Matters
 

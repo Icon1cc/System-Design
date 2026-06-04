@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Index:** An index speeds reads by maintaining an additional data structure. It improves query latency but costs memory, storage, and write amplification.
+<!-- deep-dive:hand-tailored -->
+
+- B-tree: default; supports equality, range, sort, prefix. Cost: extra writes, log-N lookup.
+- Hash: equality only, no range; rare in practice (Postgres has hash indexes but B-tree is usually better).
+- GIN/GIST (Postgres): full-text, JSON containment, geospatial; very fast reads but slow writes.
+- Composite indexes: order matters. `(a, b, c)` serves queries on `a`, `(a,b)`, `(a,b,c)` but not on `b` alone.
+- Covering index: includes all columns the query needs, so the index alone serves the query (no row lookup).
+- Cost: every index is rewritten on every relevant insert/update/delete. Index sprawl hurts write throughput.
+- Diagnose with `EXPLAIN ANALYZE`. "Seq Scan" on a large table is a smell; "Index Only Scan" is the goal.
 
 ## Why It Matters
 

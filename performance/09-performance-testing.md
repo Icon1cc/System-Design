@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Performance:** Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
+<!-- deep-dive:hand-tailored -->
+
+- Load test: ramp concurrency until throughput plateaus or latency degrades. Identifies capacity ceiling.
+- Stress test: push beyond expected load to find breaking point and failure mode.
+- Soak test: run at moderate load for hours/days; catches memory leaks, connection pool exhaustion, gradual degradation.
+- Spike test: sudden 10x load increase; tests autoscaling reaction time, thundering herd, queue backlog recovery.
+- Realistic traffic mix: most systems fail when tested with synthetic single-endpoint load but real traffic is mixed. Use production traffic profiles.
+- Tools: k6, Locust, Gatling, JMeter, `hey`, `wrk`. Each has different scripting model and reporting.
+- Gate: performance regression in CI blocks deploy. Define thresholds (p95 < 200ms, error rate < 0.1%) and enforce automatically.
 
 ## Why It Matters
 

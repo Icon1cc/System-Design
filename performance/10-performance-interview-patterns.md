@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Performance:** Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
+<!-- deep-dive:hand-tailored -->
+
+- Start with: what is the user-visible symptom (slow page, timeouts, high error rate), then what is the measurement (latency distribution, throughput, queue depth)?
+- Walk the request path and name where time is spent: client, network, proxy, app, DB, external call.
+- Distinguish: is this a latency problem (single request slow) or a throughput problem (too many requests)?
+- Cover both quick wins (index, cache, batch) and structural solutions (async, shard, CDN, scale-out).
+- Show observability: how do you confirm the fix worked? Which metric moved?
+- Strong signal: you can state a before/after hypothesis ("adding an index on user_id will drop query time from 500ms to 5ms") and explain why.
 
 ## Why It Matters
 

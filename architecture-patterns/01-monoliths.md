@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Architecture Patterns:** This topic belongs to architecture patterns. Focus on choosing service boundaries and evolution paths that fit team and product constraints, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- One deployable unit, one codebase, one DB. Simplest possible architecture; easiest to reason about, debug, and refactor.
+- Strengths: no cross-service network calls, atomic transactions across the domain, single deploy pipeline, easy local dev.
+- Weaknesses: any deploy ships the whole app, scaling is all-or-nothing, slow build/test loop at scale, team coordination needed for shared code.
+- "Monolith" does not mean "bad code". Most successful systems start as well-structured monoliths.
+- The right time to split: clear team boundaries, scaling bottleneck, deployment cadence conflict. Not "because microservices".
+- Reference: Stack Overflow ran on a monolith for over a decade at high scale. Shopify still does. Monoliths scale further than the conventional wisdom suggests.
 
 ## Why It Matters
 

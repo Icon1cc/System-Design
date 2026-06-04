@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a search autocomplete service:
+
+- **DAU**: 100M; 20 queries/day; 5 keystrokes per query = 100 autocomplete events per user per day.
+- **Average QPS**: 100M x 100 / 86,400 = ~115K QPS; peak (5x) ~580K QPS.
+- **Latency SLO**: < 50 ms p95 from keystroke to suggestions, otherwise the UI feels laggy.
+- **Index size**: ~10M unique queries hot; ~100 GB indexed prefixes with frequencies.
+- **Personalization**: per-user prefix bias adds a small lookup; coarse personalization keeps the index hot.
+- **Update rate**: trending topics shift hourly; background ingestion keeps the index fresh.
+- **Dominant pressure**: end-to-end latency and prefix-fanout cost on every keystroke.
+- **Design implication**: trie or FST in-memory index sharded by prefix, edge caches for popular prefixes, per-keystroke debouncing on the client, async refresh of trending suggestions, fall back to a stale index rather than failing the request.
+
 ## API Design
 
 ```text

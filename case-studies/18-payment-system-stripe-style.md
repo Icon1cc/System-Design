@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a Stripe-style payment platform:
+
+- **End users**: 100M; 5 transactions per user per day average.
+- **Average QPS**: 500M txns/day / 86,400 = 5.8K txns/s; peak (5x) ~29K txns/s; Black Friday spikes ~100x baseline for short windows.
+- **Latency SLO**: < 500 ms p95 for the authorize call (includes external processor hop).
+- **Storage growth**: 500M txns/day x 2 KB ledger record = 1 TB/day; 7-year retention for compliance = 2.5+ PB; 3x replication on the hot tier.
+- **Idempotency table**: every API call carries a key; expected ~600M unique keys/day with 24h dedupe window = ~600M rows kept hot.
+- **External provider latency**: card networks add 100-300 ms round-trip; reconciliation runs nightly comparing processor reports to ledger.
+- **Dominant pressure**: end-to-end latency including external hops and exactly-once effects on charge/capture/refund.
+- **Design implication**: idempotency-key index on the write path, durable state machine per payment intent, async webhook handler with retry budget, separate ledger as the immutable record of truth, nightly reconciliation jobs to detect missing or duplicate processor events.
+
 ## API Design
 
 ```text
@@ -119,6 +132,16 @@ Track request rate, error rate, p50/p95/p99 latency, saturation, queue depth, re
 ## Bottlenecks
 
 The first bottleneck to watch is Idempotency, reconciliation, and exactly-once user-visible effects. Other common bottlenecks include hot keys, slow external dependencies, database write contention, large fanout, cache misses, and expensive queries.
+
+## Domain-Specific Gotchas
+
+- **Idempotency-key TTL window**: client-supplied idempotency keys are valid for 24 hours. After expiry, the key is forgotten and a retry would re-charge. Key + request-hash + cached response stored in a fast KV store with TTL; mismatch on the same key returns 409.
+- **Webhook retry budget**: outbound webhooks to merchants follow exponential backoff up to 24 hours, then move to a manual-review queue. Inbound webhooks from processors must be deduped by processor event ID; use the event ID itself as the idempotency key.
+- **Processor reconciliation cadence**: nightly reconciliation compares processor settlement reports to internal ledger. Discrepancies above 0.1% page on-call; below trigger a daily review queue. Long-tail latency in reconciliation correlates with refund and dispute throughput.
+- **Authorization-capture window**: authorize and capture are separate; authorizations expire after 7 days on most networks. Schedule captures within window; expired auth requires re-auth and adds friction.
+- **Refund and dispute partial state**: refunds can be partial; disputes can withdraw. The ledger must support immutable append-only entries for every state transition; never overwrite a charge record.
+
+<!-- gotchas:hand-tailored -->
 
 ## Tradeoffs
 

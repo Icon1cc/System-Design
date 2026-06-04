@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Caching:** This topic belongs to caching. Focus on trading freshness and complexity for lower latency and lower backend load, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- In-process cache (Caffeine, Guava, lru_cache) gives sub-microsecond latency but is per-instance: cache duplication, no cross-node coherence.
+- Out-of-process cache (Redis, Memcached) gives shared state at single-digit-ms latency.
+- Hybrid: small in-process cache for hot keys + shared cache for the long tail. Use TTL + version tag to keep them roughly in sync.
+- TTL is the simplest invalidation; pub-sub invalidation is more precise but adds infrastructure.
+- Cache stampede protection: request coalescing (single-flight), early refresh before TTL expires, jitter on TTL to spread load.
+- Watch for negative caching: caching "not found" results to avoid pounding the DB on bad inputs.
 
 ## Why It Matters
 

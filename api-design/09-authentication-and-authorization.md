@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Authentication:** Authentication proves who the caller is. It does not by itself prove what the caller may do.
-- **Authorization:** Authorization decides whether an authenticated caller can perform an action on a resource.
+<!-- deep-dive:hand-tailored -->
+
+- Authentication = who you are; authorization = what you can do. Different mechanisms, different failure modes.
+- Token types: API keys (long-lived, simple, revocable), JWTs (self-describing, expirable, hard to revoke before expiry), OAuth tokens (delegated, scoped).
+- Always use HTTPS; never accept tokens in URL query strings (logs, referers leak them); use headers (`Authorization: Bearer ...`).
+- Authorization patterns: RBAC (role-based, simple), ABAC (attribute-based, flexible), ReBAC (relationship-based, used by Zanzibar/SpiceDB for multi-tenant graph permissions).
+- Refresh tokens vs access tokens: short-lived access tokens (minutes) with longer refresh tokens (days/weeks) limit blast radius on theft.
+- Audit logs for every auth event; alarm on unusual patterns (token reuse from multiple geos, sudden privilege changes).
 
 ## Why It Matters
 

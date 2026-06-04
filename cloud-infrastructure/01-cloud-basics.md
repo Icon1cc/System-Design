@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cloud:** Cloud infrastructure provides managed building blocks, but teams still own architecture, configuration, cost, and failure behavior.
+<!-- deep-dive:hand-tailored -->
+
+- Cloud = rented compute, storage, and networking at variable cost, managed via API. The economics are OpEx over CapEx.
+- Three service models: IaaS (you manage OS and up), PaaS (you manage app and up), SaaS (you manage nothing).
+- Shared responsibility: cloud provider owns physical security, hypervisor, managed-service reliability. You own data, IAM, app code, configuration.
+- Regions and availability zones: regions are geographic (us-east-1), AZs are isolated data centers within a region (us-east-1a/b/c). Multi-AZ is the minimum for production.
+- Managed services reduce operational surface: use RDS over self-managed Postgres, S3 over your own object store, etc. Pay the premium for operational simplicity.
+- Cost visibility: cost explorer, budget alerts, tagging strategy. Untagged resources are the most expensive ones.
 
 ## Why It Matters
 

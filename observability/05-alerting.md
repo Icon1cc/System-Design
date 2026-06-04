@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Observability:** Observability answers why the system behaves a certain way. Logs, metrics, and traces should be designed with questions in mind.
+<!-- deep-dive:hand-tailored -->
+
+- Alerts must be actionable and aligned to SLOs. "Disk 80%" without action plan = noise.
+- Alert on user-visible symptoms first (latency, errors), internal metrics second.
+- Multi-window, multi-burn-rate: page on fast SLO burn (e.g., 14.4x burn for 1h consumes 2% of monthly budget) and slow burn (e.g., 6x for 6h).
+- Thresholds: prefer percentile-based (p99 > 500ms) over averages; prefer relative (5% increase from baseline) over absolute when seasonality matters.
+- Alert routing: page for actionable, ticket for non-urgent, dashboard for awareness. Different signals deserve different urgencies.
+- Anti-patterns: alert on every metric (alarm fatigue), alert on infrequent events (noisy false positives), alert without runbook link.
+- Tooling: PagerDuty, Opsgenie, VictorOps for paging; Alertmanager, Datadog Monitors, Grafana Alerts for definition.
 
 ## Why It Matters
 

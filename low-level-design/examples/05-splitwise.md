@@ -143,6 +143,16 @@ Explain entities first, then invariants, then class relationships, then one sequ
 
 Add one requirement to this design and identify the smallest class or interface that should change. If many unrelated classes must change, the boundary is too weak.
 
+## Concurrency Considerations
+
+<!-- concurrency:hand-tailored -->
+
+Concurrent expense additions stress the balance ledger.
+
+- **Concurrent updates to the same pair**: two users add expenses involving Alice and Bob simultaneously; both read the current balance, both write conflicting updates. Fix: optimistic concurrency on balance rows (version number), retry on conflict, or per-pair lock.
+- **Settlement race**: while a settlement transaction is in flight, a new expense is added; the settlement should reflect either the pre-expense state or the post-expense state, not a mix. Fix: serializable isolation for the settlement transaction, or a saga that takes a balance snapshot.
+- **Group join/leave**: a user leaves the group mid-expense-creation; the expense must either include them or not, atomically. Fix: lock the group membership during expense creation.
+
 ---
 ## Navigation
 

@@ -14,7 +14,16 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
+<!-- deep-dive:hand-tailored -->
+
+- Input validation: validate type, length, format, range at the API boundary. Reject early, reject loudly.
+- Injection prevention: parameterized queries for SQL; escape/encode for HTML/CSS/JS; use safe APIs for shell commands.
+- Authentication on every endpoint: no open endpoints except explicitly public ones.
+- Rate limiting and quotas: per-user, per-IP, per-endpoint. Prevents scraping, credential stuffing, and cost attacks.
+- CORS: restrict origins explicitly; do not use `*` for authenticated APIs.
+- API keys: rotate, scope minimally, revoke on breach, never in URLs.
+- Schema validation (JSON Schema, protobuf): reject unknown fields, enforce required fields, validate enum values.
+- Logging: log request ID, user ID, endpoint, status, size. Never log request bodies containing passwords or tokens.
 
 ## Why It Matters
 

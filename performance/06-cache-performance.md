@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cache:** A cache stores a faster copy of data. It must define ownership, TTL, invalidation, and what stale data means to users.
-- **Performance:** Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
+<!-- deep-dive:hand-tailored -->
+
+- Cache hit rate is the headline metric. Below 50%, the cache may hurt more than help (overhead without savings).
+- Working set estimation: what fraction of the data is accessed frequently? If working set fits in memory, a good cache delivers near-100% hit rate.
+- Cold start: after a deploy or flush, the cache is empty and every request hits the DB (thundering herd). Warm the cache lazily with in-flight coalescing or proactively with scheduled priming.
+- TTL calibration: too short = high miss rate; too long = stale data. Set TTL to the acceptable staleness window, not to the memory constraint.
+- Key design: cache key must capture all dimensions that produce different values. Missing a dimension (locale, device) causes incorrect sharing.
+- Memory pressure: when cache fills, eviction spikes hit rate. Size the cache so working set fits with 20-30% headroom.
 
 ## Why It Matters
 

@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Saga:** A saga breaks a distributed transaction into steps with compensating actions. It trades atomicity for availability and clearer recovery.
+<!-- deep-dive:hand-tailored -->
+
+- Saga = sequence of local transactions, each with a compensating action that undoes its effect if a later step fails.
+- Choreography: services react to events; no central coordinator. Loose coupling, hard to debug, easy to lose track of overall state.
+- Orchestration: central saga coordinator issues commands and tracks state. Easier to reason about, debug, and visualize.
+- Each step must be idempotent (so retries are safe) and have a defined compensation (so failures roll back forward).
+- Forward recovery: keep retrying the failing step until it succeeds. Backward recovery: trigger compensations to undo prior steps.
+- Worked example (order saga): reserve inventory -> charge payment -> create shipment -> notify user. If shipment fails, refund payment and release inventory.
+- Failure modes: compensations also fail (need their own retry), partial compensation (some steps undone, others not), long-running sagas hold state for hours/days.
 
 ## Why It Matters
 

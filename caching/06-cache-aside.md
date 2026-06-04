@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cache:** A cache stores a faster copy of data. It must define ownership, TTL, invalidation, and what stale data means to users.
+<!-- deep-dive:hand-tailored -->
+
+- Read path: check cache, on miss fetch from DB, populate cache, return. Write path: update DB, invalidate (or update) cache.
+- Default pattern for app caching - simple, predictable, easy to debug. Cache is a "view" that may be cold or stale.
+- Failure mode: thundering herd at cache miss when many requests want the same hot key. Mitigate with single-flight or early refresh.
+- TTL boundary risk: every key expires near the same time -> stampede. Add jitter to TTL.
+- Race condition: read miss, fetch from DB, fill cache; meanwhile another writer updates DB and invalidates the cache; first request fills with stale value. Mitigate with version numbers or short TTL.
+- Cache-aside vs read-through: cache-aside has app code do the orchestration; read-through hides it behind a cache library. Cache-aside is more flexible but more code.
 
 ## Why It Matters
 

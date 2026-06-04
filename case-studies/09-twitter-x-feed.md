@@ -54,6 +54,20 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a Twitter-style feed:
+
+- **DAU and concurrency**: 250M DAU; 5% concurrent at peak = 12.5M concurrent.
+- **Core action rate**: 2 posts + 50 timeline reads per user per day.
+- **Average QPS**: posts 250M x 2 / 86,400 = 5.8K/s; reads 250M x 50 / 86,400 = 145K/s.
+- **Peak QPS** (5x): posts ~29K/s, reads ~725K/s.
+- **Storage growth**: 500M posts/day x 280 bytes = 140 GB/day text + media references; with 3x = 420 GB/day.
+- **Fanout amplification**: average 200 followers means each post writes to 200 home timelines = 1.16M timeline writes/s avg, 5.8M/s peak.
+- **Celebrity skew**: a 100M-follower account posting once = 100M timeline writes; would saturate fanout queues without hybrid pull.
+- **Dominant pressure**: fanout writes to follower timelines and tail latency on celebrity reads.
+- **Design implication**: hybrid fanout-on-write for normal users, fanout-on-read merge for celebrities (threshold ~100K followers), pre-ranked timeline cache with bounded length, and write-amplification budgets per producer.
+
 ## API Design
 
 ```text
@@ -115,6 +129,16 @@ Track request rate, error rate, p50/p95/p99 latency, saturation, queue depth, re
 ## Bottlenecks
 
 The first bottleneck to watch is Celebrity fanout, ranking freshness, and abuse moderation. Other common bottlenecks include hot keys, slow external dependencies, database write contention, large fanout, cache misses, and expensive queries.
+
+## Domain-Specific Gotchas
+
+- **Hybrid fanout threshold**: switch from fanout-on-write to fanout-on-read at ~100K followers. Below that, write amplification is bounded; above that, a single celebrity post writes 1M+ timeline entries and saturates the queue. The threshold is tunable per region and per writer load.
+- **Tombstone deletion semantics**: deleted posts must clear from cached timelines within seconds. Use tombstone records that timeline reads filter out, plus a TTL-bounded async invalidation across timeline shards.
+- **Ranking timeout fallback**: if the ranking service exceeds its 100ms p95 budget, fall back to chronological order or a previously cached ranked timeline. Never block feed render on ranking.
+- **Deletion visibility window**: privacy and legal requirements demand deletions reflect within minutes globally; combine immediate write-side tombstone with worst-case TTL on cached entries.
+- **Celebrity reply trees**: reply fanout from a celebrity post can itself become a hot partition. Apply the same hybrid model recursively for replies of replies.
+
+<!-- gotchas:hand-tailored -->
 
 ## Tradeoffs
 

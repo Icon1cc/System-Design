@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Wide Column:** Wide-column stores handle high write volume and large sparse datasets when queries are modeled around partition keys.
+<!-- deep-dive:hand-tailored -->
+
+- Wide-column (Cassandra, ScyllaDB, HBase, Bigtable): rows have many columns, columns vary by row. Optimized for write-heavy, range-by-partition workloads.
+- Data model: partition key (which node), clustering key (sort within partition), columns. Reads scoped to a partition are very fast.
+- Tunable consistency: ONE/QUORUM/ALL on reads and writes; pick per-query.
+- Strong fits: time-series, IoT telemetry, write-heavy event logs, large-scale operational data.
+- Avoid: complex joins, ad-hoc queries on non-key columns, low-cardinality partition keys (creates hot partitions).
+- Operational reality: compaction tuning, repair scheduling, GC tuning. Cassandra rewards operational maturity.
 
 ## Why It Matters
 

@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a Google Docs-style collaborative editor:
+
+- **DAU**: 50M; 1% concurrently editing = 500K concurrent editors.
+- **Edit rate**: 100 keystrokes/min while editing per active user = 1.7 ops/s/user.
+- **Total ops/s**: 500K x 1.7 = 850K ops/s sustained at peak; bursts higher during meetings.
+- **Storage growth**: 100M docs total; per-doc op log grows ~10 KB/active hour; aggregate ~5 TB/day op log + snapshots.
+- **Concurrent editors per doc**: typically 1-3, peaks at 50-100 for shared docs; conflict resolution must converge regardless.
+- **Latency SLO**: < 100 ms p95 for local-echo confirmation; < 500 ms for remote ops to render to peers.
+- **Dominant pressure**: convergence guarantees under concurrent edits and persistent connection scale.
+- **Design implication**: OT or CRDT operation log per doc, ordered append-only state with periodic snapshots, websocket gateways routed per doc_id, presence service decoupled from document state, server validates ACLs on every op.
+
 ## API Design
 
 ```text

@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Performance:** Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
+<!-- deep-dive:hand-tailored -->
+
+- Performance = latency (one request) + throughput (requests/second) + resource efficiency (cost per operation).
+- Measure before optimizing. Profiling tells you where 80% of time goes; intuition is usually wrong.
+- The 80/20 rule: fix the biggest bottleneck first. Optimizing a 5% contributor delivers 5% improvement at best.
+- Performance budget: define acceptable p50/p95/p99 per workflow before building. Validate continuously, not just at launch.
+- Common quick wins: missing index (DB), missing cache (app), N+1 queries (ORM), synchronous work that could be async, over-serialization.
+- The senior signal: you tie a performance improvement to a user-visible metric (Time to First Byte, feed render latency) rather than internal counters.
 
 ## Why It Matters
 

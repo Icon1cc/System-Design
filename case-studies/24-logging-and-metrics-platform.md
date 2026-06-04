@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a logging and metrics platform:
+
+- **Hosts**: 1M instrumented hosts; 1,000 events/host/min average.
+- **Ingest QPS**: 1M x 1000 / 60 = 16.7M events/s sustained; 50M/s incident spikes.
+- **Per-event size**: 500 bytes raw; ~200 bytes compressed.
+- **Storage growth**: 16.7M/s x 200 bytes = ~3.3 GB/s = ~285 TB/day compressed raw; aggregated rollups much smaller.
+- **Retention tiers**: 7 days hot for raw query, 30 days warm, 1 year cold and aggregated.
+- **Query patterns**: dashboards hit pre-aggregated rollups (sub-second), ad-hoc queries hit raw log shards (seconds).
+- **Dominant pressure**: ingest throughput and storage cost; query latency on dashboards.
+- **Design implication**: append-only columnar log store sharded by tenant + time, streaming aggregation for metrics, sampling and cardinality limits to control cost, separate hot/warm/cold tiers, query routing layer.
+
 ## API Design
 
 ```text

@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Observability:** Observability answers why the system behaves a certain way. Logs, metrics, and traces should be designed with questions in mind.
+<!-- deep-dive:hand-tailored -->
+
+- Dashboards exist for: incident response (focused), executive (high-level), capacity (trend).
+- Each dashboard has one audience and one purpose. Mixing them dilutes both.
+- Layout: top-level health (RED/USE), drill-down per dependency, then resource detail. Read top to bottom.
+- Hot spots first: errors and saturation panels at the top; less-urgent metrics below.
+- Annotations: deploys, config changes, known incidents. Correlate metric changes to events.
+- Avoid: dashboards with 50 panels (no one reads them), dashboards without owners (rot), dashboards that duplicate alerts (read-only is fine).
+- Tooling: Grafana (open source), Datadog, New Relic, CloudWatch dashboards. Same hygiene rules apply.
 
 ## Why It Matters
 
@@ -34,9 +42,34 @@ The teamwork value is just as important. Clear boundaries, contracts, metrics, a
 
 ## Example
 
-Debug a slow checkout or chat send by following correlation IDs, traces, queue lag, dependency errors, and user-impact metrics. Then repeat the same flow under retry, overload, stale data, or partial dependency failure.
+<!-- example:hand-tailored -->
 
-The design is not complete until the team explains what stale data, duplicate work, failed dependencies, or overloaded components would look like to users. That is what separates a real architecture discussion from a vocabulary answer.
+Concrete metric layouts for the three dashboard audiences in a typical web service.
+
+**Incident-response dashboard** (focused, real-time, top-of-funnel):
+- Top row: SLO error budget remaining (28-day window) and burn rate.
+- Second row: request rate, error rate, p50/p95/p99 latency for top 5 endpoints.
+- Third row: per-dependency saturation (DB connection pool, cache hit rate, queue depth, downstream service p95).
+- Fourth row: deploy markers and config-change annotations on the time axis.
+- Time range: last 6 hours by default, drill-down to last hour.
+- Goal: an on-call engineer paged at 3 AM can answer "what is broken right now" in under 30 seconds.
+
+**Capacity dashboard** (trend, weekly review):
+- Top row: peak QPS per day for the last 30 days, with auto-scaling event annotations.
+- Second row: storage growth per service, projected runway.
+- Third row: cost per request, broken down by infra category.
+- Fourth row: tail-latency trend (p99) over the last 30 days; flag drift > 10%.
+- Time range: 30 days; drill-down to weekly.
+- Goal: capacity planner can answer "where is the next bottleneck and when do we hit it" in 5 minutes.
+
+**Executive dashboard** (high-level, monthly):
+- Single row: monthly availability percentage, total user-impacting minutes.
+- Single row: monthly cost vs budget.
+- Single row: top 3 incident summaries with action-item completion rate.
+- Time range: trailing 12 months.
+- Goal: a director can understand health and trend in one screen, no drill-down expected.
+
+The mistake to avoid: one dashboard with 50 panels trying to serve all three audiences. None of them get answered well.
 
 ## Common Mistakes
 

@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Scalability:** This topic belongs to scalability. Focus on adding capacity without losing control of bottlenecks, cost, and reliability, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Writes are harder: they need durability, ordering, consistency, and conflict handling.
+- Sharding by key spreads writes across nodes; choose the partition key based on access pattern, not what is convenient.
+- Async write paths: queue + workers absorb bursts and let downstream go at its pace.
+- Batched writes: collect N writes and commit together (Kafka producer, DB bulk insert) for orders-of-magnitude throughput.
+- LSM-tree storage (Cassandra, RocksDB, ScyllaDB) is write-optimized: append-only with background compaction. Trades read amplification for write throughput.
+- Write-side caching is rare; if writes are slow, the answer is usually queueing (durable buffer) plus batched flush.
+- The senior signal: you separate the durability moment ("when is it safe?") from the latency-visible ack ("when does the user see success?") and design the gap explicitly.
 
 ## Why It Matters
 

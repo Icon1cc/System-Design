@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
-- **Authentication:** Authentication proves who the caller is. It does not by itself prove what the caller may do.
+<!-- deep-dive:hand-tailored -->
+
+- Authentication answers "who are you?" Identity must be verifiable and unforgeable.
+- Factors: something you know (password), something you have (TOTP/FIDO2 device), something you are (biometric). MFA requires two.
+- Password storage: bcrypt, scrypt, or Argon2 with cost factor. Never plaintext, never MD5/SHA1 unsalted.
+- Session tokens: cryptographically random, sufficient length (128-bit minimum), server-side storage or signed JWT.
+- FIDO2/WebAuthn: phishing-resistant hardware authenticator. Current gold standard for high-value accounts.
+- Failure modes: credential stuffing (reused passwords), brute force (unbounded attempts), session fixation, token leakage via logs or URLs.
+- Audit every login event: timestamp, IP, device, success/failure. Alert on unusual patterns.
 
 ## Why It Matters
 

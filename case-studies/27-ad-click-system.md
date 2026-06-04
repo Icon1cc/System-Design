@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of an ad-click logging and attribution system:
+
+- **Impressions**: 1B/day; ~12K/s average; 60K/s peak.
+- **Click-through rate**: 1% baseline = 120 clicks/s average, 600 peak.
+- **Conversions**: 1% of clicks convert = 1.2 conversions/s average; long-tail attribution windows (7-30 days).
+- **Storage growth**: impressions at 200 bytes = ~200 GB/day; clicks ~250 MB/day; full event log retained for billing audit.
+- **Attribution latency**: clicks should be billable within minutes; conversions joined within the attribution window via streaming join.
+- **Fraud filtering**: must reject duplicate or invalid clicks before billing; idempotency keys per impression.
+- **Dominant pressure**: exactly-once billing semantics under retries and the streaming join for conversion attribution.
+- **Design implication**: append-only impression and click streams (Kafka or equivalent), idempotency on click ingest, streaming attribution joiner with windowed state, daily reconciliation for billing accuracy, separate fast counter store for advertiser dashboards.
+
 ## API Design
 
 ```text

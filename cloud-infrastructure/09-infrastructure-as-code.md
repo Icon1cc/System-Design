@@ -14,7 +14,16 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cloud:** Cloud infrastructure provides managed building blocks, but teams still own architecture, configuration, cost, and failure behavior.
+<!-- deep-dive:hand-tailored -->
+
+- IaC: define cloud resources in code (Terraform, Pulumi, CDK, CloudFormation). Reproducible, reviewable, versionable.
+- Terraform HCL: declarative; plan shows what changes before apply; state file tracks actual resources.
+- Pulumi: imperative in real languages (Python, TypeScript); better for dynamic resource creation, worse for readability of declarative config.
+- CDK (AWS): high-level constructs in TypeScript/Python that synthesize to CloudFormation. Great for AWS-native stacks.
+- State management: Terraform state in S3 + DynamoDB lock, or Terraform Cloud. Never store state in version control.
+- Drift detection: infrastructure can drift from IaC if someone applies changes manually. Regular `terraform plan` catches drift.
+- Modules and DRY: reuse environment configurations with modules; keep resource definitions DRY.
+- The senior signal: IaC is treated like application code: reviewed, tested (Terratest, Checkov), and deployed via CI/CD.
 
 ## Why It Matters
 

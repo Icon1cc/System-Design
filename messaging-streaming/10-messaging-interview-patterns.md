@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Messaging and Streaming:** This topic belongs to messaging and streaming. Focus on decoupling producers and consumers while controlling ordering, replay, and duplicates, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Lead with the consumer requirement: do they need order, exactly-once, replay, fanout, or just decoupling?
+- Pick the primitive: queue (one consumer per message), stream (many independent consumers, replay), pub-sub (broadcast).
+- Always specify: partition key, retention, delivery guarantee, idempotency strategy, DLQ handling.
+- Discuss backpressure: what happens if consumer falls behind? Lag, drop, slow down producer?
+- Show observability: lag per consumer group, DLQ depth, throughput, error rate.
+- Strong signal: you separate "what the messaging primitive guarantees" from "what the application makes idempotent" and design for the gap.
 
 ## Why It Matters
 

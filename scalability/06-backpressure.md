@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Backpressure:** Backpressure tells upstream systems to slow down instead of allowing queues and memory to grow without bound.
+<!-- deep-dive:hand-tailored -->
+
+- Backpressure = downstream signals upstream to slow down. Without it, fast producers crush slow consumers and queues grow unbounded.
+- Mechanisms: bounded queues (drop or block on full), credit-based flow control, explicit `slow_down` signals, HTTP 429/503 with Retry-After.
+- TCP has built-in backpressure (window-based); HTTP/2 has stream flow control; Kafka has consumer-driven pull (natural backpressure).
+- Reactive Streams (RxJava, Project Reactor): explicit `request(n)` semantics; consumer asks for what it can handle.
+- Without backpressure: queue depth explodes -> latency cliff -> retry storm -> cascading failure.
+- The senior signal: every async pipeline has a documented backpressure strategy and a metric (queue depth, lag, drop rate).
 
 ## Why It Matters
 

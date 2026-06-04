@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
+<!-- deep-dive:hand-tailored -->
+
+- Threat model first: who attacks, from where, with what goal? Define the trust boundary before designing controls.
+- Defense in depth: multiple independent layers so no single failure is catastrophic.
+- Principle of least privilege: every process, service, and user has only the permissions needed for its specific job.
+- Zero trust: verify every request regardless of network location. "Inside the perimeter" is not a trust signal.
+- Security is a property, not a feature. Bolting on security after the architecture is set costs 10x more than building it in.
+- OWASP Top 10 is the interview-ready threat list: injection, broken auth, XSS, IDOR, security misconfiguration, vulnerable components, logging failures.
 
 ## Why It Matters
 

@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Networking:** Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood.
-- **gRPC:** gRPC uses strongly typed contracts and HTTP/2 features, making it common for internal service-to-service APIs.
+<!-- deep-dive:hand-tailored -->
+
+- gRPC = HTTP/2 + Protocol Buffers + code generation. Gives you typed interfaces, streaming, and efficient binary framing.
+- Four call shapes: unary (req-resp), server streaming, client streaming, bidirectional streaming. Streaming is the gRPC superpower vs REST.
+- Proto schemas are the contract; backward compatibility rules: never reuse field numbers, never change types, mark deprecated rather than delete.
+- Deadlines (`context.WithDeadline`) propagate across calls; without them, a slow leaf service hangs the whole graph.
+- Failure modes: HTTP/2 connection coalescing means a slow service blocks others on the same connection; load balance per-call, not per-connection (look up `roundrobin` LB policy).
+- Use for service-to-service inside the data center; expose REST/JSON at the edge if external partners need it. gRPC-Web bridges browsers but adds proxy complexity.
 
 ## Why It Matters
 

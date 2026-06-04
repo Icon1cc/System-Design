@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Latency:** Latency is elapsed time for one operation. Reduce it by removing hops, caching, parallelizing independent work, and controlling tail behavior.
-- **Performance:** Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
+<!-- deep-dive:hand-tailored -->
+
+- Latency budget: total user-acceptable latency (e.g., 200ms) allocated across each step in the request path.
+- Typical breakdown: DNS ~20ms, TCP/TLS ~40ms, origin processing ~80ms, response transfer ~30ms, client render ~30ms. Each step owns a share.
+- Waterfalls: when steps are serial, latency sums. When steps are parallel, latency = slowest step. Parallelise where possible.
+- Budget accounting: measure each hop in production traces, compare to allocation. Over-budget hops become optimization targets.
+- Fan-out latency: a request that fans to N services sees the latency of the slowest N, not the average. Hedge slow requests after a deadline.
+- The senior exercise: draw the request path end-to-end, assign a budget to each hop, and state which hop currently consumes the most budget.
 
 ## Why It Matters
 

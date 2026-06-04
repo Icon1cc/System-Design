@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Hot Partitions:** Hot partitions happen when one key range or tenant receives disproportionate traffic. They defeat average-case capacity estimates.
+<!-- deep-dive:hand-tailored -->
+
+- A hot partition is one shard handling disproportionately more traffic than others. The cluster's bottleneck is now that one shard, not the aggregate.
+- Causes: low-cardinality keys (country code), celebrity users, time-based keys (everyone hits today), bad hash function, sequential keys.
+- Detect with per-shard metrics: QPS, CPU, latency. Aggregate metrics hide the problem.
+- Mitigations: salt the key (`user_id + random suffix`), split the partition manually, request hedging across replicas, dedicated isolated shard for the hot tenant.
+- Application-level: cache hot keys at the client, batch reads, use eventual consistency where correctness allows.
+- Twitter's celebrity problem: a 100M-follower account's posts cause fan-out to overwhelm one timeline shard. Solution: hybrid pull-on-read for celebrities.
+- The senior point: hot partitions are detected by good metrics, not by hope. Bake per-key/per-tenant observability in from day one.
 
 ## Why It Matters
 

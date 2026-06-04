@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Vertical:** Vertical scaling adds CPU, memory, or disk to a machine. It is simple, but eventually hits physical and cost limits.
+<!-- deep-dive:hand-tailored -->
+
+- Move to a bigger instance: more CPU, RAM, network, disk. Simpler than horizontal but bounded by hardware ceilings.
+- Useful for: stateful services hard to shard (single-writer DBs), early-stage growth, reducing operational complexity.
+- Costs: longer downtime during resizing (unless cloud supports live resize), single point of failure, eventual ceiling.
+- Modern instances scale far: 192-vCPU machines, 12 TB RAM available on demand. Most "we need to scale horizontally" arguments fail this fact-check.
+- Operational truth: vertical scaling buys time to re-architect. Use it to defer horizontal complexity until justified.
+- The senior decision: the cost of an extra GB of RAM is usually less than the cost of an engineer-month spent on sharding.
 
 ## Why It Matters
 

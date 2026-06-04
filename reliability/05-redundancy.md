@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Reliability:** Reliability is user trust over time. It includes design, operations, incident response, and learning from failures.
+<!-- deep-dive:hand-tailored -->
+
+- Redundancy = extra capacity to survive failures. N+1 (one extra), N+M, 2N (full hot standby), active-active across regions.
+- Failure unit defines redundancy granularity: server, rack, AZ, region. Match to failure modes you actually see.
+- Active-passive: standby ready to take over; lower cost but failover delay. Active-active: both serve; higher cost but zero failover.
+- Multi-AZ: standard floor for production; AZs are independent failure domains within a region.
+- Multi-region: active-passive (DR), active-active (read), or fully active-active (read/write with conflict handling). Each level adds cost and complexity.
+- The cost question: each nine of availability roughly 10x the cost of the previous. Match the SLO to user value.
 
 ## Why It Matters
 
@@ -34,9 +41,27 @@ The teamwork value is just as important. Clear boundaries, contracts, metrics, a
 
 ## Example
 
-Take a dependency outage and define timeout, retry, fallback, degradation, alert, runbook, and recovery behavior. Then repeat the same flow under retry, overload, stale data, or partial dependency failure.
+<!-- example:hand-tailored -->
 
-The design is not complete until the team explains what stale data, duplicate work, failed dependencies, or overloaded components would look like to users. That is what separates a real architecture discussion from a vocabulary answer.
+A concrete failover comparison for a payment-authorization service with 99.99% availability target.
+
+**Active-passive (warm standby) at single region**:
+- Primary handles all traffic; standby is idle but receives async replication.
+- RTO ~5 minutes (manual or automated promotion).
+- RPO ~30 seconds (replication lag during a crash).
+- Cost: ~1.6x baseline (idle standby plus its data).
+- Failure mode handled: instance crash, AZ failure within region.
+- Failure mode NOT handled: region outage, replication lag spike during commit storm.
+
+**Active-active across two regions**:
+- Both regions serve live traffic via DNS-weighted routing or anycast.
+- RTO ~30 seconds (DNS TTL plus health-check delay).
+- RPO depends on consistency model: 0 for strong (synchronous cross-region writes, slow), seconds for async.
+- Cost: ~2.5x baseline (full duplicate plus cross-region network).
+- Failure mode handled: full region outage with no human intervention.
+- Failure mode NOT handled: correlated software bug deployed to both regions; data corruption replicated everywhere.
+
+**Decision rule**: pick active-passive for cost-sensitive services where 5 min RTO is acceptable; pick active-active when downtime cost exceeds the extra spend, or regulatory geo-distribution is required. For payment authorization specifically, active-active is usually justified because every minute of downtime is direct revenue loss.
 
 ## Common Mistakes
 

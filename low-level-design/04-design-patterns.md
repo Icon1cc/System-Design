@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Low-Level Design:** This topic belongs to low-level design. Focus on modeling classes, interfaces, state transitions, and collaboration boundaries, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Creational: Factory (decouple object creation), Builder (complex object step-by-step), Singleton (one instance, controversial).
+- Structural: Adapter (interface translation), Decorator (add behavior without subclassing), Proxy (access control, lazy init, logging).
+- Behavioral: Strategy (swappable algorithms), Observer (event notification), Command (encapsulate an action), Template Method (fixed skeleton, variable steps).
+- Most-used in interviews: Strategy, Factory, Observer, Builder, Decorator.
+- Anti-pattern recognition: Singleton is a hidden global; Inheritance over Composition leads to fragile hierarchies.
+- The senior signal: you name the pattern only after describing the problem it solves. Pattern names are communication shorthand, not goals.
 
 ## Why It Matters
 

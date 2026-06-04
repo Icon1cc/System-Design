@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Queue:** A queue buffers work between producers and consumers. It smooths bursts but requires idempotent consumers and retry policies.
+<!-- deep-dive:hand-tailored -->
+
+- Producers send messages to a queue, consumers receive them. Decouples producer/consumer in time, location, and scale.
+- Common products: SQS (AWS, simple), RabbitMQ (mature, AMQP), ActiveMQ Artemis, Google Pub/Sub, Azure Service Bus.
+- Visibility timeout: when a consumer picks up a message, it is hidden for T seconds. If consumer fails to delete it, it reappears for retry.
+- Dead-letter queue (DLQ): after N failed deliveries, send to DLQ for manual inspection. Without DLQ, poison messages loop forever.
+- Ordering guarantees vary: SQS Standard is best-effort, SQS FIFO is strict per group; RabbitMQ is per-queue.
+- Backpressure: bounded queue depth; producer must handle "queue full" (drop, retry, slow down).
+- Failure mode: messages not deleted after processing -> duplicate processing on retry. Make consumers idempotent.
 
 ## Why It Matters
 

@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Consistency:** Consistency defines what different users or replicas can observe after writes. Stronger guarantees usually cost latency or availability.
-- **Eventual Consistency:** Eventual consistency means replicas converge if new writes stop. User experience must tolerate temporary disagreement.
+<!-- deep-dive:hand-tailored -->
+
+- Eventually all replicas converge if no new writes arrive. The window between write and convergence is the staleness budget.
+- Replicas may diverge during the window: reads can return any version, writes can conflict, ordering can vary.
+- Convergence mechanisms: read-repair, anti-entropy (Merkle trees), gossip, vector clocks for conflict detection.
+- Strong relaxations on top: read-your-writes, monotonic reads, monotonic writes, write-follows-read. Each is implementable cheaply.
+- Use for: feeds, counters, profiles, derived data, analytics. Avoid for: money, locks, inventory transitions.
+- Conflict resolution: LWW (timestamp + tiebreaker), CRDTs (G-Counter, OR-Set, LWW-Element-Set), application-defined merge.
+- Communicate eventual consistency in product UX: "your post may take a moment to appear" beats silent inconsistency.
 
 ## Why It Matters
 

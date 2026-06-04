@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Architecture Patterns:** This topic belongs to architecture patterns. Focus on choosing service boundaries and evolution paths that fit team and product constraints, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Components communicate via events instead of direct calls. Strong decoupling in time, space, and ownership.
+- Event types: domain events (immutable past tense), integration events (cross-system notifications), commands (request to act).
+- Patterns: event notification (lightweight, callback-style), event-carried state transfer (event includes payload), event sourcing (events are the source of truth).
+- Strengths: independent evolution, replay-ability, audit log built-in, fanout-friendly.
+- Weaknesses: hard to reason about cross-event invariants, eventual consistency by default, ordering and dedupe burden on consumers.
+- Tooling: Kafka, Pulsar, EventBridge, Pub/Sub. Schema registries (Confluent, Apicurio) for evolution.
+- The senior point: event-driven is powerful but the coordination problems shift from synchronous chains to event ordering and idempotency.
 
 ## Why It Matters
 

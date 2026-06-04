@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Storage:** Object storage is durable and cheap for blobs; design metadata, lifecycle, integrity, and access paths explicitly.
+<!-- deep-dive:hand-tailored -->
+
+- Key-value over HTTP: PUT/GET/DELETE blobs by key. Examples: S3, GCS, Azure Blob, MinIO.
+- Designed for scale: practically unlimited capacity, eventually 11 nines durability, but per-object latency is ~50-100ms.
+- Immutable by default: overwrites are version increments (with versioning) or full rewrites; partial writes not supported.
+- Strong consistency for new objects (S3 since 2020); read-after-write works for both PUTs and overwrites.
+- Use cases: user uploads, backups, logs, ML training data, static website assets, data lake.
+- Storage classes: Standard (hot), Infrequent Access, Glacier (cold). Lifecycle rules auto-migrate.
+- Operational truth: object storage is the most cost-effective scaling tier; design data systems to use it for cold paths.
 
 ## Why It Matters
 

@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
+<!-- deep-dive:hand-tailored -->
+
+- DDoS = volumetric (flood), protocol (SYN flood), or application layer (HTTP flood, slowloris).
+- Volumetric defense: anycast scrubbing centers (Cloudflare Magic Transit, AWS Shield Advanced) absorb and filter at the network edge.
+- Application-layer defense: rate limiting per IP/user/session, CAPTCHA challenges, bot fingerprinting, JS challenges, Web Application Firewall (WAF).
+- Rate limits at the edge: apply before the request reaches origin. CDN-layer rate limiting is much cheaper than app-layer.
+- IP reputation lists, geo-blocking, and anomaly detection reduce attack surface without blocking legitimate users.
+- Capacity is the last resort: over-provision to outlast attacks while mitigations activate.
+- The senior signal: DDoS protection is layered - L3/L4 scrubbing + edge rate limits + app-layer WAF + origin rate limits + backpressure. No single layer is sufficient.
 
 ## Why It Matters
 

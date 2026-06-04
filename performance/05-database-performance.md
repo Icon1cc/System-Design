@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Performance:** Performance work starts with measurement. Optimize the bottleneck that affects the target percentile, not the easiest code path.
+<!-- deep-dive:hand-tailored -->
+
+- Most DB performance problems are missing indexes. Run `EXPLAIN ANALYZE` first.
+- Index selectivity: high-cardinality indexed columns filter most rows; low-cardinality (boolean, status) indexes often ignored by the planner.
+- N+1 query: loop that issues one query per item. Fix with a JOIN or a batch-fetch + in-memory join.
+- Connection pool sizing: too small = queuing; too large = DB connection overhead. Target: DB max_connections * 0.7 / service instance count.
+- Read replicas for read-heavy workloads; acknowledge replication lag is real.
+- Slow query log: enable in production, alert on queries > Xms, fix before they grow.
+- Vacuum/ANALYZE (Postgres): autovacuum removes dead tuples, updates statistics for the planner. Misconfigured autovacuum causes table bloat and planner regression.
 
 ## Why It Matters
 

@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Horizontal:** Horizontal scaling adds more machines or instances. It works best when requests are independent and data ownership is well-partitioned.
+<!-- deep-dive:hand-tailored -->
+
+- Add more instances to share the load. Works trivially for stateless services; requires sharding for stateful ones.
+- Provisioning: manual (DIY), autoscaling group (cloud), Kubernetes HPA (container-native). Each has different reaction speed and granularity.
+- Bootstrap time matters: a 5-minute instance startup on a 1-minute traffic spike does not help. Pre-warm capacity for known patterns.
+- Coordination overhead: distributed locks, leader election, shared cache invalidation, cross-instance state sync. All grow with instance count.
+- Failure mode: a noisy instance (slow, OOMing, log-spamming) can drag down its share of traffic. Aggressive health checks and auto-replacement.
+- Anti-pattern: "scale horizontally" without finding the bottleneck. If 90% of work hits one shard or one row, more instances do not help.
 
 ## Why It Matters
 

@@ -14,7 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Caching:** This topic belongs to caching. Focus on trading freshness and complexity for lower latency and lower backend load, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- A cache trades freshness for latency or cost. Every cache decision is "how stale can this data be without harming the user?"
+- Cache layers stack: browser, CDN, reverse proxy, application, database query cache, materialized view. Each adds latency savings and a new invalidation path.
+- The first question: what is the source of truth, and what do users see if the cache is stale or empty?
+- Cache value scales with hit rate; below 50%, the overhead may exceed the savings. Measure before assuming.
+- The hardest problem in caching is invalidation. Designs that "use a cache" without an invalidation story leak stale data.
 
 ## Why It Matters
 

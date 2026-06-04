@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Observability:** Observability answers why the system behaves a certain way. Logs, metrics, and traces should be designed with questions in mind.
-- **Tracing:** Tracing follows a request across services. It reveals latency contributors and dependency paths.
+<!-- deep-dive:hand-tailored -->
+
+- Distributed tracing follows a request across services via a propagated context (trace ID + span ID).
+- W3C Trace Context: standard headers (`traceparent`, `tracestate`). Use this; legacy formats (B3, X-Ray) need translation.
+- Span = unit of work (a function call, an RPC). Trace = tree of spans for one logical request.
+- Sampling: head sampling (decide at trace start) is simple but loses interesting tail traces. Tail sampling (decide at trace end) keeps slow/error traces.
+- Stack: OpenTelemetry SDK (instrumentation), collector (processing/sampling/export), backend (Jaeger, Tempo, Datadog APM, Honeycomb, Lightstep).
+- Auto-instrumentation: HTTP, gRPC, DB drivers handled by OTel libraries with one or two lines of setup.
+- Use traces for: high-latency outliers, error root cause, service-graph mapping, dependency analysis. Not for aggregate trends - that is metrics' job.
 
 ## Why It Matters
 

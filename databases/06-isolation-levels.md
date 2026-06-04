@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Isolation:** Isolation controls which intermediate states concurrent transactions can observe. Stronger isolation prevents anomalies but can reduce concurrency.
+<!-- deep-dive:hand-tailored -->
+
+- Read Uncommitted: dirty reads allowed. Almost never useful.
+- Read Committed (Postgres default): no dirty reads; non-repeatable reads possible (a row read twice in one txn may differ).
+- Repeatable Read (MySQL InnoDB default, Postgres option): same row reads same value within a txn; phantom reads possible.
+- Serializable: as if transactions ran one at a time. Strongest, slowest. Postgres uses SSI (Serializable Snapshot Isolation), efficient in practice.
+- Snapshot isolation: each txn sees a consistent snapshot at start; not the same as serializable (write skew anomaly).
+- Choose Read Committed by default; bump to Serializable for invariants that span multiple rows (financial double-entry, inventory checks).
 
 ## Why It Matters
 

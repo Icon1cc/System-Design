@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Distributed Systems:** This topic belongs to distributed systems. Focus on coordinating independent machines despite partial failure, imperfect clocks, and network partitions, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Partition = network split where some nodes cannot reach others. Inevitable in real systems (switch failure, BGP issue, cable cut, GC pause).
+- During a partition, CAP says: pick consistency (refuse writes that cannot reach quorum) or availability (serve, possibly diverge).
+- CP systems: ZooKeeper, etcd, Spanner. They block on minority side.
+- AP systems: Cassandra, DynamoDB. Both sides accept writes; conflicts resolved on heal.
+- Detection: heartbeats, gossip, failure detectors (phi accrual). False positives common - tune timeouts to network reality.
+- Recovery: log shipping, anti-entropy (Merkle trees), read-repair, hinted handoff.
+- The senior point: state your partition behavior explicitly in the design - which side serves, what is rejected, how reconvergence works.
 
 ## Why It Matters
 
@@ -34,9 +42,27 @@ The teamwork value is just as important. Clear boundaries, contracts, metrics, a
 
 ## Example
 
-Trace a replicated write or lock acquisition through leader changes, quorum decisions, retries, and network partitions. Then repeat the same flow under retry, overload, stale data, or partial dependency failure.
+<!-- example:hand-tailored -->
 
-The design is not complete until the team explains what stale data, duplicate work, failed dependencies, or overloaded components would look like to users. That is what separates a real architecture discussion from a vocabulary answer.
+A concrete CP vs AP decision for a hotel inventory service during a regional network partition.
+
+**Setup**: 100 hotels, 10K rooms total, two-region active-active deployment. A switch failure partitions Region A from Region B for 30 minutes.
+
+**Choice 1 - CP (consistency over availability)**:
+- Each region requires a quorum (3 of 5 across both regions) to commit a booking.
+- During partition, each region has only 2-3 nodes reachable; no quorum, all bookings rejected.
+- Result: 30 minutes of zero bookings, no overbooking risk.
+- Acceptable for: enterprise software where consistency is the contract.
+
+**Choice 2 - AP (availability over consistency)**:
+- Each region accepts bookings using only its local replicas during partition.
+- After heal, divergent writes merge; if both regions booked the last room, both bookings exist.
+- Resolution: detect conflict, refund the later booking, send apology email.
+- Result: 30 minutes of bookings flow normally; rare double-booking events handled by compensation.
+
+**Decision for hotels**: AP is correct. Most rooms are not in last-room contention; the rare overbooking is cheaper to compensate (one upgrade, one apology) than rejecting 30 minutes of revenue across 100 hotels. The senior signal is naming the business cost on each side, not just citing CAP.
+
+**Counter-example**: a financial ledger does the opposite - CP wins because a duplicated debit is harder to unwind than 30 minutes of read-only mode.
 
 ## Common Mistakes
 

@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Storage:** Distributed file systems coordinate metadata and file blocks across nodes; watch consistency, failover, and hot directories.
+<!-- deep-dive:hand-tailored -->
+
+- HDFS, Ceph, GlusterFS, GFS, Lustre. Coordinate metadata + chunked data across many machines.
+- Metadata service (NameNode in HDFS, MDS in Ceph) is the historic bottleneck; modern systems shard metadata too.
+- Data placement: chunks (64-256 MB) replicated 3x across racks; rack awareness for fault tolerance.
+- Read path: client asks metadata server for chunk locations, reads directly from data nodes. Metadata is small, data is large.
+- Write path: client writes to primary chunk, primary replicates to secondaries; commit on quorum ack.
+- Use cases: big-data batch analytics (HDFS + Hadoop/Spark), cloud-native cluster storage (Ceph), HPC.
+- Tradeoffs vs object storage: lower latency for sequential reads, POSIX-ish semantics, but more operational complexity.
 
 ## Why It Matters
 

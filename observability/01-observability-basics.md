@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Observability:** Observability answers why the system behaves a certain way. Logs, metrics, and traces should be designed with questions in mind.
+<!-- deep-dive:hand-tailored -->
+
+- Observability = the ability to ask new questions about your system without shipping new code.
+- Three pillars: logs (events), metrics (aggregates), traces (causality across services). Each answers a different question.
+- A fourth, increasingly important: profiling (continuous CPU/heap profiles linked to traces).
+- Observability is a property of the system, not a tool. Bad architecture can hide root causes regardless of tooling.
+- Cardinality budget: every unique tag combination is a series; bound it explicitly to control cost.
+- Senior signal: you can answer "why is p99 latency high right now?" without writing new code, and trace the answer back to a specific service and operation.
 
 ## Why It Matters
 

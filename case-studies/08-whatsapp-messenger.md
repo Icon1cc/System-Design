@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of WhatsApp:
+
+- **User base**: 2B users; 30% online concurrently at peak = 600M concurrent connections.
+- **Core action rate**: 100 messages per user per day average.
+- **Average QPS**: 2B x 100 / 86,400 = 2.3M msg/s; peak (5x) = 11.5M msg/s.
+- **Storage growth**: 200B messages/day x 100 bytes encrypted envelope = ~20 TB/day; with 3x replication = 60 TB/day; offline queues add transient storage.
+- **Connection budget**: 600M concurrent x 4 KB socket state = 2.4 TB across gateways; at 1M connections per beefy node, that is 600 nodes minimum.
+- **Multi-device fanout**: average 1.5 devices per user; sender x 1.5 = 50% additional encryption work for each message.
+- **Dominant pressure**: persistent-connection scale, offline queue retention, and end-to-end key state per device.
+- **Design implication**: stateless gateways with sticky routing, per-user device key catalog, ratchet state stored client-side, server holds only encrypted envelopes, time-limited offline queues to bound storage.
+
 ## API Design
 
 ```text

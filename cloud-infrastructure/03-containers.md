@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cloud:** Cloud infrastructure provides managed building blocks, but teams still own architecture, configuration, cost, and failure behavior.
+<!-- deep-dive:hand-tailored -->
+
+- Container = process + filesystem snapshot + metadata. Shares the host kernel; lighter than a VM.
+- Image layers: each Dockerfile instruction adds a layer; layers are cached and shared. Minimize layers and layer size for fast pulls.
+- Container registries: ECR, GCR, Docker Hub, GitHub Container Registry. Tag by version and immutable digest, not just `latest`.
+- Security: run as non-root, read-only filesystem where possible, scan images for CVEs (Trivy, Snyk), sign images (cosign).
+- Resource limits: always set CPU and memory requests/limits. Without limits, a runaway container starves neighbors.
+- Networking: bridge (default, same host), overlay (multi-host), host (raw performance). Service mesh adds mTLS and observability.
+- OCI standard: Docker image format is an OCI spec; tooling (containerd, runc, Podman) is interoperable.
 
 ## Why It Matters
 

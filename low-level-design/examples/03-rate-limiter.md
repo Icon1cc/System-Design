@@ -167,6 +167,16 @@ Explain entities first, then invariants, then class relationships, then one sequ
 
 Add one requirement to this design and identify the smallest class or interface that should change. If many unrelated classes must change, the boundary is too weak.
 
+## Concurrency Considerations
+
+<!-- concurrency:hand-tailored -->
+
+The token-bucket counter is the contention point.
+
+- **Read-modify-write race**: two requests check tokens, both see 1 available, both decrement to 0; one request was over-allowed. Fix: atomic `INCRBY -1` on Redis with a check-and-rollback, or a Lua script that runs the entire check-and-decrement atomically.
+- **Time-source skew**: refill rate depends on wall clock; nodes with skewed clocks drift apart. Fix: pin to a logical clock or have the central store own the clock.
+- **Hot tenant**: one tenant generates 90% of traffic; its bucket becomes the hot key. Fix: per-tenant sharding so the contention is localized, or local token-bucket caches with periodic reconciliation.
+
 ---
 ## Navigation
 

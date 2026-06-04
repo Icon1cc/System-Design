@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
-- **Agent:** Agentic workflows let models plan and use tools. They need guardrails, state tracking, evaluation, and bounded permissions.
+<!-- deep-dive:hand-tailored -->
+
+- Agent = LLM loop that uses tools to accomplish a multi-step task. Core components: run state, tool registry, loop controller, budget enforcer.
+- Loop control: max iteration count, max token budget, max tool calls, max wall-clock time. All four are needed; any one can be hit first.
+- Tool sandboxing: untrusted tool execution (code, shell) requires container or VM isolation, filesystem restrictions, network egress controls.
+- Idempotency: if a run is resumed after crash, tool calls already executed should not repeat. Store tool call results in run state.
+- Approval gates: for high-stakes actions (send email, deploy code, call payment API), require human confirmation before execution.
+- Partial completion handling: if the agent fails mid-run after some external effects, define compensation (undo) or accept partial completion with audit trail.
+- Operational signals: run success rate, loop stops per reason (budget, success, error), tool call latency, approval wait time.
 
 ## Why It Matters
 

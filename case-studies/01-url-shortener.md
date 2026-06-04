@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a URL shortener:
+
+- **DAU and concurrency**: 100M DAU; assume 1% concurrent at peak = 1M concurrent users.
+- **Core action rate**: 0.1 short-URL creations + 10 redirects per user per day.
+- **Average write QPS**: 100M x 0.1 / 86,400 = 116 writes/s; reads = 100M x 10 / 86,400 = 11.6K QPS.
+- **Peak QPS** (5x burst): writes ~580/s, reads ~58K/s.
+- **Storage growth**: 10M new short URLs/day x 500 bytes = 5 GB/day; 1-year footprint with replication factor 3 ~5.5 TB.
+- **Bandwidth at peak**: 58K QPS x 200 byte redirect response = ~93 Mbps origin if no cache.
+- **Dominant pressure**: read traffic; redirects must be cache hits with sub-10ms p99.
+- **Design implication**: drives an in-memory hot redirect cache with high hit rate, write path optimized for unique-id generation, and TTL-based expiration to bound storage growth.
+
 ## API Design
 
 ```text

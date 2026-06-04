@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Storage:** Blob storage holds large binary payloads; pair it with metadata, access control, integrity checks, and lifecycle rules.
+<!-- deep-dive:hand-tailored -->
+
+- Blob = binary large object: media, logs, archives, backups. Often used interchangeably with "object" but specifically large.
+- Multipart upload: split into chunks, upload in parallel, resume on failure. Required for files > 100 MB practically.
+- Range reads: HTTP Range header lets clients fetch byte ranges without full download. Used for video streaming, partial restores.
+- Storage classes optimize for access frequency: hot, infrequent, cold. Cold tiers may have retrieval latency (Glacier minutes-hours).
+- Lifecycle automation: rules to transition objects between classes by age or access pattern. Saves cost without app changes.
+- Compute-in-storage: S3 Select, GCS BigLake-style queries; avoid downloading PB to filter MB.
 
 ## Why It Matters
 

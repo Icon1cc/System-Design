@@ -54,6 +54,20 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of an e-commerce platform:
+
+- **DAU**: 300M; 2% concurrent at peak = 6M concurrent.
+- **Core action rate**: 50 page views + 0.05 orders per user per day.
+- **Average QPS**: page views 300M x 50 / 86,400 = 175K/s; orders = 300M x 0.05 / 86,400 = 175/s.
+- **Peak QPS** (5x baseline, 50x for Prime Day): page views ~875K/s; orders ~1,000-9,000/s during launch events.
+- **Catalog size**: ~500M SKUs; product detail data ~10 KB each = ~5 TB hot catalog.
+- **Inventory consistency**: cart-add tolerates eventual; order-commit requires strong consistency to avoid overselling.
+- **Storage growth**: 15M orders/day x 5 KB order record = 75 GB/day orders + 100 GB/day events; PB-scale historical.
+- **Dominant pressure**: catalog read traffic, order-commit consistency, and seasonal write spikes.
+- **Design implication**: CDN + edge cache for catalog reads, sharded transactional store for orders by user_id, decoupled inventory service with optimistic reservations, event log for downstream fulfillment.
+
 ## API Design
 
 ```text

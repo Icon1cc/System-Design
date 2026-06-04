@@ -143,6 +143,16 @@ Explain entities first, then invariants, then class relationships, then one sequ
 
 Add one requirement to this design and identify the smallest class or interface that should change. If many unrelated classes must change, the boundary is too weak.
 
+## Concurrency Considerations
+
+<!-- concurrency:hand-tailored -->
+
+LRU cache mutation is not thread-safe by default.
+
+- **Concurrent get/put**: a `get` reads a node and moves it to the front; a `put` evicts the same node it was about to move. Fix: a mutex on the cache, or fine-grained locking with a striped lock array.
+- **TTL eviction race**: a background reaper deletes a key just as a writer extends its TTL. Fix: serialize TTL writes through the same lock that the reaper holds.
+- **Sharded cache for low contention**: split the cache into N shards, each with its own lock; contention drops by N for uniformly distributed keys. Hot keys still land on one shard; for those, add request coalescing (single-flight) so concurrent misses share one fetch.
+
 ---
 ## Navigation
 

@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Architecture Patterns:** This topic belongs to architecture patterns. Focus on choosing service boundaries and evolution paths that fit team and product constraints, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Code runs on demand without managing servers; provider scales from zero. Examples: AWS Lambda, GCP Cloud Functions, Cloudflare Workers, Azure Functions.
+- Pay per execution (millions of free, then per-100ms billing) - dramatically cheaper for spiky workloads.
+- Cold start: first invocation after idle takes 100ms-1s+ depending on language and memory. Hot invocations are sub-ms overhead.
+- Stateless: state lives in external stores (DynamoDB, S3, etc.). Cannot keep in-memory connection pools across invocations easily.
+- Strong fits: webhook handlers, scheduled jobs, image processing pipelines, low-traffic services, glue between AWS services.
+- Poor fits: long-running processes, websocket-heavy services, latency-critical with cold-start sensitivity.
+- Provisioned concurrency / always-warm pools mitigate cold starts at the cost of pay-per-running, not pay-per-call.
 
 ## Why It Matters
 

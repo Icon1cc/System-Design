@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Synchronous:** Synchronous communication blocks the caller until a response arrives. It is simple, but slow dependencies directly affect user latency.
-- **Asynchronous:** Asynchronous communication lets work continue later through queues, streams, or jobs. It improves burst handling but introduces delay and duplicate handling.
+<!-- deep-dive:hand-tailored -->
+
+- Sync = caller waits for the result; async = caller hands off and continues. Sync simplifies reasoning but couples uptime; async decouples uptime but adds eventual consistency.
+- Async is implemented with queues, streams, webhooks, or callbacks. Each has different ordering, retry, and dedupe semantics.
+- Choose sync when: caller needs the result to continue, latency budget allows it, and the dependency is highly available.
+- Choose async when: work is slow, bursty, or fanout-heavy; or when the caller does not need the result immediately.
+- The classic mistake: making sync calls across many services in series. Total latency is the sum, and total failure probability is `1 - product(uptime)`. Break it up with async fan-out and aggregate results.
+- Hybrid pattern: accept the request synchronously, return an ID, and let the client poll or receive a webhook for completion.
 
 ## Why It Matters
 

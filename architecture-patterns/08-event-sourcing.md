@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Architecture Patterns:** This topic belongs to architecture patterns. Focus on choosing service boundaries and evolution paths that fit team and product constraints, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- The source of truth is an append-only log of events. Current state is derived by replaying events.
+- Strengths: full audit history, time travel (state at T), replay to fix derived bugs, perfect input for projections.
+- Weaknesses: query against current state requires materialized views, schema evolution of events is challenging, learning curve.
+- Snapshots: periodically save aggregate state to avoid replaying from time zero. Trade-off between snapshot frequency and storage.
+- Event design: immutable, named in past tense, carries enough state, versioned schema.
+- GDPR challenge: events contain personal data that may need deletion; common patterns are crypto-shredding (delete the key) or selective rewriting.
+- Use when: audit and history are first-class needs (financial, compliance, collaborative editing). Avoid for simple CRUD.
 
 ## Why It Matters
 

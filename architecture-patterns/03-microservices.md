@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Architecture Patterns:** This topic belongs to architecture patterns. Focus on choosing service boundaries and evolution paths that fit team and product constraints, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Many small services, each owning a bounded context, deployed independently, communicating over the network.
+- Strengths: independent scaling, independent deploy cadence, polyglot tech, team autonomy, fault isolation.
+- Weaknesses: distributed transaction complexity, network failure domain, harder debugging, ops complexity (10 services = 10 monitoring setups).
+- Adoption cost: CI/CD per service, service mesh, distributed tracing, centralized logging, schema registry, API gateway. Pay once.
+- Sizing rule: small enough for a small team to own end-to-end, large enough that the network call overhead is justified.
+- The classic mistake: extracting microservices from a still-young monolith before domain boundaries are clear. You get distributed monolith.
+- Decision: pick microservices when team scale or deploy cadence demands it, not before.
 
 ## Why It Matters
 

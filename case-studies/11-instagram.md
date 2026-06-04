@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of Instagram:
+
+- **DAU**: 500M DAU; 10% concurrent at peak = 50M concurrent.
+- **Core action rate**: 1 post + 50 image/video views per user per day.
+- **Average QPS**: posts 500M / 86,400 = 5.8K/s; views = 500M x 50 / 86,400 = 290K/s.
+- **Peak QPS** (5x): posts ~29K/s, views ~1.45M/s.
+- **Storage growth**: 500M posts/day x 3 MB media + 1 KB metadata + derivatives = ~5 MB/post = 2.5 PB/day raw; 3x replication for durability + erasure coding for cold tier.
+- **Bandwidth at peak**: 1.45M views/s x 500 KB rendered = 5.8 Tbps origin; CDN cache > 95% reduces origin to < 300 Gbps.
+- **Dominant pressure**: media egress and feed ranking for the home and explore tabs.
+- **Design implication**: CDN-first delivery with signed URLs, async media pipeline (transcode, thumbnail, moderation), separate feed and explore ranking services, hot-creator pre-positioning to nearby edges.
+
 ## API Design
 
 ```text

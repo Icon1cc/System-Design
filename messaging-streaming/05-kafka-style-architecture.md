@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Kafka:** Kafka-style streams retain ordered logs by partition. They support replay, consumer groups, and high-throughput event processing.
+<!-- deep-dive:hand-tailored -->
+
+- Brokers: hold partitions; replicate to followers. Leader handles reads/writes for a partition; followers replicate.
+- Producers: send records with key (-> partition) and value. Acks: 0 (fire-forget), 1 (leader only), all (in-sync replicas).
+- Consumers: pull from partition with offset; commit offset to track progress. Consumer group balances partitions across members.
+- Replication factor (RF): typically 3. min.insync.replicas (typically 2) prevents writes if too few replicas alive.
+- Log compaction: keep latest value per key, compact old versions; useful for state-snapshot streams.
+- Operational signals: under-replicated partitions, leader-election rate, consumer lag, ISR shrinks.
+- Alternatives with similar shape: Pulsar (separated compute/storage), Kinesis (managed), Redpanda (Kafka-compatible, no JVM).
 
 ## Why It Matters
 

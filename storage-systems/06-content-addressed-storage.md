@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Storage:** Content addressing uses content hashes for identity, deduplication, and integrity checks.
+<!-- deep-dive:hand-tailored -->
+
+- CAS: content's hash IS the address. Same content -> same key. Different content -> different key (collisions are cryptographically improbable).
+- Properties: deduplication for free, immutability by definition, integrity check via hash verification on read.
+- Examples: Git (SHA-1/SHA-256 of blobs/trees/commits), IPFS, Dropbox-style chunking, Docker layers.
+- Chunking: split files into chunks (fixed or content-defined boundaries), hash each, store unique chunks. Identical chunks across files are stored once.
+- Use cases: backup systems, version control, distributed file sync, immutable artifact stores.
+- Cost saving: typical real-world dedup ratios 2-5x for backups; higher for VM images, lower for unique media.
+- Failure mode: hash collision in untrusted environment - use cryptographic hashes (SHA-256), not CRC32.
 
 ## Why It Matters
 

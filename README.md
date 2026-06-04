@@ -2,7 +2,9 @@
 
 ## Purpose
 
-This repository is a structured system design study workspace for personal learning and interview preparation. It starts with first principles, then moves into practical architecture topics, end-to-end case studies, low-level design, quizzes, templates, and timed mock interviews.
+This repository is for my personal learning and interview preparation. It teaches system design from basics to advanced production architecture and big-tech interview readiness.
+
+It is a structured study workspace that starts with first principles, then moves into practical architecture topics, end-to-end case studies, low-level design, quizzes, templates, and timed mock interviews.
 
 Use it as a study path, a review reference, and a place to practice explaining tradeoffs clearly.
 

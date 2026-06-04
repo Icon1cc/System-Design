@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Networking:** Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood.
-- **Http:** HTTP is an application protocol for request-response communication. Methods, headers, status codes, caching, and connection behavior all matter.
+<!-- deep-dive:hand-tailored -->
+
+- HTTP/1.1: one request per TCP connection at a time; keep-alive helps, but head-of-line blocking is real. 6 connections per origin in browsers.
+- HTTP/2: multiplexed streams over one TCP connection; header compression (HPACK); server push (rarely useful in practice). Still suffers TCP-layer head-of-line blocking on packet loss.
+- HTTP/3 = HTTP over QUIC over UDP. No TCP-layer HoL blocking, faster connection migration (mobile network changes), 0-RTT resumption.
+- Selection rule: HTTP/2 between services in a single data center; HTTP/3 increasingly the right call for user-facing edge traffic, especially on lossy mobile networks.
+- Operational note: HTTP/2 connection coalescing means many domains can share one TCP connection. Misbehaving server affects all of them.
+- Tooling: `curl --http2`, `curl --http3`; Wireshark or `qlog` for QUIC inspection.
 
 ## Why It Matters
 

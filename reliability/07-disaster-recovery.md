@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Reliability:** Reliability is user trust over time. It includes design, operations, incident response, and learning from failures.
+<!-- deep-dive:hand-tailored -->
+
+- DR = recovery from large-scale failure (region down, data corruption, ransomware).
+- Two metrics: RTO (Recovery Time Objective - how fast back online) and RPO (Recovery Point Objective - how much data loss tolerated).
+- DR tiers (cheapest to costliest): backup + restore (hours), pilot light (warm standby, minutes), warm standby, multi-site active-active (zero).
+- Cross-region replication for critical data; snapshots for everything else.
+- Test DR: regular game days where you actually fail over. Untested DR is theater.
+- Backup integrity: backups should be tested by restoring; immutable/append-only to defend against ransomware.
+- The senior point: tier DR by data and service value; not everything needs zero RPO.
 
 ## Why It Matters
 

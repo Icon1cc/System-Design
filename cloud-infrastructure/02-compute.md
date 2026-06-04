@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cloud:** Cloud infrastructure provides managed building blocks, but teams still own architecture, configuration, cost, and failure behavior.
+<!-- deep-dive:hand-tailored -->
+
+- VM (EC2, Compute Engine): full OS, any workload, predictable pricing, manual scaling. Right choice for stateful apps, legacy lift-and-shift.
+- Containers on VMs (ECS, GKE): app-level isolation, lighter than VMs, fast startup, better bin-packing.
+- Serverless (Lambda, Cloud Functions): no instance management, pay per invocation, cold start tradeoff. Right for event-driven, spiky, stateless.
+- Spot/Preemptible: unused capacity at 60-90% discount; can be reclaimed with 2-minute notice. Right for fault-tolerant batch, ML training.
+- Reserved/Committed Use: 1-3 year commitment for 30-60% discount. Right for stable baseline load.
+- Selection rule: serverless for simplicity if fits; containers for most web workloads; VMs for stateful, GPU, or legacy needs.
 
 ## Why It Matters
 

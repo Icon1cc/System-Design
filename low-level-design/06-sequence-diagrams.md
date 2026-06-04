@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Sequence Diagram:** Sequence diagrams show time-ordered collaboration. They are useful for validating API calls, retries, and state transitions.
+<!-- deep-dive:hand-tailored -->
+
+- Sequence diagram: actors on top, time flows downward, arrows show messages, lifelines show active existence.
+- Three arrow types: synchronous (solid + filled arrowhead), asynchronous (solid + open arrowhead), return (dashed + open arrowhead).
+- Activation bars: show when an object is processing a message.
+- Use for: key workflows (create, read, update, delete), error paths, concurrent interactions.
+- Keep to 5-8 participants maximum. Beyond that, split into sub-sequences.
+- Self-calls (arrow to own lifeline) are fine for recursive or internal processing.
+- The senior signal: the sequence diagram shows what happens on the happy path AND the most important failure path.
 
 ## Why It Matters
 

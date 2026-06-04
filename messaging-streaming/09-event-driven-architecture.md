@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Messaging and Streaming:** This topic belongs to messaging and streaming. Focus on decoupling producers and consumers while controlling ordering, replay, and duplicates, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Services communicate by emitting events; consumers subscribe. Loose coupling, eventual consistency.
+- Event types: domain events (something happened, immutable history), command events (do this), notification events (FYI).
+- Event-carried state transfer: events contain enough state for consumers to act without calling back. Reduces coupling but bloats events.
+- Choreography (decentralized) vs orchestration (central coordinator): choreography scales coupling-wise but harder to reason about; orchestration easier to debug.
+- Versioning events: events live forever in the log. Plan for evolution: optional fields, schema registry, version field.
+- Failure modes: event order skew across consumers, lost subscribers, schema breakage, infinite event loops between services.
+- The senior signal: every event has an owner team, a schema, retention policy, and downstream consumer list.
 
 ## Why It Matters
 

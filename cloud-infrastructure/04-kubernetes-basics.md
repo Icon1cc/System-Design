@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cloud:** Cloud infrastructure provides managed building blocks, but teams still own architecture, configuration, cost, and failure behavior.
-- **Kubernetes:** Kubernetes orchestrates containers. It helps scheduling and rollout but adds networking, configuration, and operational complexity.
+<!-- deep-dive:hand-tailored -->
+
+- Object hierarchy: Pod (one or more containers) -> ReplicaSet (desired count) -> Deployment (rolling update strategy) -> Service (stable VIP + DNS) -> Ingress (L7 routing).
+- StatefulSet: ordered, stable Pod names and persistent volume claims. For databases, queues, anything needing persistent identity.
+- DaemonSet: one Pod per node. For log agents, metrics collectors, security scanners.
+- Scheduler: assigns Pods to nodes based on resource requests/limits, affinity, taints/tolerations, topology spread.
+- Probes: liveness (restart Pod if fails), readiness (remove from Service endpoints if fails), startup (delays liveness for slow-starting containers).
+- Failure modes: OOMKilled (set memory limits), Pending (no node fits requests), ImagePullBackOff (registry auth or image missing), CrashLoopBackOff (container exits repeatedly).
+- HPA: scale Deployment replicas based on CPU, memory, or custom metrics (Prometheus Adapter).
 
 ## Why It Matters
 

@@ -14,9 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Networking:** Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood.
-- **Dns:** DNS translates names into addresses and can be cached at several layers. TTL choices affect failover speed and lookup load.
-- **Cdn:** A CDN places content near users. It reduces latency and origin load, but cache keys, invalidation, and personalization must be designed carefully.
+<!-- deep-dive:hand-tailored -->
+
+- CDN = distributed cache + smart routing close to users. Reduces latency for static and cacheable content; reduces origin egress dramatically.
+- Cache hit ratio is the headline metric; > 90% is normal for static assets, 50-80% for dynamic content with smart cache keys.
+- Cache key engineering: include vary-on dimensions (device, locale) but no PII, no auth tokens. Wrong keys leak data across users.
+- Origin shielding: an intermediate cache layer protects the origin from a thundering herd when the edge expires.
+- Use cases: static assets, video streaming (HLS/DASH segments), API responses with public TTL, signed URLs for private content.
+- Failure mode: stale content served after origin update if invalidation lags. Versioned URLs (cache-busting) avoid this entirely.
+- Latency math: edge POP within ~50ms of 95% of users; origin can be in one region. CDN absorbs DDoS and bot traffic.
 
 ## Why It Matters
 

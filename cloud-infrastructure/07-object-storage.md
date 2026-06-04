@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Storage:** Object storage is a managed cloud primitive for blobs; design IAM, lifecycle, events, replication, and delivery strategy.
+<!-- deep-dive:hand-tailored -->
+
+- S3/GCS/Azure Blob: unlimited key-value blob storage billed per GB-stored + API calls + egress.
+- Consistency: S3 has strong read-after-write consistency for all operations since 2020.
+- Storage classes: Standard (hot), Infrequent Access, Glacier (cold archive, retrieval latency). Lifecycle rules automate migration.
+- Multipart upload: required for objects > 100 MB; enables parallelism and resume on failure.
+- Pre-signed URLs: grant temporary read/write access to a specific object without making it public. Standard for user uploads and downloads.
+- Event notifications: S3 -> SNS/SQS/Lambda on PUT/DELETE. Drives pipelines (resize, transcode, index on upload).
+- Versioning + Object Lock: enable WORM (write once, read many) for compliance, and protect against accidental deletion.
 
 ## Why It Matters
 

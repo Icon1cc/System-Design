@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Leader Election:** Leader election chooses one coordinator for a period of time. Designs must handle split brain, lease expiry, and failover delay.
+<!-- deep-dive:hand-tailored -->
+
+- Leader election: pick exactly one node to coordinate work (writes, scheduling, distributed locks).
+- Approaches: Raft/Paxos quorum-based (correct, slow), Bully algorithm (simple, can split-brain), distributed lock with TTL (lease-based).
+- Lease-based: leader holds a lease for T seconds; renews before expiry; on failure, lease expires and another node takes over.
+- Split-brain risk: two nodes think they are leader. Mitigate with fencing tokens (monotonic ID per leadership term) checked at every operation.
+- Failure modes: leader is alive but partitioned from quorum (still thinks it leads), GC pause longer than lease (clients drift), clock skew on lease arithmetic.
+- Use a battle-tested coordinator (etcd, ZooKeeper, Consul). Rolling your own leader election is a classic source of subtle bugs.
 
 ## Why It Matters
 

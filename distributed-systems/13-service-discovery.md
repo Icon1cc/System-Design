@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Service Discovery:** Service discovery maps logical service names to healthy instances. It supports dynamic deployments and failover.
+<!-- deep-dive:hand-tailored -->
+
+- Services find each other dynamically: instances come and go, IPs change, scaling events happen constantly.
+- Client-side discovery: client queries a registry (Consul, etcd, Eureka), gets instance list, picks one. Logic in every client.
+- Server-side discovery: client hits a load balancer (k8s Service, ALB), LB queries the registry. Simpler clients.
+- DNS-based: registry updates DNS records, clients resolve. Slow propagation (TTLs); coarse health awareness.
+- Health-aware discovery: the registry tracks which instances are healthy; only those are returned. Active or passive checks.
+- Failure mode: stale registry returns dead instances -> retries flood, latency spikes. Mitigate with circuit breakers, fast health detection.
+- Service mesh (Envoy + control plane): sidecar proxy handles discovery, retries, mTLS, observability transparently.
 
 ## Why It Matters
 

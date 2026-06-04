@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Messaging and Streaming:** This topic belongs to messaging and streaming. Focus on decoupling producers and consumers while controlling ordering, replay, and duplicates, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Consumer group = set of consumers cooperating to read a stream; group coordinator assigns partitions.
+- Each partition is owned by exactly one consumer in the group at a time. Parallelism = number of partitions.
+- Rebalancing: triggered by member join/leave/failure; pauses consumption while partitions are reassigned. Newer protocols (cooperative rebalance) reduce stop-the-world.
+- Offset management: committed offsets stored centrally (Kafka __consumer_offsets topic); on restart, consumer resumes from last committed offset.
+- Commit strategies: auto-commit (loses some messages on failure), manual after processing (at-least-once), manual within transaction (exactly-once with EOS).
+- Failure modes: slow consumer holds up its partition; consumer lag grows; rebalance storms.
+- Scaling rule: add consumers up to partition count; beyond that, idle consumers do nothing. Repartition if needed.
 
 ## Why It Matters
 

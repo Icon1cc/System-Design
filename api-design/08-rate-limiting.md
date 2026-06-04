@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **API Design:** This topic belongs to API design. Focus on building stable contracts that clients and services can use safely over time, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Three common algorithms: fixed window, sliding window, token bucket. Token bucket is the default for fair burst handling.
+- Token bucket: bucket holds N tokens, refills at R tokens/sec; each request takes one. Allows bursts up to N, sustains R.
+- Per-user limits prevent one client from starving others; per-tenant limits cap multi-tenant fairness; global limits protect the service.
+- Response: `429 Too Many Requests` with `Retry-After` header. Honest clients back off; abusive clients still need IP-level throttling.
+- Distributed rate limiting requires shared counter state (Redis with atomic INCRBY + TTL is the canonical pattern). Local-only counters fail under sharded traffic.
+- Soft vs hard limits: soft = warn and continue, hard = reject. Most public APIs use hard for protection and soft for billing.
 
 ## Why It Matters
 

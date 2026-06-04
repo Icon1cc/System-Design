@@ -14,8 +14,16 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cloud:** Cloud infrastructure provides managed building blocks, but teams still own architecture, configuration, cost, and failure behavior.
-- **Cost:** Cost is an architecture constraint. Storage retention, data transfer, overprovisioning, and model inference can dominate bills.
+<!-- deep-dive:hand-tailored -->
+
+- Reserved Instances / Committed Use Discounts: 1-3 year commitment, 30-60% discount on predictable baseline.
+- Spot/Preemptible instances: 60-90% discount for interruptible workloads. Right for batch, ML training, stateless autoscaling.
+- Right-sizing: many instances are over-provisioned by 50%+. Analyze CPU/memory P95 with CloudWatch or equivalent; downsize aggressively.
+- Storage tiering: object lifecycle policies to move old data to cheaper storage classes. Often 5-10x cost reduction for infrequently accessed data.
+- Data transfer pricing: egress to the internet and cross-region transfers are often the largest surprise costs. Architect for data locality.
+- Savings plans (AWS): spend commitment ($/hour) across any EC2 instance type; more flexible than RIs.
+- Cost allocation tags: tag every resource with team, environment, product. Without tags, cost attribution is impossible.
+- The optimization loop: tag -> measure -> right-size -> reserve baseline -> spot the rest -> review monthly.
 
 ## Why It Matters
 

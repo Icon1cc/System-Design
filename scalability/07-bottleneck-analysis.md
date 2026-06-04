@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Scalability:** This topic belongs to scalability. Focus on adding capacity without losing control of bottlenecks, cost, and reliability, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Bottleneck = the slowest step in the pipeline; total throughput cannot exceed it. Adding capacity elsewhere does nothing until you address it.
+- Find it by: load testing with increasing concurrency, observing where latency rises and throughput plateaus, checking saturation metrics (CPU, IO, locks).
+- USE method: Utilization, Saturation, Errors per resource (CPU, memory, disk, network).
+- RED method: Rate, Errors, Duration per service.
+- Common bottlenecks by layer: client (browser CPU), network (last mile), edge (TLS handshake), app (CPU, GC, locks), DB (connection pool, lock waits, IO), external (rate-limited API).
+- Iterative process: relieve one bottleneck and the next one appears. Plan for the next two, not just the current one.
 
 ## Why It Matters
 

@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Storage:** File storage provides directory and file semantics; watch metadata scale, locking, permissions, and backup behavior.
+<!-- deep-dive:hand-tailored -->
+
+- Hierarchical with directories, permissions, links. POSIX semantics: open, read, write, seek, lock.
+- Network file systems: NFS (Unix-y), SMB/CIFS (Windows), FUSE-backed (overlays for cloud objects).
+- Cloud-managed: AWS EFS, Azure Files, GCP Filestore. Pay per-GB-stored + I/O.
+- Use cases: shared user home directories, lift-and-shift legacy apps that expect POSIX, content management systems.
+- Performance: limited by network latency + metadata server scalability. Better than object for low-latency repeated reads of small files.
+- Failure modes: split-brain on shared file locks, stale NFS handles, metadata bottleneck on single-server setups.
 
 ## Why It Matters
 

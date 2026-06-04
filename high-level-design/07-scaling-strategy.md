@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **High-Level Design:** This topic belongs to high-level design. Focus on communicating product architecture, data flow, scale, and tradeoffs clearly, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Identify the bottleneck at the expected load before designing scale-out.
+- Stateless services: horizontal scaling behind a load balancer. Trivial.
+- Stateful services: sharding by a key that distributes evenly; replication for read scaling.
+- Async scale-out: worker pools that consume from a queue; scale workers independently of producers.
+- Multi-region: adds latency budget, data residency, and conflict handling complexity. Justify with real requirements.
+- The scaling roadmap: name what breaks first (DB writes, hot partition, fanout amplification) and what the next step is to relieve it.
 
 ## Why It Matters
 

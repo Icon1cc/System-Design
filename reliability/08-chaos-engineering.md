@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Reliability:** Reliability is user trust over time. It includes design, operations, incident response, and learning from failures.
+<!-- deep-dive:hand-tailored -->
+
+- Chaos engineering = inject faults in production-like environments to test resilience hypotheses.
+- Started at Netflix (Chaos Monkey kills random instances). Now standard practice at large engineering orgs.
+- Hypotheses: "killing one instance does not affect users", "AZ failure recovers in <5min", "DB failover causes <1s of errors". Test, measure, fix gaps.
+- Levels: instance kill, network latency injection, packet loss, dependency failure, AZ blackout, region failure.
+- Tools: Chaos Monkey, Gremlin, AWS Fault Injection Service, Litmus (Kubernetes), Toxiproxy.
+- Game days: scheduled exercises with the team; build muscle memory for incident response.
+- The senior signal: you have tested failure paths to specific dependencies, not just "we believe it will work".
 
 ## Why It Matters
 

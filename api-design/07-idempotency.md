@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **API Design:** This topic belongs to API design. Focus on building stable contracts that clients and services can use safely over time, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- An idempotent operation produces the same outcome on repeat calls. Critical for any non-idempotent verb (POST, PATCH) over an unreliable network.
+- Server pattern: client sends `Idempotency-Key`; server stores `(key, request_hash, response)` for a TTL window. Repeated key returns the cached response; same key + different body = error.
+- Storage: dedicated table or fast key-value store; TTL typically 24 hours. Cleanup must happen automatically.
+- Retry safety: clients retry only on 5xx, 429, or network errors. Idempotency lets the server collapse duplicates without double-charging or double-shipping.
+- Without idempotency keys, payment gateways, order systems, and notification senders all break under network retry.
+- The senior question: where is the idempotency boundary? Per request? Per workflow? Per sub-step? Each level needs its own key.
 
 ## Why It Matters
 

@@ -14,10 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Networking:** Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood.
-- **Dns:** DNS translates names into addresses and can be cached at several layers. TTL choices affect failover speed and lookup load.
-- **Tcp:** TCP provides ordered reliable byte streams, but connection setup, congestion control, and head-of-line blocking influence latency.
-- **Udp:** UDP avoids connection setup and ordering guarantees, which is useful for low-latency protocols that implement reliability differently.
+<!-- deep-dive:hand-tailored -->
+
+- IP routes packets by destination address; routing is best-effort, no delivery guarantee, no order.
+- DNS is a globally distributed key-value store with caching and TTLs. Stale records cause classic incidents (failover lag, hijacks, expired certs).
+- TCP gives ordered, reliable, congestion-controlled streams. Cost: handshake (1 RTT), head-of-line blocking, slow start.
+- UDP gives best-effort datagrams. Cost: app must handle loss, order, congestion. Used for QUIC, DNS, gaming, streaming, real-time voice.
+- TCP congestion control variants matter: Cubic (default Linux), BBR (better on long-haul + lossy links), Reno (legacy).
+- Interview gotcha: WebSockets ride on TCP, gRPC on HTTP/2 over TCP, QUIC on UDP. Knowing the stack tells you the failure modes.
 
 ## Why It Matters
 

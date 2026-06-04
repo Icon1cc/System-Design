@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Low-Level Design:** This topic belongs to low-level design. Focus on modeling classes, interfaces, state transitions, and collaboration boundaries, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Domain model: entities (things with identity), value objects (things without identity, defined by attributes), aggregates (cluster of entities with a root).
+- Aggregate root: the entry point to a cluster; all external access goes through it. Enforces invariants within the cluster.
+- Repository pattern: abstracts data access behind an interface. Domain code does not know about SQL or HTTP.
+- Domain events: facts that happened in the domain, published after a transaction commits. Drive side effects without coupling.
+- API vs domain model: the API surface is a thin translation layer; the domain model is the real logic. They should differ where client needs differ from internal representation.
+- The senior signal: you name aggregate boundaries and explain why an operation is within one aggregate vs. across two.
 
 ## Why It Matters
 

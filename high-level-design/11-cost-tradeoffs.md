@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cost:** Cost is an architecture constraint. Storage retention, data transfer, overprovisioning, and model inference can dominate bills.
+<!-- deep-dive:hand-tailored -->
+
+- Every architecture decision has a cost dimension: compute, storage, network, engineering time, operational burden.
+- CDN: reduces origin compute and bandwidth costs; adds CDN cost. Net positive for read-heavy public content.
+- Multi-region: adds ~3x infrastructure cost; justified by regulatory requirements or latency SLO for global users.
+- Managed vs self-hosted: managed services cost 2-5x more per unit but save engineering operations time.
+- Caching: in-memory cache costs RAM; saves DB compute. Justify with cache hit rate and DB cost per query.
+- The senior signal: you can roughly size the monthly cost of your design and identify the top-three cost drivers.
 
 ## Why It Matters
 
@@ -34,9 +41,46 @@ The teamwork value is just as important. Clear boundaries, contracts, metrics, a
 
 ## Example
 
-Design one product flow, then state requirements, estimates, API, data model, read path, write path, failure path, and first bottleneck. Then repeat the same flow under retry, overload, stale data, or partial dependency failure.
+<!-- example:hand-tailored -->
 
-The design is not complete until the team explains what stale data, duplicate work, failed dependencies, or overloaded components would look like to users. That is what separates a real architecture discussion from a vocabulary answer.
+A worked monthly cost decomposition for the same 10M-DAU notification service used in capacity estimation.
+
+**Compute (services + workers)**:
+- Stateless API tier: 10 m5.large instances at ~$70 each = ~$700.
+- Per-channel workers (push, email, SMS): 30 m5.large = ~$2,100.
+- **Total compute: ~$2,800 per month.**
+
+**Storage**:
+- Operational DB (Postgres managed): 9 TB hot at $0.10 per GB-month = ~$900.
+- Object storage for templates, attachments, audit log: ~1 TB at $0.023 per GB-month = ~$25.
+- **Total storage: ~$925 per month.**
+
+**Network**:
+- Egress to providers: notifications are small; outbound bandwidth ~5 TB per month at $0.02 per GB = ~$100.
+- Cross-region replication for HA: ~$200.
+- **Total network: ~$300 per month.**
+
+**Queue infrastructure**:
+- Managed Kafka or Pub/Sub at 100M events per day x 30 days = 3B events per month, ~$2,000 per month.
+
+**Third-party providers**:
+- Push (FCM, APNs): free.
+- Email (SES at $0.10 per 1,000): 25M x 30 = 750M per month / 1,000 x $0.10 = $75 per month. Practically free.
+- **SMS (Twilio at ~$0.01 per message): 5M x 30 = 150M per month x $0.01 = $1.5M per month.**
+
+**Observability**:
+- Metrics, logs, traces ingest at scale: ~$3,000 per month.
+
+**Total monthly cost**: ~$1.51M, dominated almost entirely by SMS.
+
+**Top three cost drivers**:
+1. SMS provider (~99% of total cost).
+2. Observability ingest (~0.2%).
+3. Queue infrastructure (~0.13%).
+
+**Design implication**: every architecture decision must be evaluated through the SMS lens. Reducing SMS by 10% saves $150K per month, vastly more than any infrastructure optimization. Concrete moves: aggressive de-duplication of triggered SMS, fallback to push or email when push token is registered, regional SMS routing to cheaper carriers, batch SMS approvals instead of per-event.
+
+The lesson: at most scales, infrastructure cost is a rounding error compared to per-unit external costs. Cost-tradeoff thinking starts with finding the dominant line, not optimizing the cheapest line.
 
 ## Common Mistakes
 

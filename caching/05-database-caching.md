@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
+<!-- deep-dive:hand-tailored -->
+
+- DB query cache: simple but invalidates aggressively (any write to a touched table flushes), often disabled in modern engines.
+- Result cache: app-level cache of expensive query results, keyed by normalized query + params; longer TTL than query cache.
+- Materialized views: precomputed query results stored in the DB; refresh strategies are eager (on write), lazy (on read), or scheduled.
+- Read replicas are not caches; they are async copies of the same data with replication lag. Treat them like an eventually-consistent cache.
+- Connection pooling and prepared statements live next to query caches as part of "make the DB fast" hygiene.
+- The senior question: which slow query is worth caching, vs which one needs an index, vs which one needs schema change?
 
 ## Why It Matters
 

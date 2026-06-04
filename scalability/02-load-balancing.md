@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Load Balancing:** Load balancing spreads traffic across healthy instances. It protects capacity and availability, but algorithms and health checks matter.
+<!-- deep-dive:hand-tailored -->
+
+- Layer 4 (TCP) LB: routes by IP/port; fast, simple, no app awareness. Used for raw connections.
+- Layer 7 (HTTP) LB: inspects headers, path, cookies; can do path-based routing, retries, header rewriting. The default for HTTP services.
+- Algorithms: round-robin (simple), least-connections (uneven request cost), consistent-hash (cache locality, sticky sessions), weighted (heterogeneous instances).
+- Health checks: active (LB probes endpoint) vs passive (LB observes failures). Tune interval, failure threshold, recovery threshold.
+- Connection draining on instance shutdown: stop accepting new requests, finish in-flight, then terminate. Skipping this drops requests.
+- DNS-based LB (anycast, GSLB): for cross-region; slower failover (DNS TTL) but works without proxy.
+- Common products: ALB/NLB (AWS), GCLB (GCP), Envoy, HAProxy, nginx, Cloudflare.
 
 ## Why It Matters
 

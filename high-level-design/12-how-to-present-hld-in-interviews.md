@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **High-Level Design:** This topic belongs to high-level design. Focus on communicating product architecture, data flow, scale, and tradeoffs clearly, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Time budget: requirements (3 min), capacity (2 min), API (3 min), data model (3 min), architecture (8 min), deep dive (5 min), failure/security/scale (5 min). Roughly 30 minutes.
+- Draw the diagram while talking, not before. Narrate each arrow.
+- Name the source of truth first, then add caches, queues, and derived stores.
+- Call out the tradeoffs explicitly: "I chose X over Y because Z".
+- Respond to probes: when the interviewer pushes on a decision, defend or revise - both are fine. Silent defense is not.
+- The senior signal: you control the clock, revisit your own choices, and tie the design back to the original user promise.
 
 ## Why It Matters
 

@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Consistency:** Consistency defines what different users or replicas can observe after writes. Stronger guarantees usually cost latency or availability.
+<!-- deep-dive:hand-tailored -->
+
+- Strong (linearizable): every read sees the latest write; behaves like a single copy. Slow, expensive, simple to reason about.
+- Sequential: all clients see operations in the same order; per-client order preserved. Weaker than linearizable.
+- Causal: if A happens-before B, all observers see A first; concurrent ops can be observed in any order.
+- Eventual: replicas converge given no new writes; reads may see stale data for a window.
+- Read-your-writes: a client always sees its own writes; common useful relaxation.
+- Monotonic reads: a client never sees an older state after seeing a newer one.
+- Choose by user promise: linearizable for money/locks, causal for collaborative editing, eventual for feeds and analytics.
 
 ## Why It Matters
 

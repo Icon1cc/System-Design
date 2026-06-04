@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Cache:** A cache stores a faster copy of data. It must define ownership, TTL, invalidation, and what stale data means to users.
-- **Eviction:** Eviction removes entries when capacity is limited. Policies such as LRU, LFU, and TTL fit different workload shapes.
+<!-- deep-dive:hand-tailored -->
+
+- LRU (Least Recently Used): evict the entry untouched longest. O(1) with doubly-linked list + hashmap. Default for general workloads.
+- LFU (Least Frequently Used): evict lowest access count. Better for skewed workloads but slow to adapt to shifting hot sets.
+- ARC (Adaptive Replacement Cache): self-tuning blend of LRU and LFU, with ghost lists tracking recently evicted items. Good general purpose, more memory overhead.
+- W-TinyLFU (Caffeine): admission filter (TinyLFU sketch) + windowed LFU. State of the art for in-memory caches; near-optimal hit rate at low overhead.
+- TTL-based eviction: evict on time, not pressure. Use for freshness, not memory bounds; combine with size-based for memory control.
+- Random eviction: bad in theory, surprisingly OK in practice for uniformly hot keys; used in Memcached's slab allocator under pressure.
+- Selection rule: LRU default; LFU for highly skewed; W-TinyLFU for high-throughput hot sets; ARC if your library supports it.
 
 ## Why It Matters
 

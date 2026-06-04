@@ -54,6 +54,18 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a file storage service:
+
+- **DAU and concurrency**: 50M DAU; 1% concurrent at peak = 500K concurrent.
+- **Core action rate**: 5 file ops (upload, list, fetch, share, delete) per user per day.
+- **Average QPS**: 50M x 5 / 86,400 = 2.9K op/s; peak (5x) = 14.5K op/s.
+- **Storage growth**: 10M uploads/day x 5 MB average = 50 TB/day raw; with 3x replication = 150 TB/day = ~55 PB/year.
+- **Bandwidth at peak**: 14.5K op/s x 5 MB avg = 580 Gbps origin; CDN-cacheable shared content offloads ~70% so origin = ~175 Gbps for cold reads + uploads.
+- **Dominant pressure**: storage capacity and ingest bandwidth.
+- **Design implication**: object storage with erasure coding (saves ~50% over 3x replication), chunked multipart upload for resumability, metadata in a separate transactional store, and lifecycle policies to tier cold data.
+
 ## API Design
 
 ```text
@@ -77,12 +89,17 @@ Indexes should follow access patterns. If users fetch by owner and time, index `
 
 ```mermaid
 flowchart LR
-    Docs[Documents] --> Embed[Embedding pipeline]
-    Embed --> VectorDB[(Vector database)]
-    User[User] --> Query[Query service]
-    Query --> VectorDB
-    Query --> LLM[LLM]
-    LLM --> Answer[Grounded answer]
+    Client[Client] --> API[Upload/download API]
+    API --> Metadata[(Metadata store - source of truth)]
+    API --> DedupIdx[(Chunk dedup index)]
+    API --> ObjStore[(Object storage - chunks)]
+    Client --> CDN[CDN edge - signed URLs]
+    CDN --> ObjStore
+    API --> EventBus[[Lifecycle event stream]]
+    EventBus --> Lifecycle[Lifecycle worker]
+    Lifecycle --> ColdTier[(Cold storage tier)]
+    ObjStore --> ColdTier
+    EventBus --> Audit[(Audit log)]
 ```
 
 ## Detailed Component Design

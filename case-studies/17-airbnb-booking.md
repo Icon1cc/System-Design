@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a booking system:
+
+- **DAU**: 100M DAU; 1% concurrent at peak = 1M concurrent.
+- **Core action rate**: 0.05 bookings + 10 searches per user per day.
+- **Average QPS**: bookings 100M x 0.05 / 86,400 = 58/s; searches = 100M x 10 / 86,400 = 12K/s; peak (5x) ~58K search QPS.
+- **Inventory size**: ~10M active listings; calendar state tracked per listing per night = 3.65B nights/year of inventory state.
+- **Search index**: geo + price + amenity faceted index; rebuilds incremental, with hot popular cities at higher refresh.
+- **Booking consistency**: at most one booking per listing per night = strong consistency required on inventory transitions.
+- **Dominant pressure**: search QPS for browsing and inventory-consistency for the booking commit path.
+- **Design implication**: search backed by an inverted index with denormalized listing data, transactional database for inventory with optimistic-concurrency guards, idempotent booking writes keyed by user + slot, cache for listing detail with explicit invalidation on price/availability changes.
+
 ## API Design
 
 ```text

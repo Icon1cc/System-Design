@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Observability:** Observability answers why the system behaves a certain way. Logs, metrics, and traces should be designed with questions in mind.
+<!-- deep-dive:hand-tailored -->
+
+- Real User Monitoring (RUM): instrument the actual client (browser, mobile app) to capture what the user sees.
+- Synthetic monitoring: scripted probes from known locations (Pingdom, Catchpoint, Uptrends). Catches reachability and basic flows.
+- Core Web Vitals: LCP (Largest Contentful Paint), FID/INP (interaction), CLS (layout shift). Drive UX scoring and SEO.
+- Browser performance API: PerformanceObserver, Navigation Timing, Resource Timing. Stream to RUM backend.
+- Mobile-specific: app start time (cold/warm), frame time, ANR (app not responding), crash rate. Capture per OS, per device tier.
+- Per-region p95 latency: end-user experience varies wildly by geography; monitor at the user, not just at the data center.
+- Stack: Datadog RUM, New Relic Browser, Sentry, Cloudflare Web Analytics, OpenTelemetry browser SDK.
 
 ## Why It Matters
 

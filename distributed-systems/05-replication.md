@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Replication:** Replication copies data across nodes for read scale or resilience. Designs must address lag, failover, and conflict behavior.
+<!-- deep-dive:hand-tailored -->
+
+- Three modes: single-leader (one writer, replicas follow), multi-leader (write anywhere, conflict resolution), leaderless (Dynamo-style, every write goes to W replicas).
+- Sync vs async: sync waits for replica ack (no data loss, higher latency); async acks before replica (low latency, possible loss).
+- Conflict resolution: last-write-wins (simple, lossy), vector clocks (preserve concurrent writes for app to merge), CRDTs (commutative ops, automatic merge).
+- Replication lag: monotonic clock at primary vs replica; track per-replica; expose as a metric.
+- Read-your-writes: pin client to primary or session-tagged replica until lag < threshold.
+- Cross-region: usually async to avoid round-trip latency; design for eventual consistency at region boundaries.
+- The senior question: what is the maximum acceptable lag, and what does the app do when it exceeds that?
 
 ## Why It Matters
 

@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Observability:** Observability answers why the system behaves a certain way. Logs, metrics, and traces should be designed with questions in mind.
+<!-- deep-dive:hand-tailored -->
+
+- Lead with what user-visible symptom you would alert on, not what metric is convenient.
+- Cover all three pillars: logs (events), metrics (trends), traces (causality). Each catches different problems.
+- Show SLO awareness: error budget, multi-window burn-rate alerts, alert routing by severity.
+- Demonstrate cardinality discipline: which dimensions you allow as labels, which you drop or sample.
+- Include cost: observability storage and ingest are real budget items; trade-offs are part of the design.
+- Strong signal: you know what telemetry to add for the failure modes you named earlier in the design.
 
 ## Why It Matters
 

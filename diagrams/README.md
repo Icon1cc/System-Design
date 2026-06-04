@@ -77,6 +77,61 @@ flowchart LR
 | Unclear scale story | Show partitioning, fanout, cache placement, or regional boundary only where it changes the design. |
 | Diagram contradicts text | Update the diagram or the explanation before practicing the answer. |
 
+## Worked Examples
+
+Two before-and-after pairs showing the checklist in practice.
+
+### Example 1: URL Shortener
+
+**Before - generic labels, no ownership, no async path:**
+
+```mermaid
+flowchart LR
+    Client --> Service
+    Service --> DB
+    Service --> Cache
+```
+
+**After - named owners, source of truth explicit, async analytics path visible:**
+
+```mermaid
+flowchart LR
+    Client --> ShortenerAPI[Shortener API]
+    ShortenerAPI --> MappingStore[(Mapping store - source of truth)]
+    ShortenerAPI --> RedirectCache[Hot redirect cache]
+    ShortenerAPI --> AnalyticsQ[[Analytics queue - async]]
+    AnalyticsQ --> ClickWorker[Click aggregation worker]
+    ClickWorker --> ClickStore[(Click counts store)]
+```
+
+Upgrades: boxes have ownership names, the mapping store is marked as source of truth, the cache is identified as derived, and the analytics path is async with an explicit queue.
+
+### Example 2: Chat System
+
+**Before - vague labels, no async boundary, no failure path shown:**
+
+```mermaid
+flowchart LR
+    UserA --> Service
+    Service --> DB
+    Service --> UserB
+```
+
+**After - connection layer, message store as source of truth, fanout queue for offline, presence service separate:**
+
+```mermaid
+flowchart LR
+    UserA[User A device] --> Gateway[WebSocket gateway - stateless]
+    Gateway --> MsgStore[(Message store - source of truth)]
+    Gateway --> FanoutQ[[Fanout queue]]
+    FanoutQ --> Delivery[Delivery worker]
+    Delivery --> Gateway
+    Delivery --> OfflineQ[[Offline queue - per recipient]]
+    Gateway --> Presence[(Presence service)]
+```
+
+Upgrades: the gateway is stateless and named, the message store is the source of truth, delivery is async via a queue, the offline queue is explicit, and presence is a separate concern from messaging.
+
 ## What You Should Know After Finishing
 
 - Create readable GitHub Mermaid diagrams.

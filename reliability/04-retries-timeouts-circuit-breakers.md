@@ -14,8 +14,16 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Reliability:** Reliability is user trust over time. It includes design, operations, incident response, and learning from failures.
-- **Circuit Breaker:** Circuit breakers stop repeated calls to a failing dependency so the system can degrade instead of collapse.
+<!-- deep-dive:hand-tailored -->
+
+- Timeout: every dependency call has one. Without it, slow calls hang threads, cascade pressure upstream.
+- Timeout selection: dependency p99 + safety margin. Cascading budget: each layer's timeout < its caller's remaining budget.
+- Retry: only on transient failures (5xx, timeout, network). Never on 4xx (client error). Never blindly retry POSTs without idempotency keys.
+- Backoff: `delay = base * 2^attempt`, capped. Jitter prevents synchronized retries (full jitter: `uniform(0, delay)`; decorrelated jitter: `uniform(base, prev*3)`).
+- Numerical example: base=100ms, max=10s, 5 attempts -> delays ~100ms, 200ms, 400ms, 800ms, 1.6s with full jitter. Total wait ~3s upper bound.
+- Retry budget (SRE): cap retries at 10% of base traffic. Without budget, retries amplify a small failure into a large outage.
+- Circuit breaker: closed (pass) -> open (fail fast after N failures) -> half-open (probe with one request) -> closed if probe succeeds.
+- Tools: resilience4j, Hystrix (deprecated), Polly, Envoy outlier detection, Istio.
 
 ## Why It Matters
 

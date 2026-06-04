@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
+<!-- deep-dive:hand-tailored -->
+
+- Lead with threat model: who is the attacker, what is the target, what is the impact?
+- Cover the full OWASP stack for the system type (API: injection, broken auth, IDOR; web: XSS, CSRF; infra: secrets, logging, misconfiguration).
+- Show defense in depth: edge (WAF, rate limit), network (mTLS, VPC), app (auth, validation), data (encryption, RLS), audit (logging, alerting).
+- Discuss multi-tenancy isolation explicitly: which model and why?
+- Name compliance constraints that matter (PCI for payments, HIPAA for health, GDPR for EU user data) and how they shape the design.
+- Strong signal: you treat security as a correctness requirement, not an afterthought. You name the failure mode and the specific control for each.
 
 ## Why It Matters
 

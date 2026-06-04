@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Architecture Patterns:** This topic belongs to architecture patterns. Focus on choosing service boundaries and evolution paths that fit team and product constraints, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Migration pattern: incrementally route traffic from legacy system to new system, eventually retiring the old one.
+- Mechanism: a facade (proxy, API gateway) routes specific requests to old or new based on path, header, or feature flag.
+- Strengths: incremental risk, no big-bang cutover, rollback per route, parallel run for verification.
+- Steps: identify boundary, build new behind facade, dual-write or compare, shift traffic, verify, retire old.
+- Common pattern at the data layer: dual-write to old and new DB, backfill historical, switch reads, retire old DB.
+- Failure modes: dual-write inconsistency (new fails but old succeeds, or vice versa), feature divergence during migration, indefinite "almost done" state.
+- The senior point: name the criteria for retirement upfront, set a deadline, and fund both sides until done.
 
 ## Why It Matters
 

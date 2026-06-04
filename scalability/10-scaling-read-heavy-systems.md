@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Scalability:** This topic belongs to scalability. Focus on adding capacity without losing control of bottlenecks, cost, and reliability, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Read scaling is easier than write scaling: reads are stateless, replicable, cacheable.
+- Layer the cache: client/CDN -> edge cache -> app cache -> DB read replicas -> primary. Each layer absorbs reads at lower cost.
+- Read replicas: async copies of primary; tolerate replication lag for the latency win.
+- CQRS: separate read model from write model; the read side is shaped exactly for queries (denormalized, indexed, materialized).
+- Cache stampede prevention: request coalescing, early refresh before TTL expires, jittered TTL, soft-fail on miss.
+- The interview move: name the consistency requirement first ("read-your-writes? bounded staleness? eventual?"), then choose the cache + replica strategy.
 
 ## Why It Matters
 

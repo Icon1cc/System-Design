@@ -14,7 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Distributed Systems:** This topic belongs to distributed systems. Focus on coordinating independent machines despite partial failure, imperfect clocks, and network partitions, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Distributed = state and computation across machines connected by an unreliable network. Eight fallacies (Deutsch): the network is not reliable, latency is not zero, bandwidth is not infinite, etc.
+- Three new failure modes vs single machine: partial failure, partition, byzantine (rare in practice unless adversarial).
+- Two clocks: physical (skewed, slow) and logical (Lamport, vector). Wall-clock comparisons across nodes are unreliable.
+- Coordination is expensive: every cross-node guarantee adds latency. Default to local decisions, escalate to coordination only when invariants demand it.
+- Measure observable behavior, not internal state: distributed bugs only appear at the boundary (timeouts, retries, duplicates, reordering).
 
 ## Why It Matters
 
@@ -34,9 +40,27 @@ The teamwork value is just as important. Clear boundaries, contracts, metrics, a
 
 ## Example
 
-Trace a replicated write or lock acquisition through leader changes, quorum decisions, retries, and network partitions. Then repeat the same flow under retry, overload, stale data, or partial dependency failure.
+<!-- example:hand-tailored -->
 
-The design is not complete until the team explains what stale data, duplicate work, failed dependencies, or overloaded components would look like to users. That is what separates a real architecture discussion from a vocabulary answer.
+A concrete partial-failure walk-through in an order pipeline with three services: Inventory, Payment, Shipping.
+
+**Happy path**: client posts order. Inventory reserves stock (commit). Payment charges card (commit). Shipping creates label (commit). Client gets 200 OK.
+
+**Partial failure scenario**: Inventory commit succeeds. Payment service times out (network blip). Client gets 504 Gateway Timeout. What is the user-visible state?
+
+- Inventory: 1 unit reserved, no order ID associated yet.
+- Payment: unknown - charge may or may not have completed at the processor.
+- Shipping: nothing.
+
+**Wrong recovery**: client retries the same request. Inventory reserves a SECOND unit. Now stock is double-reserved for the same intent.
+
+**Right recovery**:
+1. Client retries with the SAME idempotency key.
+2. Inventory recognizes the key, returns the existing reservation instead of creating a new one.
+3. Payment service is queried with the same key; it returns the existing charge state (`captured`, `failed`, or `pending`). If `pending`, the system waits or polls.
+4. Shipping is created exactly once, keyed by the order ID.
+
+**Key insights**: every cross-service write needs an idempotency key. Partial failure is the default, not the exception. Without idempotency, the system corrupts state on the first retry and the symptoms appear hours later in a reconciliation report.
 
 ## Common Mistakes
 

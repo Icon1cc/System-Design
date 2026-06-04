@@ -14,7 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Requirements:** Requirements separate what the product must do from how well it must do it. They prevent architecture from drifting into guesswork.
+<!-- deep-dive:hand-tailored -->
+
+- Functional: what the system does. Expressed as user-visible capabilities ("users can upload videos, search by title, stream in 1080p").
+- Non-functional: how well it does it. Expressed as measurable targets (latency SLO, availability %, durability target, throughput, compliance).
+- Clarification questions: user count, read/write ratio, consistency requirement, geographic scope, peak vs steady load, failure tolerance.
+- Scope exclusions are as important as inclusions: name what is out of scope to prevent scope creep in the interview.
+- The senior signal: you drive non-functional requirements to concrete numbers (p99 < 200ms, 99.99% availability) before designing, not after.
 
 ## Why It Matters
 

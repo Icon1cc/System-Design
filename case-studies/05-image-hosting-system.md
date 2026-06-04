@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of an image hosting service:
+
+- **DAU and concurrency**: 100M DAU; 5% concurrent at peak = 5M concurrent.
+- **Core action rate**: 1 upload per 100 users + 30 image views per user per day.
+- **Average QPS**: uploads 100M / 100 / 86,400 = 12/s; views = 100M x 30 / 86,400 = 35K QPS.
+- **Peak QPS** (5x): uploads ~58/s, views ~175K/s.
+- **Storage growth**: 1M uploads/day x 2 MB raw + 5 derivatives x 200 KB = 3 MB stored/upload = 3 TB/day.
+- **Bandwidth at peak**: 175K view/s x 200 KB = 280 Gbps origin if no cache; CDN cache hit > 95% reduces origin to ~14 Gbps.
+- **Dominant pressure**: read egress, served almost entirely from CDN edge.
+- **Design implication**: aggressive CDN caching with long TTLs and signed URLs, async image-derivative pipeline, object storage for the bytes, metadata in a relational or document store.
+
 ## API Design
 
 ```text

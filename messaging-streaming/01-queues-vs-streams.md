@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Queue:** A queue buffers work between producers and consumers. It smooths bursts but requires idempotent consumers and retry policies.
+<!-- deep-dive:hand-tailored -->
+
+- Queue: messages consumed once and removed. Examples: SQS, RabbitMQ, ActiveMQ. Best for task distribution.
+- Stream: append-only log; consumers read at their own pace, can replay. Examples: Kafka, Kinesis, Pulsar. Best for event distribution and history.
+- Queues are point-to-point or competing-consumers; streams are publish-subscribe with persistent log.
+- Ordering: queues typically per-message FIFO at best; streams per-partition strict order.
+- Retention: queues short-lived (delete on consume); streams long-lived (days to forever).
+- Choose queue for: job scheduling, work distribution, dead-letter handling. Choose stream for: event sourcing, change data capture, analytics, replay.
 
 ## Why It Matters
 

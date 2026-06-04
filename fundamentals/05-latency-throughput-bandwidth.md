@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Latency:** Latency is elapsed time for one operation. Reduce it by removing hops, caching, parallelizing independent work, and controlling tail behavior.
-- **Throughput:** Throughput is completed work per unit time. Increase it by adding capacity, batching, reducing contention, and eliminating bottlenecks.
+<!-- deep-dive:hand-tailored -->
+
+- Latency is wait time for one request; throughput is completed work per second; bandwidth is the pipe width. They are independent and trade against each other.
+- Little's Law: `L = lambda * W`. Concurrent requests in flight = arrival rate x average latency. Use it to size connection pools, thread counts, and queue depths.
+- Queueing latency explodes near 80% utilization. Plan for 60-70% steady-state to absorb bursts without tail-latency cliffs.
+- Tail latency (p99, p999) drives user experience for fanout queries: a feed that fans out to 100 services sees the worst-of-100 latency, not the average.
+- Bandwidth is rarely the bottleneck inside a data center; it usually is at the user's last mile or the cross-region link.
+- Mitigations: hedged requests, batching for throughput, parallelism for latency, backpressure to keep queues bounded.
 
 ## Why It Matters
 

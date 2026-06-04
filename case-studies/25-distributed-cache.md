@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a distributed cache like a Memcached or Redis tier:
+
+- **Throughput**: 10M ops/s aggregate across the cluster at peak.
+- **Hot working set**: 1 TB across 50 nodes (20 GB/node); 100 byte average key + 1 KB average value.
+- **Per-node QPS**: 200K ops/s/node sustained, 500K burst.
+- **Latency SLO**: < 1 ms p99 for in-region client; degrades caching value above 5 ms.
+- **Eviction rate**: working set churn ~5%/min on hot keys = 50 GB/min evicted across the cluster; eviction algorithm matters.
+- **Replication**: read replicas for hot keys; consistent-hash ring for partitioning by key.
+- **Dominant pressure**: per-node memory bandwidth, network round-trip, and hot-key skew.
+- **Design implication**: consistent hashing with vnodes, in-memory store with policy-driven eviction (W-TinyLFU or LRU), client-side request coalescing for hot keys, async replication for read scaling, careful TTL management to bound staleness.
+
 ## API Design
 
 ```text

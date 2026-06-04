@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Replication:** Replication copies data across nodes for read scale or resilience. Designs must address lag, failover, and conflict behavior.
+<!-- deep-dive:hand-tailored -->
+
+- Asynchronous replication: primary acks before replicas confirm. Low latency, possible data loss on primary failure.
+- Synchronous replication: primary waits for replica ack. No data loss on single failure, higher write latency.
+- Semi-synchronous: primary waits for at least one replica; balances safety and latency.
+- Topologies: primary-replica (one writer), multi-primary (write anywhere, conflict resolution), chain (replica replicates to next replica), tree (one primary, multiple replica fan-outs).
+- Replication lag is real: read-after-write consistency requires reading from primary or session-tagged replica.
+- Failover: automatic with quorum-based controllers (Patroni, Orchestrator, RDS), manual otherwise. Split-brain is the failure mode to avoid.
+- Use replicas for: read scaling, geographic locality, backup snapshots, analytics offload. Do not use them as a "free" cache without thinking about lag.
 
 ## Why It Matters
 

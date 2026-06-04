@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Object Oriented:** Object-oriented design groups state and behavior. It works best when classes protect invariants and communicate through clear interfaces.
+<!-- deep-dive:hand-tailored -->
+
+- Four pillars: encapsulation (hide implementation), inheritance (share behavior), polymorphism (uniform interface), abstraction (hide complexity).
+- Encapsulation: expose behavior via methods, hide state. Reduces coupling; internal representation can change without breaking callers.
+- Inheritance: "is-a" relationship. Powerful but overused; deep inheritance hierarchies become fragile. Prefer composition for behavior reuse.
+- Polymorphism: a call to a method dispatches to the correct implementation based on runtime type. Enables open/closed principle in practice.
+- Abstraction: interfaces and abstract classes define contracts; clients depend on abstractions, not concretions.
+- Practical advice: start with data (what the system knows) and behavior (what it does), then group into classes. Names matter.
 
 ## Why It Matters
 

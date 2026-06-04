@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Low-Level Design:** This topic belongs to low-level design. Focus on modeling classes, interfaces, state transitions, and collaboration boundaries, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Extensibility: add new behavior without changing existing code. Achieved via interfaces, strategy pattern, plugin hooks, event listeners.
+- Maintainability: change existing behavior safely. Achieved via tests, clear boundaries, small classes, meaningful names.
+- Coupling and cohesion: low coupling (components are independent), high cohesion (each component has one clear job). The dual goal.
+- Dependency injection: inject collaborators via constructor; makes testing and swapping implementations trivial.
+- Avoid premature abstraction: add a layer when you have two or more concrete implementations, not in anticipation of hypothetical future ones.
+- The senior signal: you evaluate extensibility by asking "how many classes change if I add a new type of X?" The answer should be zero or one.
 
 ## Why It Matters
 

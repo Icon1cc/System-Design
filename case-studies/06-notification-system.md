@@ -54,6 +54,18 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a notification service:
+
+- **User base**: 200M registered users; 50% reachable on any given day.
+- **Core action rate**: 10 notifications per user per day average; 100 during a launch event.
+- **Average QPS**: 200M x 10 / 86,400 = 23K notifications/s; peak (5x) = 115K/s; campaign spike = ~1M/s for short windows.
+- **Channels**: ~60% push (free), 30% email (cheap), 10% SMS (paid, $0.01/message); SMS budget at 200M/day x 10% = 20M/day x $0.01 = $200K/day cap.
+- **Fanout**: a single broadcast to 100M users in 5 minutes = 333K send/s sustained for 300 s.
+- **Dominant pressure**: fanout amplification and external provider rate limits (APNs, FCM, SMTP, SMS gateway).
+- **Design implication**: durable queue per channel, backpressure-aware workers per provider, rate limit per user per channel to prevent spam, and a cost-aware router that prefers free channels.
+
 ## API Design
 
 ```text

@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a professional-network feed:
+
+- **DAU**: 50M DAU; 5% concurrent at peak = 2.5M concurrent.
+- **Core action rate**: 5 interactions + 30 feed reads per user per day.
+- **Average QPS**: writes 50M x 5 / 86,400 = 2.9K/s; reads = 50M x 30 / 86,400 = 17K/s; peak ~85K reads/s.
+- **Graph size**: 50M users x average 500 connections = 25B edges; second-degree fanout drives candidate generation cost.
+- **Storage growth**: 250M new posts/comments/day x 1 KB = 250 GB/day at 3x replication = 750 GB/day.
+- **Ranking compute**: each feed render scores ~300 candidates; candidate generation traverses second-degree edges with caching.
+- **Dominant pressure**: graph traversal latency and ranking compute per feed render.
+- **Design implication**: edge-store with adjacency lists in cache, candidate generation pre-computed and refreshed on connection events, ranking service horizontally scaled, fallback to chronological if ranking SLO breaches.
+
 ## API Design
 
 ```text

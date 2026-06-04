@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Reliability:** Reliability is user trust over time. It includes design, operations, incident response, and learning from failures.
+<!-- deep-dive:hand-tailored -->
+
+- Lead with the SLO: latency, availability, durability targets. Everything else is in service of those.
+- Always cover: timeouts, retries with backoff/jitter, circuit breakers, idempotency, graceful degradation.
+- Discuss the failure modes by name (timeout cascade, retry storm, hot partition, gray failure) and the specific defense.
+- Mention observability: how do you detect the failure? What is the user-visible symptom alert? What is the leading indicator?
+- Show DR awareness: RPO/RTO targets, multi-AZ minimum, multi-region tradeoffs.
+- Strong signal: you talk about graceful degradation paths and explicit fallback behavior, not just "everything stays up".
 
 ## Why It Matters
 

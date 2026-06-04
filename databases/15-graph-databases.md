@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Graph:** Graph databases optimize relationship traversal. They fit recommendations, fraud rings, identity graphs, and dependency analysis.
+<!-- deep-dive:hand-tailored -->
+
+- First-class entities are nodes and edges with properties. Optimized for traversal queries (friends of friends, shortest path, graph patterns).
+- Use cases: social graphs, fraud detection, knowledge graphs, recommendation, identity/access (Zanzibar-style permissions).
+- Cypher (Neo4j) and Gremlin are the common query languages; SPARQL for RDF/triple stores.
+- Property graph vs RDF: property graphs (nodes + edges with attributes) are more programmer-friendly; RDF is better for open-world semantic data.
+- Scale: most graph DBs are single-master; sharding a graph well is hard because edges cross arbitrary boundaries. Tigergraph and JanusGraph attempt distributed graphs.
+- Anti-pattern: using a graph DB for tabular data because "everything is a graph". Pay the operational cost only when traversals are the workload.
 
 ## Why It Matters
 

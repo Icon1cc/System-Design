@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Transaction:** A transaction groups operations into an all-or-nothing unit. It protects invariants but can increase contention and coordination cost.
+<!-- deep-dive:hand-tailored -->
+
+- 2PC (Two-Phase Commit): coordinator asks all participants to prepare; if all OK, asks all to commit. Blocking on coordinator failure.
+- 2PC failure: coordinator crashes after PREPARE but before COMMIT - participants stay locked indefinitely until coordinator recovers.
+- 3PC adds a pre-commit phase to reduce blocking; rarely deployed in practice.
+- XA: 2PC across heterogeneous resources (DB + queue + cache). Slow, hard to operate, used reluctantly.
+- Alternatives: outbox pattern (atomic write + async dispatch), saga (sequence of compensable steps), TCC (Try-Confirm-Cancel).
+- When to use 2PC: business genuinely requires atomic cross-resource commit and the SLO allows blocking. Almost never in modern designs.
+- The senior framing: most "distributed transaction" needs are actually idempotent-step orchestration, solvable with sagas + outbox.
 
 ## Why It Matters
 

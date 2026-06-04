@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Storage:** Storage selection compares semantics, access pattern, durability, consistency, operational complexity, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Match shape to workload: KV store (sessions, configs), object (blobs, media), block (DB, VMs), file (shared user data), search index (full-text), time-series (metrics), data warehouse (analytics).
+- Default: object storage for everything that fits the put/get pattern. It is the cheapest and most scalable.
+- Add managed relational + Redis cache; that handles 90% of OLTP needs.
+- Specialty: search, time-series, graph, vector store - only when access pattern justifies the operational cost.
+- Multi-tier: hot (SSD, low latency, expensive) -> warm (HDD or standard object) -> cold (Glacier, tape). Lifecycle rules automate migration.
+- The senior question: what is the access pattern, durability target, and cost budget per GB-month? The answer maps to a class.
 
 ## Why It Matters
 

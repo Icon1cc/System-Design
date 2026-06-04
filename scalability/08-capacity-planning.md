@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Core mechanism:** Capacity planning translates growth into resource, partitioning, and operational decisions before the system reaches saturation.
+<!-- deep-dive:hand-tailored -->
+
+- Forecast = current load x growth rate x peak multiplier x safety margin. Each multiplier needs a justification.
+- Headroom: target 60-70% steady-state utilization to absorb bursts without queueing latency.
+- Capacity components: CPU, memory, network, storage, DB connections, queue depth, downstream rate limits, regional fleet.
+- Test capacity claims: load tests with realistic mix, not synthetic best-case. Replay production traffic if possible.
+- Lead time: cloud capacity is mostly elastic but not infinite; reserved capacity (RIs, savings plans) needs forecasting; physical hardware needs months.
+- The cost angle: under-provisioning = outages, over-provisioning = waste. Both are visible.
+- Common pitfall: planning capacity for steady load and ignoring spikes (launches, news, virality).
 
 ## Why It Matters
 

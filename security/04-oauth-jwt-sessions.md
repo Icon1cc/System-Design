@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
+<!-- deep-dive:hand-tailored -->
+
+- OAuth 2.0: delegation protocol - user grants an application access to resources without sharing credentials. Four grant types; Authorization Code + PKCE is the correct one for web/mobile.
+- OIDC (OpenID Connect): identity layer on top of OAuth 2.0; adds ID token with user claims.
+- JWT: self-contained signed token (header.payload.signature). No server-side session state needed; revocation is hard before expiry.
+- JWT pitfalls: `alg: none` attack, `alg: RS256 -> HS256` confusion attack, storing tokens in localStorage (XSS risk), long expiry with no revocation path.
+- Session cookies vs JWTs: cookies can be HttpOnly + Secure + SameSite (better against XSS/CSRF); JWTs are stateless (better for APIs, microservices, mobile).
+- Refresh token rotation: each use issues a new refresh token and invalidates the old one. Detects theft.
+- Expiry: access tokens short (5-15 min), refresh tokens longer (hours/days), revocation list for sensitive operations.
 
 ## Why It Matters
 

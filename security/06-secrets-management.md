@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
-- **Secrets:** Secrets management keeps credentials out of code and limits who or what can read them.
+<!-- deep-dive:hand-tailored -->
+
+- Secrets: passwords, API keys, tokens, certificates, private keys. Never hardcode, never check in to version control.
+- Secret stores: HashiCorp Vault, AWS Secrets Manager, GCP Secret Manager, Azure Key Vault. Dynamic secrets (short-lived, auto-rotated) are better than static.
+- Injection patterns: environment variables (simple, risk of leakage in logs), mounted files (better, no env exposure), in-memory fetch at startup (best, no filesystem persistence).
+- Rotation: automate it. Manually rotated secrets are rotated rarely. Plan for zero-downtime rotation (dual-key overlap window).
+- Audit: who accessed what secret, when. Alert on unexpected access.
+- Failure modes: secrets in environment variables appear in stack traces and process listings; mounted secret files persist after process exit.
+- CI/CD secrets: use native secret stores (GitHub Actions secrets, GitLab CI/CD vars); never print in logs (`::add-mask::` equivalent).
 
 ## Why It Matters
 

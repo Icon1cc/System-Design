@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Stateless:** A stateless service stores no session-specific data locally between requests, which makes horizontal scaling and replacement easier.
-- **Stateful:** A stateful service keeps important memory or durable state tied to an instance. It can be powerful, but failover and scaling need careful design.
+<!-- deep-dive:hand-tailored -->
+
+- Stateless services are interchangeable; any instance can handle any request. They scale by adding instances and load-balance trivially.
+- Stateful services hold session, cache, or storage state local to the instance. They scale by sharding and require careful failover.
+- Move state to the edges: client (cookies, local storage, JWTs), or to a dedicated store (DB, cache, queue). Keep services stateless wherever feasible.
+- Sticky sessions are an anti-pattern at scale - one node loses its sessions on restart. Use a session store instead.
+- Statefulness has degrees: in-memory cache (cheap to lose), in-memory queue (data loss), shard-local data (expensive failover). Each needs a different recovery story.
+- The senior question: where is the source of truth, and what is recovered vs. lost on instance crash?
 
 ## Why It Matters
 

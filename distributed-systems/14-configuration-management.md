@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Distributed Systems:** This topic belongs to distributed systems. Focus on coordinating independent machines despite partial failure, imperfect clocks, and network partitions, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Centralized config store (etcd, Consul, Spring Cloud Config, AWS AppConfig, LaunchDarkly, Unleash) lets you change behavior without redeploy.
+- Use for: feature flags, rate limits, log levels, A/B test cohorts, kill switches, maintenance modes.
+- Push vs pull: push has latency advantage; pull has reliability advantage (cache last-known-good locally). Most production systems pull with cached fallback.
+- Versioning + audit: every config change is a deploy event - track who, when, why, and have rollback.
+- Schema validation at write time: prevent typos that bring down production.
+- Failure mode: config service down and clients have no local cache - clients fail to start. Always cache last-known-good locally and bootstrap from cache.
 
 ## Why It Matters
 
@@ -34,9 +41,30 @@ The teamwork value is just as important. Clear boundaries, contracts, metrics, a
 
 ## Example
 
-Trace a replicated write or lock acquisition through leader changes, quorum decisions, retries, and network partitions. Then repeat the same flow under retry, overload, stale data, or partial dependency failure.
+<!-- example:hand-tailored -->
 
-The design is not complete until the team explains what stale data, duplicate work, failed dependencies, or overloaded components would look like to users. That is what separates a real architecture discussion from a vocabulary answer.
+A concrete bad-config rollout incident and the mitigation pattern.
+
+**Setup**: feature-flag service pushes a config change "max_concurrent_uploads = 0" by mistake instead of "200". 50K uploads in flight start failing immediately.
+
+**What happens without safeguards**:
+- All clients pull new config within 30 seconds.
+- Uploads start failing with rate-limit errors.
+- Support tickets flood in within 2 minutes.
+- Engineer rolls back via the same config service. Push takes another 30 seconds. Total impact: ~5 minutes.
+
+**With staged rollout**:
+- Config change is canaried at 1% for 10 minutes.
+- Synthetic checks notice elevated upload-failure metric within 1 minute.
+- Auto-rollback fires before the change reaches the other 99%.
+- Total impact: ~1% of users for 60 seconds.
+
+**With local cache and validation**:
+- Each client validates the new config against a schema (`max_concurrent_uploads >= 1`).
+- Clients reject the invalid config and continue with the last-known-good cached config.
+- Total impact: zero, because the bad config never takes effect.
+
+**Lessons**: every config change is a deploy. Use staged rollout, schema validation, and local cached fallback. Audit and version every change so rollback is one click. The senior signal is treating config infrastructure with the same rigor as code deploys.
 
 ## Common Mistakes
 

@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Storage:** Video storage separates source files, encoded segments, manifests, thumbnails, and delivery caches.
+<!-- deep-dive:hand-tailored -->
+
+- Tiered: raw uploads in object storage, transcoded variants on hotter tier, segments on CDN edge.
+- Adaptive bitrate (ABR): one source -> N renditions (240p, 480p, 720p, 1080p, 4K) at multiple bitrates. Manifest (HLS .m3u8 or DASH .mpd) lists segments.
+- Segment size: typically 2-10 seconds. Smaller = lower start latency but more requests; larger = fewer requests but longer rebuffer on switch.
+- Storage math: 1 hour of 4K video ~ 5-15 GB raw, ~1-3 GB transcoded; 5-10 renditions per video.
+- Live streaming: low-latency variants (LL-HLS, LL-DASH) target 2-5s end-to-end vs 20-30s for standard.
+- Origin shielding + multi-CDN: protect origin from CDN miss storms; multi-CDN for geographic and resilience reasons.
+- DRM and signed URLs: prevent stream scraping; balance security vs cacheability.
 
 ## Why It Matters
 

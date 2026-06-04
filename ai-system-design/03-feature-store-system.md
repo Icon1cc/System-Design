@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
-- **Feature Store:** A feature store keeps training and serving features consistent. It reduces skew between offline training and online inference.
+<!-- deep-dive:hand-tailored -->
+
+- Feature store: shared infrastructure for computing, storing, and serving ML features. Eliminates training-serving skew.
+- Two stores in one: offline (batch, for training, in data warehouse or file store), online (low-latency, for serving, in Redis or DynamoDB).
+- Training-serving skew: features computed differently at training time vs serving time. The feature store eliminates this by using the same computation.
+- Feature freshness: streaming features update in real-time (Flink, Spark Streaming); batch features update hourly/daily.
+- Point-in-time correctness: training data must use features as they existed at prediction time, not future values. Feature stores handle this with time-travel queries.
+- Common products: Feast, Tecton, Vertex AI Feature Store, Hopsworks.
 
 ## Why It Matters
 

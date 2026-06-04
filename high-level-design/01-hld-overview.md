@@ -14,7 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **High-Level Design:** This topic belongs to high-level design. Focus on communicating product architecture, data flow, scale, and tradeoffs clearly, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- HLD = the high-level architecture that satisfies requirements: components, data flows, APIs, storage, scaling strategy.
+- Scope it with a user workflow, not a technology inventory. Start from "user does X" and work backwards.
+- The five-part skeleton: requirements, capacity, API, data model, architecture diagram. Cover all five before diving into any one.
+- Source of truth first: name every store and which is canonical for each piece of state before adding caches, queues, or derived views.
+- HLD is a communication artifact: it needs to be explainable in five minutes, with the diagram and the tradeoffs visible.
 
 ## Why It Matters
 

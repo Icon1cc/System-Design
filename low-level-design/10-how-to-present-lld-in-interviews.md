@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Low-Level Design:** This topic belongs to low-level design. Focus on modeling classes, interfaces, state transitions, and collaboration boundaries, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Time budget: requirements + entities (3 min), class diagram (5 min), key sequence diagrams (5 min), extensibility + patterns (3 min), code skeleton (4 min). Roughly 20 minutes.
+- Start with entities and their relationships, not with classes. The nouns in the requirements become your entities.
+- Draw the class diagram incrementally: core entities first, then interfaces, then relationships.
+- Pick one workflow to sequence-diagram in detail. Narrate the message flow.
+- Mention one extensibility point and the pattern that enables it.
+- The senior signal: your design is driven by the problem constraints, not by showing off every pattern you know.
 
 ## Why It Matters
 

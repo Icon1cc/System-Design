@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Quorum:** A quorum requires enough replicas to agree before accepting reads or writes. It balances consistency, availability, and latency.
+<!-- deep-dive:hand-tailored -->
+
+- Quorum = subset of nodes whose agreement counts as the cluster's decision.
+- Read quorum R + write quorum W with N replicas: if R + W > N, every read sees at least one write replica; strong consistency.
+- Common settings: N=3, W=2, R=2 for strong; N=3, W=1, R=1 for AP-friendly with possible staleness.
+- Write quorum guarantees durability across at least W replicas; read quorum guarantees freshness via overlap.
+- Sloppy quorums (Dynamo): if exact replicas unavailable, write to any N alive; hinted handoff repairs later. Trades safety for availability.
+- Operational signal: quorum failures during network blips. If you see them often, your quorum size is too tight relative to your network reliability.
 
 ## Why It Matters
 

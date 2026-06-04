@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a web-search system:
+
+- **Active users**: 1B DAU; 5 queries/user/day average.
+- **Average QPS**: 1B x 5 / 86,400 = 58K QPS; peak (5x) = 290K QPS.
+- **Latency SLO**: < 200 ms p95 end-to-end for serving (parsing, retrieval, ranking, snippets).
+- **Index size**: hundreds of billions of pages; inverted index in the hundreds of PB; sharded across thousands of nodes.
+- **Per-query fanout**: ~100 shards probed, top-K from each merged; tail latency dominates because the slowest shard sets the response time.
+- **Crawl budget**: tens of billions of fetches/day; politeness windows per host; freshness target minutes for news, hours/days for static pages.
+- **Dominant pressure**: tail latency and index freshness.
+- **Design implication**: aggressive query caching for head queries, hedged requests across replicas to bound tail latency, document-sharded index with replicated fan-out, layered ranking (cheap retrieval + expensive rerank).
+
 ## API Design
 
 ```text
@@ -120,6 +133,16 @@ Track request rate, error rate, p50/p95/p99 latency, saturation, queue depth, re
 ## Bottlenecks
 
 The first bottleneck to watch is Index freshness, spam, and tail latency across shards. Other common bottlenecks include hot keys, slow external dependencies, database write contention, large fanout, cache misses, and expensive queries.
+
+## Domain-Specific Gotchas
+
+- **Hedged shard requests**: query fans out to ~100 shards. Tail latency dominates because the slowest shard sets the response time. Send a hedge to a replica after p95 deadline (~50ms); cancel the slower one once any responds. Trades 5% extra load for a much tighter tail.
+- **Crawl budget allocation**: tens of billions of pages, finite politeness windows per host. Budget allocated by importance signal (PageRank, freshness need, traffic) and refresh cadence (news minutes, popular daily, long-tail weekly).
+- **Spam filter placement**: spam scoring runs offline as a per-document feature, not at query time. Query-time scoring is fast features only (BM25, freshness, click feedback). Live spam pattern detection feeds back asynchronously.
+- **Index versioning**: new ranking model rollouts use shadow traffic and canary slices; old and new indexes serve simultaneously for hours during rollout. A bad model rollback must be one-step and serve from the previous index immediately.
+- **Personalization at the edge**: per-user signals applied as a thin reranker on top of globally ranked results, not deep in the retrieval path. Keeps the global index cacheable.
+
+<!-- gotchas:hand-tailored -->
 
 ## Tradeoffs
 

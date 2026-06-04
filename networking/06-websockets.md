@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Networking:** Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood.
-- **WebSockets:** WebSockets keep a long-lived bidirectional connection for realtime features such as chat, live dashboards, and collaborative editing.
+<!-- deep-dive:hand-tailored -->
+
+- WebSocket = bidirectional, persistent TCP connection upgraded from HTTP. After the upgrade, it speaks its own framing.
+- Use when: server-initiated messages are common (chat, presence, live feeds, collaborative editing). Avoid for request-response - HTTP/2 or HTTP/3 is simpler.
+- Connection scale is the design constraint: one connection per user per device times concurrent users equals the gateway fleet size. 100K-1M connections per node depending on memory and event loop.
+- Failure modes: idle timeouts in load balancers, NAT rebinding on mobile, half-open connections from network changes. Always add app-layer ping/pong.
+- Authentication: the upgrade carries cookies/headers; after upgrade, the connection is trusted for its lifetime. Re-auth on token expiry.
+- Alternatives: Server-Sent Events (SSE) for one-way push, long polling as a fallback, WebTransport (over QUIC) for newer stacks.
 
 ## Why It Matters
 

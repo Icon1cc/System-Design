@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Normalization:** Normalization reduces duplication and update anomalies. Denormalization can speed reads but makes consistency maintenance harder.
+<!-- deep-dive:hand-tailored -->
+
+- Normalization (1NF, 2NF, 3NF, BCNF): eliminate redundancy by decomposing tables. Pros: no update anomalies, smaller tables. Cons: more joins.
+- Denormalization: duplicate data on purpose to avoid joins on hot reads. Pros: fast reads. Cons: write amplification, consistency burden.
+- The OLTP rule of thumb: normalize to 3NF, denormalize selectively for known-hot read paths.
+- Materialized views and read-side projections are denormalization with a refresh strategy attached.
+- Document stores often start denormalized by design; the cost shows up when a field that "lived in one document" suddenly needs updating across millions of documents.
+- The senior question: which path is the hot read, and what is the cost of joining vs. duplicating for that path?
 
 ## Why It Matters
 

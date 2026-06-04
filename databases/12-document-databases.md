@@ -14,8 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
-- **Document:** Document databases store nested records that fit aggregate-style access. They work well when documents are read and written as units.
+<!-- deep-dive:hand-tailored -->
+
+- JSON-shaped records, schema-on-read, indexed by chosen fields. MongoDB, Couchbase, DynamoDB (in document mode).
+- Best fit: variable-shape data (events, content, configs), product catalogs with flexible attributes, denormalized aggregates.
+- Joins are expensive or unsupported; design for self-contained documents that match the read pattern.
+- Transactions: single-document is atomic by default; multi-document transactions exist (MongoDB 4+) but are slower than relational.
+- Schema discipline still matters: validate at write time, version documents, plan migrations. "Schemaless" becomes "schema in application code".
+- Failure mode: choosing a document store and then writing application-layer joins because relations crept back in.
 
 ## Why It Matters
 

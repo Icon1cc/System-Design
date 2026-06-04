@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Observability:** Observability answers why the system behaves a certain way. Logs, metrics, and traces should be designed with questions in mind.
-- **Logging:** Logs capture discrete events. They should be structured, searchable, and safe from sensitive data exposure.
+<!-- deep-dive:hand-tailored -->
+
+- Structured logs (JSON) >> string logs. Searchable, filterable, joinable.
+- Levels: DEBUG (dev), INFO (normal events), WARN (anomalies), ERROR (failures), FATAL (process death). Be sparing with INFO at scale.
+- Include: timestamp, service, environment, trace ID, span ID, user/request ID. Make logs joinable to traces.
+- Sampling: at scale, sample debug/info logs (e.g., 1%); always log errors. Tail-sampling can keep all logs for slow/error traces.
+- PII: never log secrets, tokens, full credit cards, or sensitive personal data. Redact at source, not in pipeline.
+- Pipeline: app -> agent (Fluentd, Vector) -> queue -> indexer (Elasticsearch, Loki, ClickHouse). Each stage adds cost.
+- Cost: logging is the most expensive observability pillar at scale; aggressive sampling and short retention for noisy logs.
 
 ## Why It Matters
 

@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Distributed Systems:** This topic belongs to distributed systems. Focus on coordinating independent machines despite partial failure, imperfect clocks, and network partitions, then connect the mechanism to latency, correctness, reliability, security, and cost.
+<!-- deep-dive:hand-tailored -->
+
+- Lead with the failure model: what is the network like, what nodes can fail, what guarantees does the user need?
+- Pick consistency level explicitly: linearizable for money/locks, causal for collaboration, eventual for feeds/analytics.
+- Show coordination minimization: where is local enough, where do you escalate to consensus or quorum?
+- Address partition behavior: which side serves, what is rejected, how does the system reconverge?
+- Show observability: how do you detect divergence, lag, leader churn, hot partitions?
+- Strong signal: you reach for the simplest distributed primitive (leader, lease, idempotency key) before the most complex (multi-leader, CRDTs, 2PC).
 
 ## Why It Matters
 

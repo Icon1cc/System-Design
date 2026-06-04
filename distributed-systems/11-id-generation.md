@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Id Generation:** ID generation must avoid collisions, preserve enough ordering when needed, and avoid creating hot partitions.
+<!-- deep-dive:hand-tailored -->
+
+- Auto-increment from a single DB: simple, ordered, but a single point of contention and failure.
+- UUIDv4 (random): collision-free at scale, but unsorted (bad for index locality), 16 bytes (large index).
+- UUIDv7 / ULID: time-ordered, collision-resistant, sortable, 16 bytes. Best general default in 2024.
+- Snowflake (Twitter): 64-bit (timestamp + machine ID + sequence). Sortable, compact, but requires machine-ID coordination.
+- Range allocation: each service grabs a range of IDs from a central allocator and uses them locally. Reduces contention; small risk of gaps on crash.
+- Tradeoffs: sortable matters for index locality and pagination; unique-per-region matters for active-active multi-region.
 
 ## Why It Matters
 

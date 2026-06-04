@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Networking:** Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood.
+<!-- deep-dive:hand-tailored -->
+
+- Forward proxy: client-side, hides client from server (corporate egress, content filter). Reverse proxy: server-side, hides server from client (CDN, load balancer, API gateway).
+- Reverse proxies do TLS termination, request routing, header rewriting, rate limiting, request body validation, and observability. Pushing this work down keeps backends simpler.
+- Layer 4 (TCP) vs Layer 7 (HTTP) proxies: L4 is faster but routes by IP/port only; L7 inspects headers/path/cookies and can do path-based routing, retries, header injection.
+- Common products: nginx, Envoy, HAProxy, AWS ALB/NLB, GCP Cloud Load Balancing, Cloudflare.
+- Failure modes: keep-alive mismatches between proxy and backend (504s), header size limits, request body buffering causing memory spikes, X-Forwarded-For trust boundaries.
+- The senior point: a reverse proxy is a place to add cross-cutting policy (auth, rate limit, retry, observability) without touching every service.
 
 ## Why It Matters
 

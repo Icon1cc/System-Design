@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
+<!-- deep-dive:hand-tailored -->
+
+- Start with the access pattern, not the technology. List the queries first, then pick the engine that serves them with the least operational pain.
+- Default: managed Postgres. It handles 90% of workloads up to surprisingly large scale.
+- Add a cache layer (Redis) before adding a second database; most "Postgres is slow" problems are missing indexes or missing caches.
+- Specialized stores when access patterns demand: search index for full-text, time-series for metrics, graph for traversal-heavy, vector store for similarity.
+- Multi-database is normal at scale: source-of-truth in relational, derived projections in cache/search/analytics.
+- Anti-pattern: switching to NoSQL because Postgres "won't scale" without first measuring where the bottleneck actually lives.
 
 ## Why It Matters
 

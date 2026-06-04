@@ -14,10 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Networking:** Networking is the substrate for every distributed design. A clean architecture still fails if timeouts, packet loss, DNS, or connection reuse are misunderstood.
-- **gRPC:** gRPC uses strongly typed contracts and HTTP/2 features, making it common for internal service-to-service APIs.
-- **Rest:** REST-style APIs expose resources and standard HTTP methods. They are easy to consume when resources and status codes are modeled clearly.
-- **GraphQL:** GraphQL lets clients request specific fields, reducing over-fetching, but it needs query cost controls and schema governance.
+<!-- deep-dive:hand-tailored -->
+
+- REST: resource-oriented, HTTP verbs, JSON usually. Cache-friendly, simple, debuggable. Over-fetching and under-fetching are the costs.
+- GraphQL: client-defined queries against a single endpoint, strong typing via schema. Solves over-fetch but caching is hard, N+1 lurks behind every resolver.
+- gRPC: typed contracts, binary framing, streaming. Best for service-to-service; awkward for browsers without gRPC-Web.
+- Decision rule: REST for public APIs and CRUD; GraphQL when client-driven aggregation matters and the team can run dataloader patterns; gRPC for internal service mesh.
+- Caching: REST wins (HTTP caching), GraphQL needs persisted queries + per-field cache, gRPC has none built-in.
+- Mixed reality: most large systems use all three - gRPC inside, REST at the edge, GraphQL for one product surface.
 
 ## Why It Matters
 

@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
-- **RAG:** RAG systems retrieve external context before generation. Quality depends on chunking, embeddings, retrieval, reranking, prompts, and evaluation.
+<!-- deep-dive:hand-tailored -->
+
+- RAG = Retrieval Augmented Generation: retrieve relevant context from a knowledge base, append to prompt, then generate.
+- Ingestion pipeline: extract -> chunk (256-512 tokens with overlap) -> embed -> index in vector store.
+- Retrieval: dense (vector similarity), sparse (BM25), hybrid (combine both with reciprocal rank fusion or learned reranker).
+- ACL enforcement: filter retrieved chunks by tenant/user permissions before generating. Missing ACL = data leakage.
+- Chunking strategy: chunk size and overlap trade precision for context richness. Sentence-boundary splitting > fixed-token splitting.
+- Hallucination mitigation: ground citations to retrieved chunks, score grounding (does the generation reference actual content?), post-generation verification.
+- Operational signals: retrieval recall@k, citation coverage, hallucination rate, index freshness lag, query latency breakdown.
 
 ## Why It Matters
 

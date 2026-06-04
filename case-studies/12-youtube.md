@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of YouTube:
+
+- **DAU**: 1B DAU; 5% concurrent at peak = 50M concurrent streams.
+- **Core action rate**: 1 upload per 1,000 users + 5 watches per user per day.
+- **Average QPS**: uploads 1B / 1000 / 86,400 = 12/s; watch starts = 1B x 5 / 86,400 = 58K/s.
+- **Peak QPS** (5x): uploads ~60/s, watch starts ~290K/s.
+- **Storage growth**: 1M uploads/day x 5 GB raw = 5 PB/day raw + 5 transcoded variants x 1 GB each = 10 PB/day stored; long retention pushes catalog into the hundreds of PB.
+- **Bandwidth at peak**: 50M concurrent x 3 Mbps avg = 150 Tbps egress; CDN handles > 99% so origin egress = ~1 Tbps.
+- **Dominant pressure**: egress at the edge and transcode queue depth at ingest.
+- **Design implication**: CDN-first with regional pre-positioning, separate upload and transcode pipelines with backpressure, manifest versioning for safe encode rollouts, watch-event stream sized for ranking rather than billing accuracy.
+
 ## API Design
 
 ```text
@@ -123,6 +136,16 @@ Track request rate, error rate, p50/p95/p99 latency, saturation, queue depth, re
 ## Bottlenecks
 
 The first bottleneck to watch is Transcoding delay, CDN misses, and watch-event volume. Other common bottlenecks include hot keys, slow external dependencies, database write contention, large fanout, cache misses, and expensive queries.
+
+## Domain-Specific Gotchas
+
+- **Transcode queue backpressure**: transcoders fall behind during viral upload spikes. Accept upload immediately and persist raw bytes to object storage; queue transcode work with priority lanes (paid creators first). If queue lag exceeds N hours, return 202 with a longer ETA rather than failing the upload.
+- **Manifest atomic activation**: a video is playable only when all required renditions plus thumbnails plus captions are ready. Manifest update is atomic so clients never see a half-baked video; partial readiness is hidden behind a `processing` status.
+- **Billing vs ranking event accuracy**: watched-time used for creator payouts must be exact (sample == 100%, idempotent ingest, audited). Ranking-only signals (impressions, hovers) can be sampled at 10% and lossy.
+- **Regional content blocking**: a video may be blocked in a country due to copyright or law. Manifest serve must check region at request time; do not cache the manifest globally with personalized region rules.
+- **Live vs VOD divergence**: live streams have a separate code path with low-latency segments (LL-HLS), shorter segment duration, and origin-shielded packaging. Treat live as its own subsystem.
+
+<!-- gotchas:hand-tailored -->
 
 ## Tradeoffs
 

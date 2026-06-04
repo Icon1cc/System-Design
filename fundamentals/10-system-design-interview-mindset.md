@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
+<!-- deep-dive:hand-tailored -->
+
+- Treat the interview as a collaborative design review. Ask before assuming, name tradeoffs out loud, and revise as constraints land.
+- Start narrow: one workflow, one data shape, one source of truth. Add caches, queues, replicas, and regions only when justified by a named pressure.
+- Drive every decision from the user-visible promise: latency budget, durability target, consistency requirement, failure visibility.
+- Reserve time for the back half: bottlenecks, failure modes, observability, security, scaling beyond the initial scope.
+- Strong signal: you change your design when given new information. Weak signal: you defend the first sketch under all questions.
+- Watch for the "vocabulary trap" - listing technologies (Kafka, Redis, Cassandra) without saying which workflow each owns or fails.
 
 ## Why It Matters
 

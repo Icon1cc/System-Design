@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a RAG knowledge assistant:
+
+- **Active users**: 10M tenants' end users; 20 queries/user/day average.
+- **Average QPS**: 10M x 20 / 86,400 = ~2.3K queries/s; peak (5x) ~12K queries/s.
+- **Per-query work**: 1 embedding (50 ms) + vector retrieval (50 ms) + reranker (50 ms) + LLM generation (1-3 s) = ~3 s p95 end-to-end.
+- **Vector index**: 100M chunks x 1 KB embedding (768-dim float32 quantized) = ~100 GB hot; multi-tenant filtered by tenant_id.
+- **Document corpus**: 10 PB raw enterprise docs; chunked and embedded incrementally on change events.
+- **LLM token cost**: ~2K input + 500 output tokens/query x 12K QPS = ~30M tokens/s peak; dominant cost driver.
+- **Dominant pressure**: LLM generation latency and token cost; ACL filtering correctness on retrieval.
+- **Design implication**: tenant-isolated vector indexes with metadata-filtered search, retrieval cache for repeated queries with ACL keys, streaming token output to reduce perceived latency, hallucination guard via citation grounding, async ingestion pipeline with versioned embeddings.
+
 ## API Design
 
 ```text
@@ -123,6 +136,17 @@ Track request rate, error rate, p50/p95/p99 latency, saturation, queue depth, re
 ## Bottlenecks
 
 The first bottleneck to watch is Permission filtering, hallucination risk, and stale embeddings. Other common bottlenecks include hot keys, slow external dependencies, database write contention, large fanout, cache misses, and expensive queries.
+
+## Domain-Specific Gotchas
+
+- **ACL filter between retrieval and rerank**: critical security boundary. Vector retrieval returns top-K candidates ignoring ACL. Filter by tenant ID and document ACL BEFORE rerank, not after generation. Skipping this leaks documents the user has no access to. Log denials for audit.
+- **Citation grounding validation**: the LLM is told to cite sources. After generation, programmatically verify each citation refers to a chunk actually in the retrieval set. If a citation is invented, regenerate or return "unable to answer." Hallucinated citations are the most damaging failure mode.
+- **Embedding-version invalidation**: when the embedding model upgrades, old embeddings are incompatible. Re-embed all chunks in background; serve from old index until new index reaches parity coverage; switch atomically. Mixing versions silently degrades recall.
+- **Chunk size tradeoff**: small chunks (256 tokens) give precise retrieval but fragment context; large chunks (1024 tokens) give richer context but lower retrieval precision and waste LLM context tokens. Default 512 with 64-token overlap; tune per corpus.
+- **Multi-tenant index isolation**: shared vector index with tenant-id filter is cheap but a bug leaks data. Per-tenant index is safer but expensive. Hybrid: per-tenant for high-sensitivity, shared with strict filter for low-sensitivity. Decide per tenant tier.
+- **Token cost ceiling per query**: cap input tokens (retrieved context) and output tokens (generated answer). A 100K-token retrieved context blows budget for a single query. Truncate or summarize retrieved chunks before generation.
+
+<!-- gotchas:hand-tailored -->
 
 ## Tradeoffs
 

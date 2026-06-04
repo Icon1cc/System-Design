@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Consensus:** Consensus lets nodes agree on a value despite failures. It is powerful but adds latency and operational complexity.
+<!-- deep-dive:hand-tailored -->
+
+- Consensus protocols (Raft, Paxos, Multi-Paxos, Zab) get a group of nodes to agree on a value despite failures.
+- Raft: leader-based, three phases (election, log replication, safety). N=5 cluster tolerates 2 failures via majority quorum.
+- Paxos: roles are proposer, acceptor, learner; two-phase prepare and accept. Multi-Paxos amortizes leader-election cost across many decisions.
+- Quorum math: writes need a majority `(N/2)+1` to commit; reads need a majority to be linearizable.
+- Use for: leader election, distributed locks, cluster membership, strongly consistent metadata. Avoid for high-throughput data plane.
+- Operational signals: leader churn rate, commit latency, replication lag, log size, election timeouts.
+- Off-the-shelf: etcd, ZooKeeper, Consul (Raft); Spanner, CockroachDB (consensus per range).
 
 ## Why It Matters
 

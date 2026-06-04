@@ -14,7 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Security:** Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
+<!-- deep-dive:hand-tailored -->
+
+- Auth: every endpoint authenticated. Specify the mechanism (JWT, mTLS, API key) and the trust boundary.
+- Authz: which resources are scoped per user/tenant. Name the enforcement layer.
+- Data at rest: encryption key hierarchy, HSM or KMS.
+- Data in transit: TLS everywhere, mTLS for service-to-service.
+- Secrets: injection method (env var, secret store), rotation policy.
+- Audit logs: who did what when, for every sensitive operation.
+- The senior signal: you connect security controls to the specific threat they mitigate.
 
 ## Why It Matters
 

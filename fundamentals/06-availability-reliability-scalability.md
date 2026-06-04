@@ -14,8 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Availability:** Availability is the fraction of time a system can serve useful responses. It depends on redundancy, failover, dependency health, and graceful degradation.
-- **Reliability:** Reliability is user trust over time. It includes design, operations, incident response, and learning from failures.
+<!-- deep-dive:hand-tailored -->
+
+- Availability = uptime fraction (99.9% = ~8.7h/year down). Reliability = correctness of completed work. Scalability = headroom to add load without redesign.
+- The three are not interchangeable. A system can be available but unreliable (returns wrong answers), or reliable but unscalable (correct but throttled).
+- Availability of a serial chain multiplies: 99.9% x 99.9% x 99.9% = 99.7%. Add redundancy at every dependency to recover the digits.
+- SLOs make these abstract goals concrete: "99.9% of feed reads succeed within 200ms over 28 days." Without an SLO, "highly available" is a vibe.
+- Common mistake: chasing five nines when the user-perceived dependency (their phone, their wifi) is at three nines. Match the SLO to the weakest visible link.
 
 ## Why It Matters
 

@@ -54,6 +54,18 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of a distributed rate limiter:
+
+- **Throughput**: 1B API requests/day across all tenants = 11.6K QPS average; 60K QPS at peak.
+- **Tenants and keys**: 100K tenants x 10 limit dimensions per tenant = 1M counter keys hot.
+- **Counter ops**: each request triggers 1-2 counter reads + 1 increment; ~120K op/s peak.
+- **Memory**: 1M keys x 100 bytes (window state + metadata) = 100 MB hot working set per region; cluster of 3 nodes for replication.
+- **Latency budget**: must add < 5 ms p99 to every request, so the limiter sits in-process or behind a sub-ms RPC to a co-located service.
+- **Dominant pressure**: counter read-modify-write contention on the hottest tenants.
+- **Design implication**: shard counters by tenant_id, use atomic increments (Redis `INCRBY` with TTL or token-bucket script), and degrade open if the limiter is unreachable rather than failing the API.
+
 ## API Design
 
 ```text

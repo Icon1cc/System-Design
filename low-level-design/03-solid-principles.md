@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Solid:** SOLID principles help keep code extensible and testable, but they should serve clarity rather than create ceremony.
+<!-- deep-dive:hand-tailored -->
+
+- S: Single Responsibility. One class, one reason to change. Violation: a "God class" that knows everything.
+- O: Open/Closed. Open for extension, closed for modification. Add behavior via new classes, not by changing existing ones.
+- L: Liskov Substitution. Subclass can replace superclass without breaking behavior. Violation: overriding a method to throw "not implemented".
+- I: Interface Segregation. Many small interfaces over one large one. Clients depend only on what they use.
+- D: Dependency Inversion. High-level modules depend on abstractions; low-level modules implement them. Enables injection and testing.
+- Applied together: code that is testable (DI), extensible (O/C), decomposed (SR), and polymorphic (L/I). Not a checklist; a design intuition.
 
 ## Why It Matters
 

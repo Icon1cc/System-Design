@@ -14,7 +14,13 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Database:** A database is the source of truth for durable state. Choose it from access patterns, consistency needs, transaction boundaries, and operational maturity.
+<!-- deep-dive:hand-tailored -->
+
+- A database is the source of truth for durable state. Everything else (cache, search index, queue) is derived and rebuildable from it.
+- Choice criteria: access pattern, consistency need, transaction boundary, write/read ratio, schema flexibility, operational maturity of your team.
+- Five families: relational (Postgres, MySQL), key-value (Redis, DynamoDB), document (MongoDB), wide-column (Cassandra, ScyllaDB), graph (Neo4j). Each fits different shapes.
+- ACID vs BASE: ACID for correctness-critical (payments, inventory), BASE for high-throughput eventual workloads (feeds, analytics).
+- Operational concerns are first-class: backup, point-in-time recovery, replication, failover, schema migration, query performance over time.
 
 ## Why It Matters
 

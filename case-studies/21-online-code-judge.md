@@ -54,6 +54,19 @@ Use numbers to shape the design:
 
 Use estimates to decide the dominant pressure: reads, writes, fanout, storage growth, bandwidth, model or worker latency, or external quota. If a number does not change caches, partitions, queue depth, replicas, retention, or regional placement, state it quickly and move on.
 
+## Capacity Math
+
+Concrete numbers for the dominant pressures of an online code judge:
+
+- **DAU**: 1M during a contest, 100K otherwise; 50 contestants concurrent on a problem at the spike.
+- **Core action rate**: 10 submissions per user per day; contest spikes to 50/user/hour.
+- **Average QPS**: 1M x 10 / 86,400 = 115 submissions/s; contest peak ~5K/s.
+- **Sandbox compute**: each submission runs against ~50 test cases at ~100 ms each = ~5 s wall clock; fan-out of 50 short jobs.
+- **Storage**: source code ~10 KB + per-test outputs ~100 KB = ~110 KB/submission; 1M submissions/day = ~110 GB/day.
+- **Isolation**: untrusted code requires hardware or container-level sandboxing with strict CPU/memory/network limits.
+- **Dominant pressure**: bursty CPU sandbox capacity during contests and sandbox-startup latency.
+- **Design implication**: pre-warmed sandbox pool sized for contest peak, durable submission queue with priority lanes, per-submission deterministic seeding, signed test data with versioning for reproducibility.
+
 ## API Design
 
 ```text

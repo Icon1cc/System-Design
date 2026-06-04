@@ -14,7 +14,14 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **Internet:** The internet path includes DNS lookup, connection setup, encryption, request routing, server processing, and response transfer. Each hop adds latency and each dependency can fail.
+<!-- deep-dive:hand-tailored -->
+
+- Every user request crosses DNS resolution, TCP/QUIC handshake, TLS, an L7 proxy, and a service mesh before reaching application code. Each adds latency and a failure mode.
+- DNS TTL controls failover speed. Short TTL = faster failover but more lookups. Anycast spreads DNS load across many resolvers.
+- TCP three-way handshake costs 1 RTT minimum; TLS adds another 1-2 RTT (0-RTT with QUIC after first connect).
+- HTTPS-everywhere is non-negotiable; insecure transport is a design defect, not an optimization knob.
+- The closest path to the user is usually a CDN edge POP, not your origin. Treat origin reachability as the last resort.
+- Failure-mode questions to expect: what if DNS is wrong, what if BGP withdraws a prefix, what if the TLS cert expires.
 
 ## Why It Matters
 

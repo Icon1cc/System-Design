@@ -14,8 +14,15 @@ In a design review, do not stop at the definition. State where this mechanism si
 
 ## Topic-Specific Deep Dive
 
-- **System Design:** System design maps product goals to technical choices. The output is not only a diagram; it is a set of decisions about data ownership, communication, scale, reliability, and operations.
-- **Evaluation:** Evaluation turns subjective model behavior into measurable quality, safety, and regression signals.
+<!-- deep-dive:hand-tailored -->
+
+- LLM evaluation is harder than traditional software testing: no oracle, non-deterministic output, subjective quality.
+- Evaluation types: automated metrics (BLEU, ROUGE, BERTScore - weak for generation quality), LLM-as-judge (GPT-4 scores responses - scalable, biased toward verbose), human eval (gold standard, expensive).
+- Dimensions: correctness, groundedness (hallucination rate), safety, helpfulness, latency, cost.
+- Regression detection: compare new model version to baseline on a holdout set. Alert if any dimension degrades > threshold.
+- Red-teaming: adversarial prompts to test safety boundaries, prompt injection resistance, and edge-case behavior.
+- Eval datasets: curated, versioned, representative of production distribution. Update as production distribution shifts.
+- Operational signals: eval pass rate per dimension, regression count per release, human eval agreement rate, red-team failure rate.
 
 ## Why It Matters
 
