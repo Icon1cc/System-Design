@@ -2,14 +2,9 @@
 
 ## Intuition
 
-A transaction is a promise that a group of database changes behaves like one safe operation. If you transfer money, reserve the last hotel room, or confirm a payment, the system should not complete only half of the work.
+Transactions and ACID is useful when you need to make a concrete design decision about durable state, access patterns, and correctness guarantees. Start with the user workflow, then ask what state, dependency, constraint, or failure mode this topic changes.
 
-ACID is the set of properties that makes that promise useful:
-
-- **Atomicity:** all changes happen, or none of them happen.
-- **Consistency:** business rules and constraints remain true.
-- **Isolation:** concurrent transactions do not observe unsafe intermediate states.
-- **Durability:** committed changes survive crashes.
+When studying it, trace an order workflow with users, inventory, payments, and audit events. Name the owner, source of truth, freshness tolerance, scaling limit, and operational signal.
 
 ## Explanation
 
@@ -25,14 +20,13 @@ Transactions also shape scale. Stronger transactional guarantees usually increas
 
 ## How It Works Step by Step
 
-1. The application starts a transaction.
-2. The database gives the transaction a view of data according to the isolation level.
-3. The application reads the current state needed for a decision.
-4. The application writes all related changes inside the transaction.
-5. Constraints and invariants are checked.
-6. The database commits the transaction atomically or rolls it back.
-7. The write-ahead log or equivalent recovery mechanism ensures committed data can be recovered after a crash.
-8. Replication may copy the committed change to other nodes, synchronously or asynchronously.
+1. Start with an order workflow with users, inventory, payments, and audit events.
+2. Identify where Transactions and ACID changes the design.
+3. Name the source of truth, derived state, and external dependencies.
+4. Walk the normal path, then the retry, stale-data, overload, and partial-failure paths.
+5. Choose the consistency, latency, durability, delivery, or safety guarantee that the user workflow needs.
+6. Define the metric, alert, trace, or audit event that proves the design is working.
+7. State the tradeoff and the condition that would make you revisit it.
 
 ## Example
 
@@ -50,13 +44,13 @@ A transaction lets the system commit those related changes together. If the paym
 
 ## Interview Angle
 
-Interviewers expect you to know where transactions are required and where they are too expensive. Good examples include inventory reservation, money movement, idempotency records, account updates, and seat booking.
+Interviewers use Transactions and ACID to test whether you can move from requirement to mechanism to tradeoff. A strong answer should include where it fits in the architecture, which user promise it protects, which cost or risk it adds, and which signal would prove the choice is wrong.
 
-A strong answer says: "This invariant must hold, so I would protect it with a transaction or a constraint. I would keep the transaction short and move slow external work into a saga or background workflow."
+Use this answer shape: requirement, design choice, tradeoff, failure mode, and validation signal.
 
 ## Mini Exercise
 
-Design the transaction boundary for buying the last ticket to a concert. Write which rows are read, which rows are written, which invariant must hold, and what happens if two users click buy at the same time.
+Apply Transactions and ACID to an order workflow with users, inventory, payments, and audit events. Write the user workflow, source of truth, relevant API or state transition, failure path, tradeoff, and first metric you would alert on.
 
 ## Mermaid Diagram
 
@@ -74,6 +68,13 @@ sequenceDiagram
         DB-->>App: ROLLBACK
     end
 ```
+
+## Applied Review Checklist
+
+- Can you state the source of truth and the required indexes?
+- Can you explain transaction and consistency needs from user impact?
+- Can you separate primary data from derived indexes or caches?
+- Can you describe backup, rebuild, or migration behavior?
 
 ## Quick Check
 

@@ -2,49 +2,59 @@
 
 ## Overview
 
-Requirements, estimation, APIs, data modeling, components, scaling, failure, observability, security, cost, and presentation.
+Requirements, capacity estimation, API contracts, data modeling, component design, scaling, failure handling, observability, security, cost, and interview presentation.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+HLD is where separate topics become a coherent architecture. Strong HLD answers show requirements, estimates, APIs, data, components, operations, and tradeoffs in one story.
+
+## Who Should Read This Section
+
+Use this section when practicing end-to-end interview answers or production architecture reviews.
+
+## What to Know Before Starting
+
+Complete fundamentals, networking, API design, databases, caching, scalability, reliability, and observability first.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Use the HLD flow for every case study: requirements, estimates, APIs, data, architecture, deep dive, tradeoffs.
+2. Practice drawing read, write, async, and failure paths.
+3. Close each design with the first bottleneck and one accepted tradeoff.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Drive the interview with structure and explicit assumptions.
+- Use capacity estimates only when they affect the design.
+- Explain scaling, failure, security, observability, and cost.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Every HLD answer should tie components to requirements and estimates.
-- State read path, write path, async path, source of truth, derived stores, and first bottleneck.
-- Include failure, security, observability, cost, and tradeoff before the final summary.
+- Every component maps to a requirement.
+- The source of truth and derived stores are named.
+- The answer includes a deep dive and tradeoff summary.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Redo one case study using the HLD template and record a five-minute architecture explanation.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Requirements]
+    N2[Estimates]
+    N3[APIs]
+    N4[Data]
+    N5[Architecture]
+    N6[Tradeoffs]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -64,22 +74,34 @@ flowchart LR
 
 ## Files
 
-- [HLD Overview](01-hld-overview.md)
-- [Requirements Functional Non Functional](02-requirements-functional-non-functional.md)
-- [Capacity Estimation](03-capacity-estimation.md)
-- [API Contracts](04-api-contracts.md)
-- [Data Modeling](05-data-modeling.md)
-- [Component Design](06-component-design.md)
-- [Scaling Strategy](07-scaling-strategy.md)
-- [Failure Handling](08-failure-handling.md)
-- [Observability Plan](09-observability-plan.md)
-- [Security Plan](10-security-plan.md)
-- [Cost Tradeoffs](11-cost-tradeoffs.md)
-- [How to Present HLD in Interviews](12-how-to-present-hld-in-interviews.md)
+| File | Purpose |
+|---|---|
+| [HLD Overview](01-hld-overview.md) | Foundational concept note |
+| [Requirements Functional Non Functional](02-requirements-functional-non-functional.md) | Concept note |
+| [Capacity Estimation](03-capacity-estimation.md) | Concept note |
+| [API Contracts](04-api-contracts.md) | Concept note |
+| [Data Modeling](05-data-modeling.md) | Concept note |
+| [Component Design](06-component-design.md) | Concept note |
+| [Scaling Strategy](07-scaling-strategy.md) | Concept note |
+| [Failure Handling](08-failure-handling.md) | Concept note |
+| [Observability Plan](09-observability-plan.md) | Concept note |
+| [Security Plan](10-security-plan.md) | Concept note |
+| [Cost Tradeoffs](11-cost-tradeoffs.md) | Concept note |
+| [How to Present HLD in Interviews](12-how-to-present-hld-in-interviews.md) | Concept note |
+
+## What You Should Know After Finishing
+
+- Present complete system designs under time pressure.
+- Link architecture choices to product requirements.
+- Handle follow-up questions with clear tradeoffs.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [HLD Overview](01-hld-overview.md).
 
 ---
 ## Navigation

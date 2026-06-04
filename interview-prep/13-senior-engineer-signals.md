@@ -102,7 +102,6 @@ This file turns system design knowledge into interview behavior. Use it to pract
 
 **Common traps:** Ignoring data residency and replica lag.
 
-
 ## Answer Calibration Rubric
 
 | Signal | Calibration |

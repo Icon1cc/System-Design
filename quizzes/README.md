@@ -2,49 +2,59 @@
 
 ## Overview
 
-Topic quizzes with answer explanations for checking recall and tradeoff reasoning.
+Topic quizzes for fundamentals, networking, APIs, databases, caching, scalability, distributed systems, messaging, storage, reliability, observability, security, performance, cloud, HLD, LLD, case studies, AI system design, interview strategy, and final review.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Quizzes reveal gaps before those gaps appear in case studies or interviews. They are best used for active recall and scenario reasoning.
+
+## Who Should Read This Section
+
+Use this section after finishing a folder or before revisiting weak topics.
+
+## What to Know Before Starting
+
+Read the matching topic files first.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Answer without looking at notes.
+2. Explain why each correct answer is correct and why tempting alternatives fail.
+3. Turn missed questions into mini case-study prompts.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Use quiz misses to find weak assumptions.
+- Practice concise explanations.
+- Connect definitions to tradeoffs and failure modes.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Every quiz answer should be explainable as a production scenario.
-- Review correct answers too, because the explanation is where design judgment improves.
-- Convert missed questions into a case-study follow-up or mock-interview drill.
+- You can explain the answer, not only select it.
+- Missed questions lead to a concrete reread or exercise.
+- Repeated misses become mock interview drills.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Take one quiz cold, then write a two-sentence explanation for every missed answer.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Recall]
+    N2[Explain]
+    N3[Miss]
+    N4[Reread]
+    N5[Practice]
+    N6[Retest]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -72,30 +82,42 @@ flowchart LR
 
 ## Files
 
-- [Fundamentals Quiz](01-fundamentals-quiz.md)
-- [Networking Quiz](02-networking-quiz.md)
-- [API Design Quiz](03-api-design-quiz.md)
-- [Databases Quiz](04-databases-quiz.md)
-- [Caching Quiz](05-caching-quiz.md)
-- [Scalability Quiz](06-scalability-quiz.md)
-- [Distributed Systems Quiz](07-distributed-systems-quiz.md)
-- [Messaging Streaming Quiz](08-messaging-streaming-quiz.md)
-- [Storage Systems Quiz](09-storage-systems-quiz.md)
-- [Reliability Quiz](10-reliability-quiz.md)
-- [Observability Quiz](11-observability-quiz.md)
-- [Security Quiz](12-security-quiz.md)
-- [Performance Quiz](13-performance-quiz.md)
-- [Cloud Infrastructure Quiz](14-cloud-infrastructure-quiz.md)
-- [HLD Quiz](15-hld-quiz.md)
-- [LLD Quiz](16-lld-quiz.md)
-- [Case Study Quiz](17-case-study-quiz.md)
-- [AI System Design Quiz](18-ai-system-design-quiz.md)
-- [Interview Strategy Quiz](19-interview-strategy-quiz.md)
-- [Final Review Quiz](20-final-review-quiz.md)
+| File | Purpose |
+|---|---|
+| [Fundamentals Quiz](01-fundamentals-quiz.md) | Active recall quiz |
+| [Networking Quiz](02-networking-quiz.md) | Active recall quiz |
+| [API Design Quiz](03-api-design-quiz.md) | Active recall quiz |
+| [Databases Quiz](04-databases-quiz.md) | Active recall quiz |
+| [Caching Quiz](05-caching-quiz.md) | Active recall quiz |
+| [Scalability Quiz](06-scalability-quiz.md) | Active recall quiz |
+| [Distributed Systems Quiz](07-distributed-systems-quiz.md) | Active recall quiz |
+| [Messaging Streaming Quiz](08-messaging-streaming-quiz.md) | Active recall quiz |
+| [Storage Systems Quiz](09-storage-systems-quiz.md) | Active recall quiz |
+| [Reliability Quiz](10-reliability-quiz.md) | Active recall quiz |
+| [Observability Quiz](11-observability-quiz.md) | Active recall quiz |
+| [Security Quiz](12-security-quiz.md) | Active recall quiz |
+| [Performance Quiz](13-performance-quiz.md) | Active recall quiz |
+| [Cloud Infrastructure Quiz](14-cloud-infrastructure-quiz.md) | Active recall quiz |
+| [HLD Quiz](15-hld-quiz.md) | Active recall quiz |
+| [LLD Quiz](16-lld-quiz.md) | Active recall quiz |
+| [Case Study Quiz](17-case-study-quiz.md) | Active recall quiz |
+| [AI System Design Quiz](18-ai-system-design-quiz.md) | Active recall quiz |
+| [Interview Strategy Quiz](19-interview-strategy-quiz.md) | Active recall quiz |
+| [Final Review Quiz](20-final-review-quiz.md) | Active recall quiz |
+
+## What You Should Know After Finishing
+
+- Improve recall and reasoning.
+- Find weak topics quickly.
+- Prepare for follow-up questions.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [Fundamentals Quiz](01-fundamentals-quiz.md).
 
 ---
 ## Navigation

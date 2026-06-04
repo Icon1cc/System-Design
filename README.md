@@ -10,10 +10,23 @@ Use it as a study path, a review reference, and a place to practice explaining t
 
 This repository is for learners who want to build system design fundamentals, engineers preparing for technical interviews, and experienced developers who want a concise architecture reference. It assumes basic programming experience, but it explains system design concepts from the ground up.
 
+## How to Use This Repository
+
+Use the repository as an active study workspace rather than a folder of notes.
+
+| Goal | Best starting point | How to practice |
+|---|---|---|
+| Learn from scratch | [Fundamentals](fundamentals/README.md) | Read in order, draw each request path, and complete the mini exercises. |
+| Build depth | [Distributed Systems](distributed-systems/README.md) | Connect each mechanism to consistency, failure, observability, and cost. |
+| Prepare for interviews | [Interview Guide](INTERVIEW_GUIDE.md) | Use templates, timed mocks, and case-study rewrites. |
+| Review quickly | [Cheatsheets](cheatsheets/README.md) | Convert each rule into one interview-ready sentence. |
+| Navigate everything | [Repository Index](REPO_INDEX.md) | Use the generated index to jump by folder. |
+
 ## Table of Contents
 
 - [Purpose](#purpose)
 - [Who This Is For](#who-this-is-for)
+- [How to Use This Repository](#how-to-use-this-repository)
 - [Start Here](#start-here)
 - [Beginner Path](#beginner-path)
 - [Deep Study Path](#deep-study-path)
@@ -21,10 +34,11 @@ This repository is for learners who want to build system design fundamentals, en
 - [Case Study Path](#case-study-path)
 - [Mock Interview Path](#mock-interview-path)
 - [Mermaid Roadmap](#mermaid-roadmap)
-- [Repository Quality Standard](#repository-quality-standard)
-- [Folder Explanations](#folder-explanations)
+- [Folder Navigation](#folder-navigation)
+- [Recommended Reading Order](#recommended-reading-order)
 - [Root Reference Files](#root-reference-files)
 - [Progress Checklist](#progress-checklist)
+- [Quality Promise](#quality-promise)
 - [Repository Checks](#repository-checks)
 
 ## Start Here
@@ -125,20 +139,7 @@ flowchart LR
     Cases --> Mocks[Mock Interviews]
 ```
 
-## Repository Quality Standard
-
-Use every file as a design review, not as passive reading. A strong pass through a topic should answer these questions:
-
-- What user workflow or invariant does this concept protect?
-- What is the source of truth, and what data is derived or cacheable?
-- What changes at 10x traffic, 10x data, or a regional failure?
-- What can be stale, duplicated, delayed, denied, or safely degraded?
-- What metric, alert, trace, or audit event proves the design is healthy?
-- What tradeoff was accepted, and what signal would make you revisit it?
-
-For case studies and mocks, do not stop at a diagram. Cover requirements, estimates, APIs, data model, architecture, caching, scaling, reliability, observability, security, bottlenecks, tradeoffs, and follow-up questions.
-
-## Folder Explanations
+## Folder Navigation
 
 | Folder | What It Covers | Best Use |
 | --- | --- | --- |
@@ -169,6 +170,31 @@ For case studies and mocks, do not stop at a diagram. Cover requirements, estima
 | [diagrams](diagrams/README.md) | Diagram guidance and examples | Improve visual explanations |
 | [tools](tools/README.md) | Repository maintenance scripts | Validate links, index, and quality |
 
+## Recommended Reading Order
+
+Use this order when you want the cleanest learning path:
+
+1. [Fundamentals](fundamentals/README.md)
+2. [Networking](networking/README.md)
+3. [API Design](api-design/README.md)
+4. [Databases](databases/README.md)
+5. [Caching](caching/README.md)
+6. [Scalability](scalability/README.md)
+7. [Distributed Systems](distributed-systems/README.md)
+8. [Messaging and Streaming](messaging-streaming/README.md)
+9. [Storage Systems](storage-systems/README.md)
+10. [Architecture Patterns](architecture-patterns/README.md)
+11. [Reliability](reliability/README.md)
+12. [Observability](observability/README.md)
+13. [Security](security/README.md)
+14. [Performance](performance/README.md)
+15. [Cloud Infrastructure](cloud-infrastructure/README.md)
+16. [High-Level Design](high-level-design/README.md)
+17. [Low-Level Design](low-level-design/README.md)
+18. [AI System Design](ai-system-design/README.md)
+19. [Case Studies](case-studies/README.md)
+20. [Mock Interviews](mocks/README.md)
+
 ## Root Reference Files
 
 - [Roadmap](ROADMAP.md)
@@ -193,11 +219,25 @@ For case studies and mocks, do not stop at a diagram. Cover requirements, estima
 - [ ] For each completed case, write the first bottleneck, accepted tradeoff, and alert that would catch user pain.
 - [ ] Redo weak quizzes as scenarios, not only as multiple-choice recall.
 
+## Quality Promise
+
+Every important learning file should help with both understanding and interview performance. A strong pass through a topic should answer these questions:
+
+- What user workflow or invariant does this concept protect?
+- What is the source of truth, and what data is derived or cacheable?
+- What changes at 10x traffic, 10x data, or a regional failure?
+- What can be stale, duplicated, delayed, denied, or safely degraded?
+- What metric, alert, trace, or audit event proves the design is healthy?
+- What tradeoff was accepted, and what signal would make you revisit it?
+
+For case studies and mocks, do not stop at a diagram. Cover requirements, estimates, APIs, data model, architecture, caching, scaling, reliability, observability, security, bottlenecks, tradeoffs, and follow-up questions.
+
 ## Repository Checks
 
 Run these commands after changing content:
 
 ```bash
+python tools/fix_markdown_formatting.py
 python tools/generate_repo_index.py
 python tools/check_links.py
 python tools/check_markdown_quality.py

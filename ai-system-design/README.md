@@ -2,49 +2,59 @@
 
 ## Overview
 
-Inference, feature stores, training platforms, RAG, vector search, chatbot systems, agents, evaluation, and AI observability.
+AI system overview, ML inference, feature stores, training platforms, RAG, vector search, LLM chatbots, agents, evaluation platforms, and AI observability.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+AI-backed systems add model quality, data freshness, safety, latency, cost, and evaluation concerns to normal distributed systems design.
+
+## Who Should Read This Section
+
+Use this section when designing ML inference, RAG, vector search, LLM chatbots, agents, or production AI platforms.
+
+## What to Know Before Starting
+
+Know HLD basics, databases, caching, messaging, observability, and security. Basic ML vocabulary helps.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Separate source data, derived features, model outputs, and audit logs.
+2. Trace online inference and offline data pipelines separately.
+3. Define evaluation, safety, cost, and latency targets before selecting models.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Explain retrieval, inference, evaluation, observability, and safety.
+- Discuss latency, cost, quality, drift, and privacy tradeoffs.
+- Treat model output and tool calls as untrusted until validated.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Every AI design should separate data ingestion, model or retrieval serving, safety checks, evaluation, and observability.
-- State quality metrics, latency and cost budget, data freshness, permissions, and rollback behavior.
-- Treat model output as untrusted until validated by grounding, policy, or domain checks.
+- The quality metric is explicit.
+- Permissions and safety checks are in the data path.
+- The design tracks versions for models, prompts, embeddings, and data.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Design a RAG assistant for private documents. Include ingestion, retrieval, ACL filtering, generation, evaluation, and monitoring.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Data]
+    N2[Features]
+    N3[Retrieval]
+    N4[Model]
+    N5[Evaluation]
+    N6[Monitoring]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -62,22 +72,34 @@ flowchart LR
 
 ## Files
 
-- [AI System Design Overview](01-ai-system-design-overview.md)
-- [ML Inference System](02-ml-inference-system.md)
-- [Feature Store System](03-feature-store-system.md)
-- [Model Training Platform](04-model-training-platform.md)
-- [RAG System Design](05-rag-system-design.md)
-- [Vector Search System](06-vector-search-system.md)
-- [LLM Chatbot System](07-llm-chatbot-system.md)
-- [Agentic Workflow System](08-agentic-workflow-system.md)
-- [LLM Evaluation Platform](09-llm-evaluation-platform.md)
-- [AI Observability System](10-ai-observability-system.md)
+| File | Purpose |
+|---|---|
+| [AI System Design Overview](01-ai-system-design-overview.md) | Foundational concept note |
+| [ML Inference System](02-ml-inference-system.md) | Concept note |
+| [Feature Store System](03-feature-store-system.md) | Concept note |
+| [Model Training Platform](04-model-training-platform.md) | Concept note |
+| [RAG System Design](05-rag-system-design.md) | Concept note |
+| [Vector Search System](06-vector-search-system.md) | Concept note |
+| [LLM Chatbot System](07-llm-chatbot-system.md) | Concept note |
+| [Agentic Workflow System](08-agentic-workflow-system.md) | Concept note |
+| [LLM Evaluation Platform](09-llm-evaluation-platform.md) | Concept note |
+| [AI Observability System](10-ai-observability-system.md) | Concept note |
+
+## What You Should Know After Finishing
+
+- Design AI systems with production constraints.
+- Discuss RAG, vector search, agents, and evaluation.
+- Balance quality, latency, cost, and safety.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
 
+## Start Here
+
+Begin with [AI System Design Overview](01-ai-system-design-overview.md).
+
 ---
 ## Navigation
 
-[⬅ Previous](../low-level-design/README.md) | [🏠 Home](../README.md) | [➡ Next](01-ai-system-design-overview.md)
+[⬅ Previous](../low-level-design/examples/README.md) | [🏠 Home](../README.md) | [➡ Next](01-ai-system-design-overview.md)

@@ -2,49 +2,59 @@
 
 ## Overview
 
-Monoliths, microservices, service-oriented architecture, serverless, CQRS, event sourcing, migration, and ADRs.
+Monoliths, modular monoliths, microservices, service-oriented architecture, event-driven systems, serverless, CQRS, event sourcing, strangler migration, and ADRs.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Architecture patterns are tradeoff bundles. They affect team ownership, deployability, coupling, data consistency, observability, and cost.
+
+## Who Should Read This Section
+
+Use this section when choosing or explaining the shape of a service architecture.
+
+## What to Know Before Starting
+
+Understand APIs, databases, messaging, and reliability basics.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. For each pattern, identify the problem it solves and the new coordination cost it creates.
+2. Compare patterns with the same product workflow.
+3. Practice migration reasoning, especially when moving from monolith to services.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Avoid treating microservices as a default answer.
+- Explain ownership, coupling, deployability, and data consistency.
+- Use ADR-style reasoning for tradeoffs.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Tie the topic to a concrete workflow before memorizing terms.
-- Explain ownership, tradeoff, failure behavior, and operational signal.
-- Use the mini exercises and common mistakes to pressure-test understanding.
+- The chosen pattern matches team and product constraints.
+- The data ownership model is clear.
+- Operational complexity is acknowledged.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Take a small marketplace app and explain when it should remain a modular monolith and when a service split becomes justified.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Problem]
+    N2[Ownership]
+    N3[Coupling]
+    N4[Data]
+    N5[Operations]
+    N6[Migration]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -62,20 +72,32 @@ flowchart LR
 
 ## Files
 
-- [Monoliths](01-monoliths.md)
-- [Modular Monoliths](02-modular-monoliths.md)
-- [Microservices](03-microservices.md)
-- [Service Oriented Architecture](04-service-oriented-architecture.md)
-- [Event Driven Architecture](05-event-driven-architecture.md)
-- [Serverless](06-serverless.md)
-- [CQRS](07-cqrs.md)
-- [Event Sourcing](08-event-sourcing.md)
-- [Strangler Fig Pattern](09-strangler-fig-pattern.md)
-- [Architecture Decision Records](10-architecture-decision-records.md)
+| File | Purpose |
+|---|---|
+| [Monoliths](01-monoliths.md) | Concept note |
+| [Modular Monoliths](02-modular-monoliths.md) | Concept note |
+| [Microservices](03-microservices.md) | Concept note |
+| [Service Oriented Architecture](04-service-oriented-architecture.md) | Concept note |
+| [Event Driven Architecture](05-event-driven-architecture.md) | Concept note |
+| [Serverless](06-serverless.md) | Concept note |
+| [CQRS](07-cqrs.md) | Concept note |
+| [Event Sourcing](08-event-sourcing.md) | Concept note |
+| [Strangler Fig Pattern](09-strangler-fig-pattern.md) | Concept note |
+| [Architecture Decision Records](10-architecture-decision-records.md) | Concept note |
+
+## What You Should Know After Finishing
+
+- Compare architecture shapes pragmatically.
+- Explain migration paths and tradeoffs.
+- Use patterns as tools, not labels.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [Monoliths](01-monoliths.md).
 
 ---
 ## Navigation

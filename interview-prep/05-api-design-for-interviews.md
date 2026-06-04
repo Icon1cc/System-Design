@@ -102,7 +102,6 @@ This file turns system design knowledge into interview behavior. Use it to pract
 
 **Common traps:** Relying on frontend tenant IDs.
 
-
 ## Answer Calibration Rubric
 
 | Signal | Calibration |

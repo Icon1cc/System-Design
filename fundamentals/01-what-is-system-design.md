@@ -2,9 +2,9 @@
 
 ## Intuition
 
-What Is System Design is best learned by following one real user action through a system. A user clicks, uploads, pays, searches, sends a message, or asks an AI assistant for help. The system must decide where the request goes, which data is trusted, how long the user waits, and what happens when one component is slow or broken.
+What Is System Design is useful when you need to make a concrete design decision about core system design reasoning. Start with the user workflow, then ask what state, dependency, constraint, or failure mode this topic changes.
 
-In this topic area, you are learning basic system design thinking: users, workflows, data, limits, and tradeoffs. Treat the concept as a decision tool: it should help you simplify a design, explain a tradeoff, or avoid a production failure.
+When studying it, trace a notes app request from browser action to stored state and back. Name the owner, source of truth, freshness tolerance, scaling limit, and operational signal.
 
 ## Explanation
 
@@ -20,13 +20,13 @@ It also matters for collaboration. Teams can reason about ownership, contracts, 
 
 ## How It Works Step by Step
 
-1. Clarify goals.
-2. Define data ownership.
-3. Draw read and write paths.
-4. Name failures.
-5. Name the invariant or success condition.
-6. Measure the user-visible signal.
-7. Revisit the decision when scale or risk changes.
+1. Start with a notes app request from browser action to stored state and back.
+2. Identify where What Is System Design changes the design.
+3. Name the source of truth, derived state, and external dependencies.
+4. Walk the normal path, then the retry, stale-data, overload, and partial-failure paths.
+5. Choose the consistency, latency, durability, delivery, or safety guarantee that the user workflow needs.
+6. Define the metric, alert, trace, or audit event that proves the design is working.
+7. State the tradeoff and the condition that would make you revisit it.
 
 ## Example
 
@@ -44,21 +44,13 @@ When applying the concept, always ask what the system promises to users and what
 
 ## Interview Angle
 
-Interviewers use What Is System Design to test whether you can reason from requirements to consequences. A strong answer says what problem the concept solves, why it fits the stated scale, what tradeoff it introduces, and which signal you would monitor after launch.
+Interviewers use What Is System Design to test whether you can move from requirement to mechanism to tradeoff. A strong answer should include where it fits in the architecture, which user promise it protects, which cost or risk it adds, and which signal would prove the choice is wrong.
 
-A useful sentence pattern is: "I would use this because it improves this requirement, but it introduces this risk, so I would mitigate it this way and monitor this metric."
+Use this answer shape: requirement, design choice, tradeoff, failure mode, and validation signal.
 
 ## Mini Exercise
 
-Design a small service where what is system design is the main decision. Write the read path, write path, source of truth, failure path, and one metric that would tell you the design is not working.
-
-## Beginner Learning Path
-
-- Start with one user action, such as sending a message.
-- Draw the request path, the data that changes, and the response path.
-- Only then ask what happens when traffic grows or a dependency fails.
-
-A useful beginner test is to explain the concept using one concrete workflow, then explain the first thing that breaks when traffic, data size, or failure probability increases.
+Apply What Is System Design to a notes app request from browser action to stored state and back. Write the user workflow, source of truth, relevant API or state transition, failure path, tradeoff, and first metric you would alert on.
 
 ## Mermaid Diagram
 
@@ -72,6 +64,13 @@ flowchart LR
     Scale --> Tradeoff
     Failure --> Tradeoff
 ```
+
+## Applied Review Checklist
+
+- Can you name the user promise in plain language?
+- Can you identify state that must be durable and state that can be derived?
+- Can you explain one failure mode without naming vendor tools?
+- Can you connect the topic to latency, scale, or reliability?
 
 ## Quick Check
 

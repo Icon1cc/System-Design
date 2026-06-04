@@ -2,55 +2,59 @@
 
 ## Overview
 
-Latency budgets, throughput, profiling, database speed, cache performance, network performance, tail latency, and tests.
+Performance basics, latency budgeting, throughput optimization, profiling, database, cache, network performance, tail latency, and testing.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Performance work is useful only when it protects a user-visible target. This folder teaches how to budget, measure, and improve latency and throughput without guessing.
+
+## Who Should Read This Section
+
+Use this section when a system is slow, expensive, or near saturation.
+
+## What to Know Before Starting
+
+Understand request flow, databases, caching, and basic metrics.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Define the user-visible latency or throughput target.
+2. Break the request into a latency budget and identify the slowest dependency.
+3. Use profiling and load tests to validate improvements.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Discuss p50, p95, p99, throughput, saturation, and load testing.
+- Explain database, cache, and network performance tradeoffs.
+- Avoid optimizing before measuring.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Tie the topic to a concrete workflow before memorizing terms.
-- Explain ownership, tradeoff, failure behavior, and operational signal.
-- Use the mini exercises and common mistakes to pressure-test understanding.
+- Performance claims are tied to measurements.
+- Tail latency and saturation are considered.
+- Optimizations preserve correctness and reliability.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
-
-## Senior Review Lens
-
-- Optimize the percentile that matters to users, not the easiest average.
-- Separate CPU, memory, disk, network, lock contention, queueing, and dependency latency.
-- A senior answer states the measurement plan before proposing the optimization.
+Create a latency budget for search autocomplete, then identify which component must improve first.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Target]
+    N2[Budget]
+    N3[Measure]
+    N4[Bottleneck]
+    N5[Optimize]
+    N6[Verify]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -68,20 +72,32 @@ flowchart LR
 
 ## Files
 
-- [Performance Basics](01-performance-basics.md)
-- [Latency Budgeting](02-latency-budgeting.md)
-- [Throughput Optimization](03-throughput-optimization.md)
-- [Profiling](04-profiling.md)
-- [Database Performance](05-database-performance.md)
-- [Cache Performance](06-cache-performance.md)
-- [Network Performance](07-network-performance.md)
-- [Tail Latency](08-tail-latency.md)
-- [Performance Testing](09-performance-testing.md)
-- [Performance Interview Patterns](10-performance-interview-patterns.md)
+| File | Purpose |
+|---|---|
+| [Performance Basics](01-performance-basics.md) | Foundational concept note |
+| [Latency Budgeting](02-latency-budgeting.md) | Concept note |
+| [Throughput Optimization](03-throughput-optimization.md) | Concept note |
+| [Profiling](04-profiling.md) | Concept note |
+| [Database Performance](05-database-performance.md) | Concept note |
+| [Cache Performance](06-cache-performance.md) | Concept note |
+| [Network Performance](07-network-performance.md) | Concept note |
+| [Tail Latency](08-tail-latency.md) | Concept note |
+| [Performance Testing](09-performance-testing.md) | Concept note |
+| [Performance Interview Patterns](10-performance-interview-patterns.md) | Interview pattern review |
+
+## What You Should Know After Finishing
+
+- Reason about performance with data.
+- Explain tail latency and bottlenecks.
+- Make optimization tradeoffs in interviews.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [Performance Basics](01-performance-basics.md).
 
 ---
 ## Navigation

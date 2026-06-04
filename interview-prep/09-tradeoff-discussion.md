@@ -102,7 +102,6 @@ This file turns system design knowledge into interview behavior. Use it to pract
 
 **Common traps:** Splitting code while keeping shared mutable data.
 
-
 ## Answer Calibration Rubric
 
 | Signal | Calibration |

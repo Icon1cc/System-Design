@@ -2,61 +2,65 @@
 
 ## Overview
 
-SLOs, fault tolerance, retries, timeouts, circuit breakers, redundancy, degradation, recovery, chaos, and incidents.
+Reliability basics, SLOs, fault tolerance, retries, timeouts, circuit breakers, redundancy, degradation, disaster recovery, chaos engineering, and incidents.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Reliable systems keep the user promise during expected failure. This folder turns failure handling into explicit design choices instead of afterthoughts.
+
+## Who Should Read This Section
+
+Use this section when failures, on-call risk, incident response, or uptime targets matter.
+
+## What to Know Before Starting
+
+Understand APIs, databases, caching, and distributed systems basics.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Define the user-visible reliability target before adding mechanisms.
+2. Trace timeout, retry, circuit breaker, fallback, and recovery behavior.
+3. Connect each reliability choice to an SLO or incident scenario.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Explain retries with bounds, backoff, jitter, and idempotency.
+- Discuss graceful degradation and disaster recovery.
+- Name alerts and runbook actions, not only architecture boxes.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Tie the topic to a concrete workflow before memorizing terms.
-- Explain ownership, tradeoff, failure behavior, and operational signal.
-- Use the mini exercises and common mistakes to pressure-test understanding.
+- The design fails predictably instead of cascading.
+- Critical workflows have recovery and rollback plans.
+- Reliability is measured with user-visible signals.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
-
-## Senior Review Lens
-
-- Tie every reliability mechanism to a user-visible promise and a blast radius.
-- Expect follow-ups about overload, retries, regional failure, rollback, and incident ownership.
-- A senior answer names what degrades, what fails closed, and what gets paged.
+Write a failure plan for checkout when inventory, payment, or email delivery is degraded.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[SLO]
+    N2[Failure]
+    N3[Timeout]
+    N4[Retry]
+    N5[Fallback]
+    N6[Recovery]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
 
 1. [Reliability Basics](01-reliability-basics.md)
-2. [Slos Slis Slas](02-slos-slis-slas.md)
+2. [SLOs SLIs SLAs](02-slos-slis-slas.md)
 3. [Fault Tolerance](03-fault-tolerance.md)
 4. [Retries Timeouts Circuit Breakers](04-retries-timeouts-circuit-breakers.md)
 5. [Redundancy](05-redundancy.md)
@@ -68,20 +72,32 @@ flowchart LR
 
 ## Files
 
-- [Reliability Basics](01-reliability-basics.md)
-- [Slos Slis Slas](02-slos-slis-slas.md)
-- [Fault Tolerance](03-fault-tolerance.md)
-- [Retries Timeouts Circuit Breakers](04-retries-timeouts-circuit-breakers.md)
-- [Redundancy](05-redundancy.md)
-- [Graceful Degradation](06-graceful-degradation.md)
-- [Disaster Recovery](07-disaster-recovery.md)
-- [Chaos Engineering](08-chaos-engineering.md)
-- [Incident Response](09-incident-response.md)
-- [Reliability Interview Patterns](10-reliability-interview-patterns.md)
+| File | Purpose |
+|---|---|
+| [Reliability Basics](01-reliability-basics.md) | Foundational concept note |
+| [SLOs SLIs SLAs](02-slos-slis-slas.md) | Concept note |
+| [Fault Tolerance](03-fault-tolerance.md) | Concept note |
+| [Retries Timeouts Circuit Breakers](04-retries-timeouts-circuit-breakers.md) | Concept note |
+| [Redundancy](05-redundancy.md) | Concept note |
+| [Graceful Degradation](06-graceful-degradation.md) | Concept note |
+| [Disaster Recovery](07-disaster-recovery.md) | Concept note |
+| [Chaos Engineering](08-chaos-engineering.md) | Concept note |
+| [Incident Response](09-incident-response.md) | Concept note |
+| [Reliability Interview Patterns](10-reliability-interview-patterns.md) | Interview pattern review |
+
+## What You Should Know After Finishing
+
+- Design for partial failure.
+- Use reliability patterns without creating retry storms.
+- Discuss incident behavior in interviews.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [Reliability Basics](01-reliability-basics.md).
 
 ---
 ## Navigation

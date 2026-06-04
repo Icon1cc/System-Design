@@ -2,49 +2,59 @@
 
 ## Overview
 
-Object-oriented design, SOLID, patterns, diagrams, domain modeling, concurrency, extensibility, and presentation.
+Object-oriented design, SOLID, design patterns, class diagrams, sequence diagrams, domain modeling, concurrency basics, extensibility, and LLD interview presentation.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+LLD tests whether you can turn requirements into maintainable objects, APIs, relationships, and extensible behavior without over-engineering.
+
+## Who Should Read This Section
+
+Use this section when preparing for object-oriented design interviews or designing internal application structure.
+
+## What to Know Before Starting
+
+Know basic programming, classes, interfaces, and API design.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Start from requirements and domain entities before naming patterns.
+2. Draw relationships and sequence diagrams for the main workflow.
+3. Check extensibility only after the simple design works.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Explain entities, relationships, APIs, and sequence flow.
+- Use SOLID and patterns to solve a named problem.
+- Discuss concurrency, errors, and extensibility without bloating the design.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Every LLD answer should include classes that own behavior, not only data.
-- State invariants, state transitions, APIs, sequence flow, concurrency risk, and extension points.
-- Name focused tests for invalid states, duplicate commands, and boundary failures.
+- The model has cohesive responsibilities.
+- The design supports the required workflows.
+- Patterns reduce complexity instead of decorating the answer.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Design a parking lot or cache in 45 minutes. Include entities, APIs, class diagram, sequence diagram, and extension points.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Requirements]
+    N2[Entities]
+    N3[APIs]
+    N4[Classes]
+    N5[Sequence]
+    N6[Extensions]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -62,20 +72,32 @@ flowchart LR
 
 ## Files
 
-- [LLD Overview](01-lld-overview.md)
-- [Object Oriented Design Basics](02-object-oriented-design-basics.md)
-- [Solid Principles](03-solid-principles.md)
-- [Design Patterns](04-design-patterns.md)
-- [Class Diagrams](05-class-diagrams.md)
-- [Sequence Diagrams](06-sequence-diagrams.md)
-- [API and Domain Modeling](07-api-and-domain-modeling.md)
-- [Concurrency Basics](08-concurrency-basics.md)
-- [Extensibility and Maintainability](09-extensibility-and-maintainability.md)
-- [How to Present LLD in Interviews](10-how-to-present-lld-in-interviews.md)
+| File | Purpose |
+|---|---|
+| [LLD Overview](01-lld-overview.md) | Foundational concept note |
+| [Object Oriented Design Basics](02-object-oriented-design-basics.md) | Foundational concept note |
+| [Solid Principles](03-solid-principles.md) | Concept note |
+| [Design Patterns](04-design-patterns.md) | Concept note |
+| [Class Diagrams](05-class-diagrams.md) | Concept note |
+| [Sequence Diagrams](06-sequence-diagrams.md) | Concept note |
+| [API and Domain Modeling](07-api-and-domain-modeling.md) | Concept note |
+| [Concurrency Basics](08-concurrency-basics.md) | Foundational concept note |
+| [Extensibility and Maintainability](09-extensibility-and-maintainability.md) | Concept note |
+| [How to Present LLD in Interviews](10-how-to-present-lld-in-interviews.md) | Concept note |
+
+## What You Should Know After Finishing
+
+- Structure maintainable object designs.
+- Communicate class and sequence diagrams clearly.
+- Avoid pattern-driven over-design.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [LLD Overview](01-lld-overview.md).
 
 ---
 ## Navigation

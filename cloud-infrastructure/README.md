@@ -2,55 +2,59 @@
 
 ## Overview
 
-Cloud basics, compute, containers, Kubernetes, load balancers, managed databases, object storage, brokers, IaC, and cost.
+Cloud basics, compute, containers, Kubernetes, load balancers, managed databases, object storage, message brokers, infrastructure as code, and cost optimization.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Infrastructure turns designs into deployable systems. Good choices balance reliability, cost, operational maturity, and team control.
+
+## Who Should Read This Section
+
+Use this section when you need to map architecture boxes to real deployment building blocks.
+
+## What to Know Before Starting
+
+Understand service architecture, databases, messaging, reliability, and observability basics.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Map each architecture component to compute, storage, network, or managed service needs.
+2. State what the team operates directly and what the platform manages.
+3. Connect cost, reliability, scaling, and deployment constraints.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Use infrastructure details only when they change the design.
+- Explain load balancers, containers, managed databases, object storage, and message brokers.
+- Discuss cost, deployment, and operational tradeoffs.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Tie the topic to a concrete workflow before memorizing terms.
-- Explain ownership, tradeoff, failure behavior, and operational signal.
-- Use the mini exercises and common mistakes to pressure-test understanding.
+- Every infrastructure choice has an ownership model.
+- Cost and reliability are visible in the design.
+- The deployment path supports monitoring and rollback.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
-
-## Senior Review Lens
-
-- Use cloud primitives to express reliability, scale, security, and cost boundaries.
-- Discuss deployment, rollout, autoscaling, data residency, managed-service limits, and egress cost.
-- A senior answer explains operational ownership, not only which managed service to pick.
+Map a URL shortener design to cloud primitives and state which parts are managed services.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Compute]
+    N2[Network]
+    N3[Storage]
+    N4[Managed Services]
+    N5[IaC]
+    N6[Cost]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -68,20 +72,32 @@ flowchart LR
 
 ## Files
 
-- [Cloud Basics](01-cloud-basics.md)
-- [Compute](02-compute.md)
-- [Containers](03-containers.md)
-- [Kubernetes Basics](04-kubernetes-basics.md)
-- [Load Balancers](05-load-balancers.md)
-- [Managed Databases](06-managed-databases.md)
-- [Object Storage](07-object-storage.md)
-- [Message Brokers](08-message-brokers.md)
-- [Infrastructure As Code](09-infrastructure-as-code.md)
-- [Cloud Cost Optimization](10-cloud-cost-optimization.md)
+| File | Purpose |
+|---|---|
+| [Cloud Basics](01-cloud-basics.md) | Foundational concept note |
+| [Compute](02-compute.md) | Concept note |
+| [Containers](03-containers.md) | Concept note |
+| [Kubernetes Basics](04-kubernetes-basics.md) | Foundational concept note |
+| [Load Balancers](05-load-balancers.md) | Concept note |
+| [Managed Databases](06-managed-databases.md) | Concept note |
+| [Object Storage](07-object-storage.md) | Concept note |
+| [Message Brokers](08-message-brokers.md) | Concept note |
+| [Infrastructure As Code](09-infrastructure-as-code.md) | Concept note |
+| [Cloud Cost Optimization](10-cloud-cost-optimization.md) | Concept note |
+
+## What You Should Know After Finishing
+
+- Translate architecture into deployable infrastructure.
+- Discuss managed service tradeoffs.
+- Include cost and operations in HLD answers.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [Cloud Basics](01-cloud-basics.md).
 
 ---
 ## Navigation

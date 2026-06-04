@@ -102,7 +102,6 @@ This file turns system design knowledge into interview behavior. Use it to pract
 
 **Common traps:** Forgetting that retrieval must obey authorization.
 
-
 ## Answer Calibration Rubric
 
 | Signal | Calibration |

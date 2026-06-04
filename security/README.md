@@ -2,49 +2,59 @@
 
 ## Overview
 
-Authentication, authorization, sessions, tokens, encryption, secrets, DDoS defense, API security, and tenancy.
+Authentication, authorization, OAuth, JWT, sessions, encryption, secrets, DDoS defense, API security, multitenancy, and interview patterns.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Security is part of architecture. Trust boundaries, permissions, secrets, abuse controls, and audit logs must be designed before sensitive workflows launch.
+
+## Who Should Read This Section
+
+Use this section when a design handles identity, private data, money, tenancy, or public abuse surfaces.
+
+## What to Know Before Starting
+
+Understand APIs, databases, and basic networking.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Identify trust boundaries and sensitive actions before choosing mechanisms.
+2. Separate authentication from authorization.
+3. Trace credential handling, encryption, audit, and abuse controls.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Discuss authn, authz, encryption, secrets, rate limits, and audit events.
+- Explain fail-closed behavior for sensitive operations.
+- Cover tenant isolation and abuse prevention when relevant.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Tie the topic to a concrete workflow before memorizing terms.
-- Explain ownership, tradeoff, failure behavior, and operational signal.
-- Use the mini exercises and common mistakes to pressure-test understanding.
+- Every sensitive operation has authorization and audit behavior.
+- Secrets and tokens are scoped, rotated, and protected.
+- The design limits blast radius under compromise.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Threat model a file-sharing service. Include public links, private documents, admin access, and abuse reports.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Identity]
+    N2[Authorization]
+    N3[Secrets]
+    N4[Encryption]
+    N5[Abuse]
+    N6[Audit]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -62,20 +72,32 @@ flowchart LR
 
 ## Files
 
-- [Security Basics](01-security-basics.md)
-- [Authentication](02-authentication.md)
-- [Authorization](03-authorization.md)
-- [OAuth JWT Sessions](04-oauth-jwt-sessions.md)
-- [Encryption at REST and in Transit](05-encryption-at-rest-and-in-transit.md)
-- [Secrets Management](06-secrets-management.md)
-- [DDoS Protection](07-ddos-protection.md)
-- [API Security](08-api-security.md)
-- [Multi Tenant Security](09-multi-tenant-security.md)
-- [Security Interview Patterns](10-security-interview-patterns.md)
+| File | Purpose |
+|---|---|
+| [Security Basics](01-security-basics.md) | Foundational concept note |
+| [Authentication](02-authentication.md) | Concept note |
+| [Authorization](03-authorization.md) | Concept note |
+| [OAuth JWT Sessions](04-oauth-jwt-sessions.md) | Concept note |
+| [Encryption at REST and in Transit](05-encryption-at-rest-and-in-transit.md) | Concept note |
+| [Secrets Management](06-secrets-management.md) | Concept note |
+| [DDoS Protection](07-ddos-protection.md) | Concept note |
+| [API Security](08-api-security.md) | Concept note |
+| [Multi Tenant Security](09-multi-tenant-security.md) | Concept note |
+| [Security Interview Patterns](10-security-interview-patterns.md) | Interview pattern review |
+
+## What You Should Know After Finishing
+
+- Treat security as a design constraint.
+- Explain trust boundaries clearly.
+- Add practical protection to case studies.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [Security Basics](01-security-basics.md).
 
 ---
 ## Navigation

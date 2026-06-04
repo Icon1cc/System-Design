@@ -2,49 +2,59 @@
 
 ## Overview
 
-Timed prompts, expected designs, scoring rubrics, follow-up questions, and self-review checklists.
+Timed mock prompts for URL shortener, chat, news feed, YouTube, Netflix, Google Search, Uber, payments, distributed cache, RAG, LLM agent platform, and a full big-tech loop.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Mocks test whether you can apply the repository under realistic pressure. They expose pacing problems, missing requirements, weak tradeoffs, and unclear explanations.
+
+## Who Should Read This Section
+
+Use this section when you are ready to practice full rounds or diagnose interview performance.
+
+## What to Know Before Starting
+
+Complete the relevant case study or topic area before using a mock as a timed exercise.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Run the prompt with a timer before reading the expected design.
+2. Score yourself with the rubric.
+3. Repeat the same prompt after fixing one weak area.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Drive the conversation and keep time.
+- State assumptions, data ownership, and failure behavior.
+- Close with a tradeoff and the first bottleneck.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Every mock should be practiced with a timer and scored against the rubric.
-- After each round, rewrite the weakest section instead of only rereading the solution.
-- Track missed follow-ups, skipped estimates, vague APIs, missing failure modes, and weak summaries.
+- The answer covers requirements, APIs, data, architecture, reliability, security, and observability.
+- The diagram can be explained in under one minute.
+- The final summary is concise and honest.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Pick one mock and run it twice: once slowly for correctness and once with a strict 45-minute timer.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Prompt]
+    N2[Clarify]
+    N3[Design]
+    N4[Deep Dive]
+    N5[Rubric]
+    N6[Repeat]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -64,22 +74,34 @@ flowchart LR
 
 ## Files
 
-- [URL Shortener Mock](01-url-shortener-mock.md)
-- [Chat System Mock](02-chat-system-mock.md)
-- [News Feed Mock](03-news-feed-mock.md)
-- [YouTube Mock](04-youtube-mock.md)
-- [Netflix Mock](05-netflix-mock.md)
-- [Google Search Mock](06-google-search-mock.md)
-- [Uber Mock](07-uber-mock.md)
-- [Payment System Mock](08-payment-system-mock.md)
-- [Distributed Cache Mock](09-distributed-cache-mock.md)
-- [RAG System Mock](10-rag-system-mock.md)
-- [LLM Agent Platform Mock](11-llm-agent-platform-mock.md)
-- [Full Big Tech Loop Mock](12-full-big-tech-loop-mock.md)
+| File | Purpose |
+|---|---|
+| [URL Shortener Mock](01-url-shortener-mock.md) | Timed mock interview prompt |
+| [Chat System Mock](02-chat-system-mock.md) | Timed mock interview prompt |
+| [News Feed Mock](03-news-feed-mock.md) | Timed mock interview prompt |
+| [YouTube Mock](04-youtube-mock.md) | Timed mock interview prompt |
+| [Netflix Mock](05-netflix-mock.md) | Timed mock interview prompt |
+| [Google Search Mock](06-google-search-mock.md) | Timed mock interview prompt |
+| [Uber Mock](07-uber-mock.md) | Timed mock interview prompt |
+| [Payment System Mock](08-payment-system-mock.md) | Timed mock interview prompt |
+| [Distributed Cache Mock](09-distributed-cache-mock.md) | Timed mock interview prompt |
+| [RAG System Mock](10-rag-system-mock.md) | Timed mock interview prompt |
+| [LLM Agent Platform Mock](11-llm-agent-platform-mock.md) | Timed mock interview prompt |
+| [Full Big Tech Loop Mock](12-full-big-tech-loop-mock.md) | Timed mock interview prompt |
+
+## What You Should Know After Finishing
+
+- Improve pacing and answer structure.
+- Handle follow-ups without panic.
+- Convert notes into interview performance.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [URL Shortener Mock](01-url-shortener-mock.md).
 
 ---
 ## Navigation

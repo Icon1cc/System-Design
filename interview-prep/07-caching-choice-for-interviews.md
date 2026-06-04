@@ -102,7 +102,6 @@ This file turns system design knowledge into interview behavior. Use it to pract
 
 **Common traps:** Letting one tenant exhaust shared capacity.
 
-
 ## Answer Calibration Rubric
 
 | Signal | Calibration |

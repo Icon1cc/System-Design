@@ -27,7 +27,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 
 **Expected Outcome:** You can describe architecture as a set of explicit choices.
 
-
 ## 1. Computer networking basics
 
 **Goal:** Understand how machines find and talk to each other.
@@ -39,7 +38,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 **Exercises:** Draw DNS resolution and one HTTP request.
 
 **Expected Outcome:** You can explain request latency from browser to service.
-
 
 ## 2. Client-server architecture
 
@@ -53,7 +51,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 
 **Expected Outcome:** You can identify where state belongs.
 
-
 ## 3. APIs and communication protocols
 
 **Goal:** Design service contracts that evolve safely.
@@ -65,7 +62,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 **Exercises:** Write APIs for a todo service with pagination.
 
 **Expected Outcome:** You can defend API choices and error behavior.
-
 
 ## 4. Databases
 
@@ -79,7 +75,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 
 **Expected Outcome:** You can choose a database without guessing.
 
-
 ## 5. Caching
 
 **Goal:** Reduce latency while managing stale data risk.
@@ -91,7 +86,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 **Exercises:** Add caching to a read-heavy product page.
 
 **Expected Outcome:** You can explain cache correctness tradeoffs.
-
 
 ## 6. Scalability
 
@@ -105,7 +99,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 
 **Expected Outcome:** You can identify the first bottleneck.
 
-
 ## 7. Distributed systems fundamentals
 
 **Goal:** Reason about multiple machines and partial failure.
@@ -117,7 +110,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 **Exercises:** Explain why distributed locks are risky.
 
 **Expected Outcome:** You can discuss consistency and availability honestly.
-
 
 ## 8. Messaging and streaming
 
@@ -131,7 +123,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 
 **Expected Outcome:** You can handle duplicate and delayed messages.
 
-
 ## 9. Storage systems
 
 **Goal:** Match object, file, block, and log storage to use cases.
@@ -143,7 +134,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 **Exercises:** Choose storage for profile photos and audit logs.
 
 **Expected Outcome:** You can compare durability, latency, and cost.
-
 
 ## 10. Reliability and fault tolerance
 
@@ -157,7 +147,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 
 **Expected Outcome:** You can design graceful degradation.
 
-
 ## 11. Observability
 
 **Goal:** Make production behavior understandable.
@@ -169,7 +158,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 **Exercises:** Define five alerts for a chat service.
 
 **Expected Outcome:** You can debug across services.
-
 
 ## 12. Security
 
@@ -183,7 +171,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 
 **Expected Outcome:** You can discuss security as architecture.
 
-
 ## 13. Performance engineering
 
 **Goal:** Meet latency and throughput targets.
@@ -195,7 +182,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 **Exercises:** Budget latency for a search request.
 
 **Expected Outcome:** You can reason about p95 and p99 latency.
-
 
 ## 14. Cloud infrastructure
 
@@ -209,7 +195,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 
 **Expected Outcome:** You can map architecture to infrastructure.
 
-
 ## 15. High-level design
 
 **Goal:** Present complete system architecture.
@@ -221,7 +206,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 **Exercises:** Design a notification system in 45 minutes.
 
 **Expected Outcome:** You can tell a coherent design story.
-
 
 ## 16. Low-level design
 
@@ -235,7 +219,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 
 **Expected Outcome:** You can separate domain logic from infrastructure.
 
-
 ## 17. Big tech case studies
 
 **Goal:** Combine concepts into realistic systems.
@@ -247,7 +230,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 **Exercises:** Complete one case study per day.
 
 **Expected Outcome:** You can adapt known patterns to new products.
-
 
 ## 18. AI system design
 
@@ -261,7 +243,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 
 **Expected Outcome:** You can discuss model quality and system reliability together.
 
-
 ## 19. Interview strategy
 
 **Goal:** Convert knowledge into performance.
@@ -274,7 +255,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 
 **Expected Outcome:** You can lead the interview conversation.
 
-
 ## 20. Mock interviews
 
 **Goal:** Simulate pressure and score performance.
@@ -286,7 +266,6 @@ If any bullet is vague, revisit the linked files before moving forward.
 **Exercises:** Complete all mocks with written self-review.
 
 **Expected Outcome:** You can perform under time constraints.
-
 
 ## Roadmap Diagram
 

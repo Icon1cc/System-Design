@@ -102,7 +102,6 @@ This file turns system design knowledge into interview behavior. Use it to pract
 
 **Common traps:** Routing to instances that are alive but not ready.
 
-
 ## Answer Calibration Rubric
 
 | Signal | Calibration |

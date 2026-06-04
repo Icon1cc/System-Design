@@ -2,55 +2,59 @@
 
 ## Overview
 
-Consensus, leader election, replication, partitions, transactions, time, IDs, locks, discovery, and configuration.
+Consensus, leader election, quorums, replication, partitions, eventual consistency, sagas, clocks, IDs, locks, service discovery, and configuration.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Distributed systems fail in ways single processes do not. Messages can be delayed, duplicated, reordered, or lost while each node appears healthy.
+
+## Who Should Read This Section
+
+Use this section when correctness depends on coordination between machines or services.
+
+## What to Know Before Starting
+
+Understand databases, retries, and basic failure handling.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. For each mechanism, state the failure it solves and the failure it introduces.
+2. Trace behavior during a network partition, retry, leader change, or clock skew.
+3. Connect guarantees to user-visible invariants.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Discuss consistency, availability, ordering, idempotency, and compensation honestly.
+- Use consensus and locks only when simpler ownership cannot work.
+- Explain what users see during partial failure.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Tie the topic to a concrete workflow before memorizing terms.
-- Explain ownership, tradeoff, failure behavior, and operational signal.
-- Use the mini exercises and common mistakes to pressure-test understanding.
+- The invariant is explicit.
+- The design handles duplicates, retries, and partitions.
+- Coordination is justified by correctness, not habit.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
-
-## Beginner Progression
-
-- Learn partial failure before algorithms: one node can be slow, partitioned, stale, or duplicated while the product is still running.
-- For each coordination mechanism, name what it protects and what availability or latency cost it adds.
-- Practice distinguishing strong consistency, eventual consistency, idempotency, replay, and repair.
+Design an order workflow across inventory, payment, and fulfillment. Explain retries, sagas, and compensation.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Invariant]
+    N2[Messages]
+    N3[Quorum]
+    N4[Partition]
+    N5[Retry]
+    N6[Recovery]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -73,25 +77,37 @@ flowchart LR
 
 ## Files
 
-- [Distributed Systems Basics](01-distributed-systems-basics.md)
-- [Consensus](02-consensus.md)
-- [Leader Election](03-leader-election.md)
-- [Quorums](04-quorums.md)
-- [Replication](05-replication.md)
-- [Partition Tolerance](06-partition-tolerance.md)
-- [Eventual Consistency](07-eventual-consistency.md)
-- [Distributed Transactions](08-distributed-transactions.md)
-- [Sagas](09-sagas.md)
-- [Clock Time and Ordering](10-clock-time-and-ordering.md)
-- [Id Generation](11-id-generation.md)
-- [Distributed Locks](12-distributed-locks.md)
-- [Service Discovery](13-service-discovery.md)
-- [Configuration Management](14-configuration-management.md)
-- [Distributed Systems Interview Patterns](15-distributed-systems-interview-patterns.md)
+| File | Purpose |
+|---|---|
+| [Distributed Systems Basics](01-distributed-systems-basics.md) | Foundational concept note |
+| [Consensus](02-consensus.md) | Concept note |
+| [Leader Election](03-leader-election.md) | Concept note |
+| [Quorums](04-quorums.md) | Concept note |
+| [Replication](05-replication.md) | Concept note |
+| [Partition Tolerance](06-partition-tolerance.md) | Concept note |
+| [Eventual Consistency](07-eventual-consistency.md) | Concept note |
+| [Distributed Transactions](08-distributed-transactions.md) | Concept note |
+| [Sagas](09-sagas.md) | Concept note |
+| [Clock Time and Ordering](10-clock-time-and-ordering.md) | Concept note |
+| [Id Generation](11-id-generation.md) | Concept note |
+| [Distributed Locks](12-distributed-locks.md) | Concept note |
+| [Service Discovery](13-service-discovery.md) | Concept note |
+| [Configuration Management](14-configuration-management.md) | Concept note |
+| [Distributed Systems Interview Patterns](15-distributed-systems-interview-patterns.md) | Interview pattern review |
+
+## What You Should Know After Finishing
+
+- Reason about partial failure and coordination.
+- Choose between strong consistency and eventual consistency.
+- Avoid unsafe distributed shortcuts in interviews.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [Distributed Systems Basics](01-distributed-systems-basics.md).
 
 ---
 ## Navigation

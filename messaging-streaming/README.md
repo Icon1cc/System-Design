@@ -2,58 +2,68 @@
 
 ## Overview
 
-Queues, pub-sub, event streaming, consumer groups, delivery semantics, dead letters, and event-driven architecture.
+Queues, pub-sub, event streams, Kafka-style architecture, consumer groups, delivery semantics, dead-letter queues, and event-driven architecture.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Messaging decouples work and absorbs bursts, but it also introduces lag, duplicates, ordering questions, and replay responsibilities.
+
+## Who Should Read This Section
+
+Use this section when work is slow, bursty, fanout-heavy, or safe to process asynchronously.
+
+## What to Know Before Starting
+
+Understand APIs, databases, retries, and basic distributed failure.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Separate commands, events, tasks, and streams.
+2. Trace producer, broker, consumer, retry, dead-letter, and replay paths.
+3. State the delivery guarantee and the idempotency requirement.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Choose queues or streams based on workflow and replay needs.
+- Explain at-least-once delivery, ordering, consumer groups, and dead letters.
+- Name queue depth, lag, and duplicate-processing metrics.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Tie the topic to a concrete workflow before memorizing terms.
-- Explain ownership, tradeoff, failure behavior, and operational signal.
-- Use the mini exercises and common mistakes to pressure-test understanding.
+- The async boundary has a clear reason.
+- Consumers are idempotent where duplicate delivery is possible.
+- Replay and poison-message handling are defined.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Design notification delivery for email, SMS, and push. Include retries, dead letters, and user preference changes.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Producer]
+    N2[Broker]
+    N3[Consumer]
+    N4[Retry]
+    N5[Dead Letter]
+    N6[Replay]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
 
 1. [Queues vs Streams](01-queues-vs-streams.md)
 2. [Message Queues](02-message-queues.md)
-3. [Pub-Sub](03-pub-sub.md)
+3. [Pub Sub](03-pub-sub.md)
 4. [Event Streaming](04-event-streaming.md)
-5. [Kafka-Style Architecture](05-kafka-style-architecture.md)
+5. [Kafka Style Architecture](05-kafka-style-architecture.md)
 6. [Consumer Groups](06-consumer-groups.md)
 7. [Delivery Semantics](07-delivery-semantics.md)
 8. [Dead Letter Queues](08-dead-letter-queues.md)
@@ -62,20 +72,32 @@ flowchart LR
 
 ## Files
 
-- [Queues vs Streams](01-queues-vs-streams.md)
-- [Message Queues](02-message-queues.md)
-- [Pub-Sub](03-pub-sub.md)
-- [Event Streaming](04-event-streaming.md)
-- [Kafka-Style Architecture](05-kafka-style-architecture.md)
-- [Consumer Groups](06-consumer-groups.md)
-- [Delivery Semantics](07-delivery-semantics.md)
-- [Dead Letter Queues](08-dead-letter-queues.md)
-- [Event Driven Architecture](09-event-driven-architecture.md)
-- [Messaging Interview Patterns](10-messaging-interview-patterns.md)
+| File | Purpose |
+|---|---|
+| [Queues vs Streams](01-queues-vs-streams.md) | Concept note |
+| [Message Queues](02-message-queues.md) | Concept note |
+| [Pub Sub](03-pub-sub.md) | Concept note |
+| [Event Streaming](04-event-streaming.md) | Concept note |
+| [Kafka Style Architecture](05-kafka-style-architecture.md) | Concept note |
+| [Consumer Groups](06-consumer-groups.md) | Concept note |
+| [Delivery Semantics](07-delivery-semantics.md) | Concept note |
+| [Dead Letter Queues](08-dead-letter-queues.md) | Concept note |
+| [Event Driven Architecture](09-event-driven-architecture.md) | Concept note |
+| [Messaging Interview Patterns](10-messaging-interview-patterns.md) | Interview pattern review |
+
+## What You Should Know After Finishing
+
+- Use async work deliberately.
+- Explain delivery and ordering semantics.
+- Design resilient event-driven systems.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [Queues vs Streams](01-queues-vs-streams.md).
 
 ---
 ## Navigation

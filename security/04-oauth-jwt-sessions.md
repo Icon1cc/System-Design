@@ -2,16 +2,15 @@
 
 ## Intuition
 
-OAuth, JWT, and Sessions matters when it changes a real design decision in trust boundaries, abuse resistance, and data protection. Use this topic to protect identities, resources, secrets, tenant boundaries, and high-risk operations by default.
+OAuth, JWT, and Sessions is useful when you need to make a concrete design decision about trust boundaries, permissions, secrets, and abuse resistance. Start with the user workflow, then ask what state, dependency, constraint, or failure mode this topic changes.
 
-When studying it, trace one concrete request, state transition, or operational event. Name the component that owns the decision, the data that can be stale, the dependency that can fail, and the action an operator would take during an incident.
+When studying it, trace a file-sharing workflow with private documents, public links, admins, and abuse reports. Name the owner, source of truth, freshness tolerance, scaling limit, and operational signal.
 
 ## Explanation
 
 OAuth, JWT, and Sessions focuses on the mechanism, guarantee, and operational tradeoff. Security design protects identity, data, and operations. It should be part of requirements, not an end-of-interview add-on.
 
 In a design review, do not stop at the definition. State where this mechanism sits in the request or state-change path, which guarantee it provides, which state it owns or derives, and how the system behaves when the mechanism is slow, overloaded, stale, duplicated, or unavailable.
-
 
 ## Topic-Specific Deep Dive
 
@@ -25,21 +24,19 @@ The teamwork value is just as important. Clear boundaries, contracts, metrics, a
 
 ## How It Works Step by Step
 
-1. Locate the exact workflow where oauth, jwt, and sessions matters.
-2. Name the mechanism, the guarantee it provides, and the tradeoff it introduces in this workflow.
-3. Identify the source of truth and any derived state.
-4. Define the normal path and the failure path separately.
-5. Choose the consistency, latency, durability, or delivery guarantee required by users.
-6. Add safeguards such as timeouts, retries, idempotency, validation, or access checks where needed.
-7. Measure the outcome with user-visible latency, error rate, saturation, correctness, and cost signals.
-
+1. Start with a file-sharing workflow with private documents, public links, admins, and abuse reports.
+2. Identify where OAuth, JWT, and Sessions changes the design.
+3. Name the source of truth, derived state, and external dependencies.
+4. Walk the normal path, then the retry, stale-data, overload, and partial-failure paths.
+5. Choose the consistency, latency, durability, delivery, or safety guarantee that the user workflow needs.
+6. Define the metric, alert, trace, or audit event that proves the design is working.
+7. State the tradeoff and the condition that would make you revisit it.
 
 ## Example
 
 Threat model one API call, then define authentication, authorization, data exposure, audit logging, rate limits, and fail-closed behavior. Then repeat the same flow under retry, overload, stale data, or partial dependency failure.
 
 The design is not complete until the team explains what stale data, duplicate work, failed dependencies, or overloaded components would look like to users. That is what separates a real architecture discussion from a vocabulary answer.
-
 
 ## Common Mistakes
 
@@ -51,14 +48,13 @@ The design is not complete until the team explains what stale data, duplicate wo
 
 ## Interview Angle
 
-Interviewers use OAuth, JWT, and Sessions to test whether you can connect mechanism to consequence. A strong answer starts with the user requirement, explains why this mechanism is the simplest fit, names what it makes worse, and describes the metric or failure mode that would prove the choice is wrong.
+Interviewers use OAuth, JWT, and Sessions to test whether you can move from requirement to mechanism to tradeoff. A strong answer should include where it fits in the architecture, which user promise it protects, which cost or risk it adds, and which signal would prove the choice is wrong.
 
-A concise interview sentence is: "I would use this here because it protects this requirement, but I would watch this specific risk with this metric and change course if the signal crosses this threshold."
-
+Use this answer shape: requirement, design choice, tradeoff, failure mode, and validation signal.
 
 ## Mini Exercise
 
-Design a tiny service where oauth, jwt, and sessions is the central decision. Write the functional requirement, non-functional requirement, data model, happy path, failure path, and the first metric you would alert on.
+Apply OAuth, JWT, and Sessions to a file-sharing workflow with private documents, public links, admins, and abuse reports. Write the user workflow, source of truth, relevant API or state transition, failure path, tradeoff, and first metric you would alert on.
 
 ## Mermaid Diagram
 
@@ -78,6 +74,13 @@ flowchart LR
 - Name the trust boundary and protected data.
 - Verify authorization at resource boundaries.
 - Minimize secrets, privileges, retention, and blast radius.
+
+## Applied Review Checklist
+
+- Can you separate authentication from authorization?
+- Can you identify trust boundaries and sensitive operations?
+- Can you scope secrets, tokens, and audit logs?
+- Can you explain fail-closed behavior and blast-radius limits?
 
 ## Quick Check
 

@@ -102,7 +102,6 @@ This file turns system design knowledge into interview behavior. Use it to pract
 
 **Common traps:** Forgetting indexes and replication increase write cost.
 
-
 ## Answer Calibration Rubric
 
 | Signal | Calibration |

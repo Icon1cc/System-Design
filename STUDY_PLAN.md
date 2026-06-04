@@ -112,7 +112,6 @@ Use the mock interview task to test communication under time pressure. Use the c
 
 **Mock Interview Task:** Practice with [mocks/08-payment-system-mock.md](mocks/08-payment-system-mock.md) or write a seven-minute spoken explanation if you are not yet ready for the full round.
 
-
 ## 16-Week Balanced Plan
 
 ### Week 1
@@ -307,7 +306,6 @@ Use the mock interview task to test communication under time pressure. Use the c
 
 **Mock Interview Task:** Practice with [mocks/04-youtube-mock.md](mocks/04-youtube-mock.md) or write a seven-minute spoken explanation if you are not yet ready for the full round.
 
-
 ## 4-Week Interview Revision Plan
 
 ### Week 1
@@ -357,7 +355,6 @@ Use the mock interview task to test communication under time pressure. Use the c
 **Case Study:** [case-studies/04-file-storage-system.md](case-studies/04-file-storage-system.md).
 
 **Mock Interview Task:** Practice with [mocks/04-youtube-mock.md](mocks/04-youtube-mock.md) or write a seven-minute spoken explanation if you are not yet ready for the full round.
-
 
 ## Weekend-Only Plan
 
@@ -457,7 +454,6 @@ Use the mock interview task to test communication under time pressure. Use the c
 
 **Mock Interview Task:** Practice with [mocks/08-payment-system-mock.md](mocks/08-payment-system-mock.md) or write a seven-minute spoken explanation if you are not yet ready for the full round.
 
-
 ## Case-Study-First Plan
 
 ### Week 1
@@ -531,7 +527,6 @@ Use the mock interview task to test communication under time pressure. Use the c
 **Case Study:** [case-studies/06-notification-system.md](case-studies/06-notification-system.md).
 
 **Mock Interview Task:** Practice with [mocks/06-google-search-mock.md](mocks/06-google-search-mock.md) or write a seven-minute spoken explanation if you are not yet ready for the full round.
-
 
 ## Weekly Review Diagram
 

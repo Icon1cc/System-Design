@@ -8,6 +8,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+IGNORED_DIR_NAMES = {
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "__pycache__",
+    "node_modules",
+}
 
 EXPECTED_ROOT_PUBLIC_FILES = {
     "README.md",
@@ -17,6 +25,14 @@ EXPECTED_ROOT_PUBLIC_FILES = {
     "GLOSSARY.md",
     "REPO_INDEX.md",
     "LICENSE",
+}
+EXPECTED_TOOL_FILES = {
+    "check_links.py",
+    "check_markdown_quality.py",
+    "fix_markdown_formatting.py",
+    "generate_folder_readmes.py",
+    "generate_repo_index.py",
+    "improve_learning_content.py",
 }
 FORBIDDEN_ROOT_FILES = {
     "CODE_OF_CONDUCT.md",
@@ -32,6 +48,24 @@ BLOCKED_TERMS = (
     "".join(("Ho", "ly", " Grail")),
     "".join(("Comp", "lete", " Guide")),
     "".join(("Ult", "imate", " Roadmap")),
+    "".join(("Comp", "lete mastery")),
+    "".join(("Guar", "anteed success")),
+)
+FORBIDDEN_TEXT_PATTERNS = (
+    "lorem",
+    "placeholder",
+)
+FORBIDDEN_TASK_MARKERS = (
+    "TODO",
+    "FIXME",
+)
+GENERIC_README_PHRASES = (
+    "This folder turns broad system design knowledge into concrete decisions.",
+    "Pick one file from this folder and summarize it in five minutes.",
+    "A concise interview sentence is:",
+    "Design a tiny service where",
+    "matters matters",
+    "Name the mechanism, the guarantee",
 )
 
 NUMBERED_MARKDOWN_RE = re.compile(r"^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
@@ -46,6 +80,7 @@ NAVIGATION_RE = re.compile(
 ROOT_README_HEADINGS = (
     "## Purpose",
     "## Who This Is For",
+    "## How to Use This Repository",
     "## Table of Contents",
     "## Start Here",
     "## Beginner Path",
@@ -54,18 +89,25 @@ ROOT_README_HEADINGS = (
     "## Case Study Path",
     "## Mock Interview Path",
     "## Mermaid Roadmap",
-    "## Folder Explanations",
+    "## Folder Navigation",
+    "## Recommended Reading Order",
     "## Progress Checklist",
+    "## Quality Promise",
 )
 
 FOLDER_README_HEADINGS = (
     "## Overview",
     "## Why This Folder Matters",
+    "## Who Should Read This Section",
+    "## What to Know Before Starting",
     "## How to Study",
     "## Interview Focus",
     "## Practice Exercise",
     "## Mermaid Map",
+    "## Recommended Reading Order",
     "## Files",
+    "## What You Should Know After Finishing",
+    "## Back to Root",
 )
 
 SECTION_PROFILES = {
@@ -163,7 +205,7 @@ def iter_markdown_files() -> list[Path]:
     return sorted(
         path
         for path in ROOT.rglob("*.md")
-        if ".git" not in path.parts
+        if not any(part in IGNORED_DIR_NAMES for part in path.parts)
     )
 
 
@@ -171,7 +213,9 @@ def iter_content_dirs() -> list[Path]:
     return sorted(
         path
         for path in ROOT.rglob("*")
-        if path.is_dir() and ".git" not in path.parts and path != ROOT
+        if path.is_dir()
+        and not any(part in IGNORED_DIR_NAMES for part in path.parts)
+        and path != ROOT
     )
 
 
@@ -239,6 +283,7 @@ def check_root_files(errors: list[str]) -> None:
 
 def check_blocked_text(markdown_files: list[Path], errors: list[str]) -> None:
     blocked_lower = tuple(term.lower() for term in BLOCKED_TERMS)
+    forbidden_lower = tuple(pattern.lower() for pattern in FORBIDDEN_TEXT_PATTERNS)
     dash = chr(8212)
 
     for path in markdown_files:
@@ -249,6 +294,17 @@ def check_blocked_text(markdown_files: list[Path], errors: list[str]) -> None:
                 errors.append(f"{rel(path)} contains a blocked phrase")
         if dash in text:
             errors.append(f"{rel(path)} contains an em dash character")
+        for pattern in forbidden_lower:
+            if pattern in lowered:
+                errors.append(f"{rel(path)} contains forbidden placeholder or task text: {pattern}")
+        for marker in FORBIDDEN_TASK_MARKERS:
+            if marker in text:
+                errors.append(f"{rel(path)} contains forbidden task marker: {marker}")
+        for phrase in GENERIC_README_PHRASES:
+            if phrase.lower() in lowered:
+                errors.append(f"{rel(path)} contains repeated generic README wording")
+        if text.count("```") % 2 != 0:
+            errors.append(f"{rel(path)} has an unclosed code fence")
 
 
 def check_root_readme(errors: list[str]) -> None:
@@ -264,6 +320,9 @@ def check_root_readme(errors: list[str]) -> None:
 
     if "```mermaid" not in text:
         errors.append("README.md is missing a Mermaid roadmap")
+
+    if "[Repository Index](REPO_INDEX.md)" not in text:
+        errors.append("README.md must link to REPO_INDEX.md")
 
 
 def check_folder_readmes(errors: list[str]) -> None:
@@ -334,6 +393,13 @@ def check_learning_sections(markdown_files: list[Path], errors: list[str]) -> No
                 errors.append(f"{rel(path)} is missing {label}")
 
 
+def check_tools(errors: list[str]) -> None:
+    tools_dir = ROOT / "tools"
+    missing = sorted(name for name in EXPECTED_TOOL_FILES if not (tools_dir / name).exists())
+    for name in missing:
+        errors.append(f"Missing expected tool: tools/{name}")
+
+
 def main() -> int:
     errors: list[str] = []
     markdown_files = iter_markdown_files()
@@ -345,6 +411,7 @@ def main() -> int:
     check_numbering(markdown_files, errors)
     check_navigation(markdown_files, errors)
     check_learning_sections(markdown_files, errors)
+    check_tools(errors)
 
     if errors:
         print("Markdown quality issues found:")

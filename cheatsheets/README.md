@@ -2,49 +2,59 @@
 
 ## Overview
 
-Compact review pages for quickly refreshing major system design topics.
+Compact revision sheets for system design basics, networking, APIs, databases, caching, scalability, distributed systems, messaging, storage, reliability, observability, security, HLD, LLD, and interview strategy.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Cheatsheets are for final review, not first learning. They compress decision rules, traps, and interview reminders into a quick format.
+
+## Who Should Read This Section
+
+Use this section before mocks, interviews, or rereads of a topic you already know.
+
+## What to Know Before Starting
+
+Read the full topic folders first so the compressed notes have context.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Review the cheatsheet after completing the matching folder.
+2. Turn each rule into a product example.
+3. Use the final checklist before timed practice.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Recall decision rules quickly.
+- Avoid common traps under time pressure.
+- Use concise language for tradeoffs.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Every cheatsheet line should map to a requirement, risk, and metric.
-- Use these files for recall after deeper study, not as substitutes for case-study practice.
-- If a row feels generic, apply it to a concrete case before marking it learned.
+- Every rule can be explained with an example.
+- The sheet helps recall without replacing deeper study.
+- Review leads to a clearer mock answer.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Pick one cheatsheet and convert five bullets into interview-ready sentences.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Review]
+    N2[Rule]
+    N3[Example]
+    N4[Trap]
+    N5[Checklist]
+    N6[Mock]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -67,25 +77,37 @@ flowchart LR
 
 ## Files
 
-- [System Design Basics Cheatsheet](01-system-design-basics-cheatsheet.md)
-- [Networking Cheatsheet](02-networking-cheatsheet.md)
-- [API Design Cheatsheet](03-api-design-cheatsheet.md)
-- [Database Cheatsheet](04-database-cheatsheet.md)
-- [Caching Cheatsheet](05-caching-cheatsheet.md)
-- [Scalability Cheatsheet](06-scalability-cheatsheet.md)
-- [Distributed Systems Cheatsheet](07-distributed-systems-cheatsheet.md)
-- [Messaging Cheatsheet](08-messaging-cheatsheet.md)
-- [Storage Cheatsheet](09-storage-cheatsheet.md)
-- [Reliability Cheatsheet](10-reliability-cheatsheet.md)
-- [Observability Cheatsheet](11-observability-cheatsheet.md)
-- [Security Cheatsheet](12-security-cheatsheet.md)
-- [HLD Cheatsheet](13-hld-cheatsheet.md)
-- [LLD Cheatsheet](14-lld-cheatsheet.md)
-- [Interview Cheatsheet](15-interview-cheatsheet.md)
+| File | Purpose |
+|---|---|
+| [System Design Basics Cheatsheet](01-system-design-basics-cheatsheet.md) | Fast revision cheatsheet |
+| [Networking Cheatsheet](02-networking-cheatsheet.md) | Fast revision cheatsheet |
+| [API Design Cheatsheet](03-api-design-cheatsheet.md) | Fast revision cheatsheet |
+| [Database Cheatsheet](04-database-cheatsheet.md) | Fast revision cheatsheet |
+| [Caching Cheatsheet](05-caching-cheatsheet.md) | Fast revision cheatsheet |
+| [Scalability Cheatsheet](06-scalability-cheatsheet.md) | Fast revision cheatsheet |
+| [Distributed Systems Cheatsheet](07-distributed-systems-cheatsheet.md) | Fast revision cheatsheet |
+| [Messaging Cheatsheet](08-messaging-cheatsheet.md) | Fast revision cheatsheet |
+| [Storage Cheatsheet](09-storage-cheatsheet.md) | Fast revision cheatsheet |
+| [Reliability Cheatsheet](10-reliability-cheatsheet.md) | Fast revision cheatsheet |
+| [Observability Cheatsheet](11-observability-cheatsheet.md) | Fast revision cheatsheet |
+| [Security Cheatsheet](12-security-cheatsheet.md) | Fast revision cheatsheet |
+| [HLD Cheatsheet](13-hld-cheatsheet.md) | Fast revision cheatsheet |
+| [LLD Cheatsheet](14-lld-cheatsheet.md) | Fast revision cheatsheet |
+| [Interview Cheatsheet](15-interview-cheatsheet.md) | Fast revision cheatsheet |
+
+## What You Should Know After Finishing
+
+- Review important ideas quickly.
+- Strengthen last-mile interview preparation.
+- Reduce vague explanations in mocks.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [System Design Basics Cheatsheet](01-system-design-basics-cheatsheet.md).
 
 ---
 ## Navigation

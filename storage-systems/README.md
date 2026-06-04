@@ -2,49 +2,59 @@
 
 ## Overview
 
-Object, file, block, blob, content-addressed, distributed file, video, log, and selection patterns.
+Object, file, block, blob, content-addressed, distributed file, video, log storage, and storage selection.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Storage choices shape durability, access latency, cost, retention, compliance, and rebuild strategy. Large systems often fail because bytes and metadata are treated the same.
+
+## Who Should Read This Section
+
+Use this section when the design stores media, files, logs, backups, or large immutable objects.
+
+## What to Know Before Starting
+
+Know basic database and caching concepts.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Separate metadata from large binary content.
+2. Compare storage models by access pattern, durability, latency, and cost.
+3. Explain lifecycle, retention, compaction, and restore paths.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Choose object, file, block, or log storage from workload needs.
+- Explain durability, availability, consistency, and cost tradeoffs.
+- Connect storage to CDN, indexing, backup, and compliance.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Tie the topic to a concrete workflow before memorizing terms.
-- Explain ownership, tradeoff, failure behavior, and operational signal.
-- Use the mini exercises and common mistakes to pressure-test understanding.
+- The storage type matches the dominant access pattern.
+- Retention and recovery behavior are explicit.
+- Metadata and bytes have separate ownership.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Design storage for user uploads, thumbnails, video segments, and audit logs. State which stores are source-of-truth.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Metadata]
+    N2[Bytes]
+    N3[Access]
+    N4[Durability]
+    N5[Lifecycle]
+    N6[Recovery]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -62,20 +72,32 @@ flowchart LR
 
 ## Files
 
-- [Storage Basics](01-storage-basics.md)
-- [Object Storage](02-object-storage.md)
-- [File Storage](03-file-storage.md)
-- [Block Storage](04-block-storage.md)
-- [Blob Storage](05-blob-storage.md)
-- [Content Addressed Storage](06-content-addressed-storage.md)
-- [Distributed File Systems](07-distributed-file-systems.md)
-- [Storage for Video](08-storage-for-video.md)
-- [Storage for Logs](09-storage-for-logs.md)
-- [Storage Selection Guide](10-storage-selection-guide.md)
+| File | Purpose |
+|---|---|
+| [Storage Basics](01-storage-basics.md) | Foundational concept note |
+| [Object Storage](02-object-storage.md) | Concept note |
+| [File Storage](03-file-storage.md) | Concept note |
+| [Block Storage](04-block-storage.md) | Concept note |
+| [Blob Storage](05-blob-storage.md) | Concept note |
+| [Content Addressed Storage](06-content-addressed-storage.md) | Concept note |
+| [Distributed File Systems](07-distributed-file-systems.md) | Concept note |
+| [Storage for Video](08-storage-for-video.md) | Concept note |
+| [Storage for Logs](09-storage-for-logs.md) | Concept note |
+| [Storage Selection Guide](10-storage-selection-guide.md) | Decision guide |
+
+## What You Should Know After Finishing
+
+- Select storage systems with confidence.
+- Separate blobs, metadata, indexes, and logs.
+- Discuss durability and cost during case studies.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [Storage Basics](01-storage-basics.md).
 
 ---
 ## Navigation

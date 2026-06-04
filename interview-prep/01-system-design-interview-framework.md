@@ -102,7 +102,6 @@ This file turns system design knowledge into interview behavior. Use it to pract
 
 **Common traps:** Skipping privacy filtering in derived timelines.
 
-
 ## Answer Calibration Rubric
 
 | Signal | Calibration |

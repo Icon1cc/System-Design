@@ -102,7 +102,6 @@ This file turns system design knowledge into interview behavior. Use it to pract
 
 **Common traps:** Confusing complexity with seniority.
 
-
 ## Answer Calibration Rubric
 
 | Signal | Calibration |

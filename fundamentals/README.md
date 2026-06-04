@@ -2,55 +2,59 @@
 
 ## Overview
 
-Core vocabulary, workflows, state, latency, reliability, scalability, and interview mindset.
+Core vocabulary for users, workflows, state, latency, reliability, scalability, and the interview mindset.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+System design gets easier when every later topic can be tied back to a user promise, a source of truth, and a failure mode. This folder builds that base before introducing specialized infrastructure.
+
+## Who Should Read This Section
+
+Start here if you are new to system design, returning after a break, or struggling to explain why components exist in a design.
+
+## What to Know Before Starting
+
+Basic programming experience and familiarity with client and server applications are enough.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Read the files in numeric order because each term depends on the previous mental model.
+2. After each file, explain the user workflow, state boundary, and failure path without notes.
+3. Draw one small request path before moving to the next file.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Clarify users, workflows, and success criteria before drawing infrastructure.
+- Name the source of truth, derived data, and first scaling limit.
+- Explain latency, availability, reliability, and statefulness in plain language.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Tie the topic to a concrete workflow before memorizing terms.
-- Explain ownership, tradeoff, failure behavior, and operational signal.
-- Use the mini exercises and common mistakes to pressure-test understanding.
+- You can define each term with a real product example.
+- You can explain what changes at 10x traffic.
+- You can state one metric that proves the design is healthy.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
-
-## Beginner Progression
-
-- Start with users, workflows, data, latency, availability, and scaling vocabulary.
-- Practice by explaining one request path without naming any vendor technology.
-- Advance only when you can describe the source of truth, failure path, and tradeoff in plain language.
+Pick a familiar app and describe it using users, clients, servers, state, latency, availability, scaling, and one failure scenario.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Users]
+    N2[Workflows]
+    N3[State]
+    N4[Latency]
+    N5[Scale]
+    N6[Failure]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -68,20 +72,32 @@ flowchart LR
 
 ## Files
 
-- [What Is System Design](01-what-is-system-design.md)
-- [Why System Design Matters](02-why-system-design-matters.md)
-- [How the Internet Works](03-how-the-internet-works.md)
-- [Client Server Model](04-client-server-model.md)
-- [Latency Throughput Bandwidth](05-latency-throughput-bandwidth.md)
-- [Availability Reliability Scalability](06-availability-reliability-scalability.md)
-- [Stateful vs Stateless Systems](07-stateful-vs-stateless-systems.md)
-- [Synchronous vs Asynchronous Communication](08-synchronous-vs-asynchronous-communication.md)
-- [Horizontal vs Vertical Scaling](09-horizontal-vs-vertical-scaling.md)
-- [System Design Interview Mindset](10-system-design-interview-mindset.md)
+| File | Purpose |
+|---|---|
+| [What Is System Design](01-what-is-system-design.md) | Concept note |
+| [Why System Design Matters](02-why-system-design-matters.md) | Concept note |
+| [How the Internet Works](03-how-the-internet-works.md) | Concept note |
+| [Client Server Model](04-client-server-model.md) | Concept note |
+| [Latency Throughput Bandwidth](05-latency-throughput-bandwidth.md) | Concept note |
+| [Availability Reliability Scalability](06-availability-reliability-scalability.md) | Concept note |
+| [Stateful vs Stateless Systems](07-stateful-vs-stateless-systems.md) | Concept note |
+| [Synchronous vs Asynchronous Communication](08-synchronous-vs-asynchronous-communication.md) | Concept note |
+| [Horizontal vs Vertical Scaling](09-horizontal-vs-vertical-scaling.md) | Concept note |
+| [System Design Interview Mindset](10-system-design-interview-mindset.md) | Concept note |
+
+## What You Should Know After Finishing
+
+- Explain system design as a set of explicit tradeoffs.
+- Use consistent vocabulary across later folders.
+- Avoid jumping to tools before requirements.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [What Is System Design](01-what-is-system-design.md).
 
 ---
 ## Navigation

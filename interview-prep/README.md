@@ -2,49 +2,59 @@
 
 ## Overview
 
-Frameworks, requirements, estimation, API and database choices, caching, scaling, drawing, tradeoffs, follow-ups, and senior signals.
+Interview framework, requirements gathering, capacity estimation, APIs, database and caching choices, scaling choices, tradeoff discussion, architecture drawing, follow-ups, senior signals, and final revision.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Interview preparation converts knowledge into clear communication under time pressure. This folder focuses on pacing, structure, explanations, and common traps.
+
+## Who Should Read This Section
+
+Use this section when interviews are scheduled or when your designs are technically correct but hard to present.
+
+## What to Know Before Starting
+
+Understand the core system design topics and have attempted at least a few case studies.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Practice the interview framework until it feels natural.
+2. Memorize the order of questions, not a fixed architecture.
+3. Use rubrics and red flags to evaluate your own answers.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Clarify scope before designing.
+- Estimate only numbers that influence architecture.
+- Explain tradeoffs, follow-ups, and senior-level judgment clearly.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Tie the topic to a concrete workflow before memorizing terms.
-- Explain ownership, tradeoff, failure behavior, and operational signal.
-- Use the mini exercises and common mistakes to pressure-test understanding.
+- You can drive a 45-minute round without losing structure.
+- You can recover when an interviewer changes constraints.
+- You can summarize the accepted tradeoff in a concise close.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Record a seven-minute answer for one case study and score it against the framework.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Clarify]
+    N2[Estimate]
+    N3[Design]
+    N4[Deep Dive]
+    N5[Tradeoff]
+    N6[Close]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -67,25 +77,37 @@ flowchart LR
 
 ## Files
 
-- [System Design Interview Framework](01-system-design-interview-framework.md)
-- [Requirements Gathering](02-requirements-gathering.md)
-- [Capacity Estimation](03-capacity-estimation.md)
-- [Back of the Envelope Calculations](04-back-of-the-envelope-calculations.md)
-- [API Design for Interviews](05-api-design-for-interviews.md)
-- [Database Choice for Interviews](06-database-choice-for-interviews.md)
-- [Caching Choice for Interviews](07-caching-choice-for-interviews.md)
-- [Scaling Choice for Interviews](08-scaling-choice-for-interviews.md)
-- [Tradeoff Discussion](09-tradeoff-discussion.md)
-- [How to Draw Architecture](10-how-to-draw-architecture.md)
-- [How to Handle Follow Ups](11-how-to-handle-follow-ups.md)
-- [Common Big Tech Patterns](12-common-big-tech-patterns.md)
-- [Senior Engineer Signals](13-senior-engineer-signals.md)
-- [Red Flags in System Design Interviews](14-red-flags-in-system-design-interviews.md)
-- [Final Revision Checklist](15-final-revision-checklist.md)
+| File | Purpose |
+|---|---|
+| [System Design Interview Framework](01-system-design-interview-framework.md) | Concept note |
+| [Requirements Gathering](02-requirements-gathering.md) | Concept note |
+| [Capacity Estimation](03-capacity-estimation.md) | Concept note |
+| [Back of the Envelope Calculations](04-back-of-the-envelope-calculations.md) | Concept note |
+| [API Design for Interviews](05-api-design-for-interviews.md) | Concept note |
+| [Database Choice for Interviews](06-database-choice-for-interviews.md) | Decision guide |
+| [Caching Choice for Interviews](07-caching-choice-for-interviews.md) | Decision guide |
+| [Scaling Choice for Interviews](08-scaling-choice-for-interviews.md) | Decision guide |
+| [Tradeoff Discussion](09-tradeoff-discussion.md) | Concept note |
+| [How to Draw Architecture](10-how-to-draw-architecture.md) | Concept note |
+| [How to Handle Follow Ups](11-how-to-handle-follow-ups.md) | Concept note |
+| [Common Big Tech Patterns](12-common-big-tech-patterns.md) | Concept note |
+| [Senior Engineer Signals](13-senior-engineer-signals.md) | Concept note |
+| [Red Flags in System Design Interviews](14-red-flags-in-system-design-interviews.md) | Concept note |
+| [Final Revision Checklist](15-final-revision-checklist.md) | Concept note |
+
+## What You Should Know After Finishing
+
+- Communicate designs clearly.
+- Avoid common interview traps.
+- Show senior engineering signals during follow-ups.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [System Design Interview Framework](01-system-design-interview-framework.md).
 
 ---
 ## Navigation

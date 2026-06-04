@@ -2,55 +2,59 @@
 
 ## Overview
 
-Logging, metrics, tracing, alerting, dashboards, user monitoring, and distributed debugging.
+Logging, metrics, tracing, alerting, dashboards, user experience monitoring, and debugging distributed systems.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+You cannot operate what you cannot understand. Observability connects architecture decisions to production behavior and user impact.
+
+## Who Should Read This Section
+
+Use this section when you need to debug, monitor, or explain how operators know a system is healthy.
+
+## What to Know Before Starting
+
+Understand request flow, service boundaries, and failure handling.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Separate logs, metrics, traces, events, and dashboards by purpose.
+2. Define golden signals for one real workflow.
+3. Trace one user request across services and async work.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Add observability to every critical path, not as a final checkbox.
+- Explain p95, p99, saturation, error budget, and queue lag.
+- State what alert fires first and what an operator does next.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Tie the topic to a concrete workflow before memorizing terms.
-- Explain ownership, tradeoff, failure behavior, and operational signal.
-- Use the mini exercises and common mistakes to pressure-test understanding.
+- Every critical workflow has latency, error, saturation, and correctness signals.
+- Traces connect synchronous and asynchronous work where practical.
+- Alerts are actionable and tied to user impact.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
-
-## Senior Review Lens
-
-- Design observability around questions operators need to answer during incidents.
-- Connect logs, metrics, traces, dashboards, alerts, and sampling to concrete workflows.
-- A senior answer avoids vanity dashboards and names actionability, cost, and data retention.
+Define logs, metrics, traces, dashboards, and alerts for a chat message send path.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Logs]
+    N2[Metrics]
+    N3[Traces]
+    N4[Dashboards]
+    N5[Alerts]
+    N6[Runbooks]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -67,19 +71,31 @@ flowchart LR
 
 ## Files
 
-- [Observability Basics](01-observability-basics.md)
-- [Logging](02-logging.md)
-- [Metrics](03-metrics.md)
-- [Tracing](04-tracing.md)
-- [Alerting](05-alerting.md)
-- [Dashboards](06-dashboards.md)
-- [Monitoring User Experience](07-monitoring-user-experience.md)
-- [Debugging Distributed Systems](08-debugging-distributed-systems.md)
-- [Observability Interview Patterns](09-observability-interview-patterns.md)
+| File | Purpose |
+|---|---|
+| [Observability Basics](01-observability-basics.md) | Foundational concept note |
+| [Logging](02-logging.md) | Concept note |
+| [Metrics](03-metrics.md) | Concept note |
+| [Tracing](04-tracing.md) | Concept note |
+| [Alerting](05-alerting.md) | Concept note |
+| [Dashboards](06-dashboards.md) | Concept note |
+| [Monitoring User Experience](07-monitoring-user-experience.md) | Concept note |
+| [Debugging Distributed Systems](08-debugging-distributed-systems.md) | Concept note |
+| [Observability Interview Patterns](09-observability-interview-patterns.md) | Interview pattern review |
+
+## What You Should Know After Finishing
+
+- Instrument designs with practical signals.
+- Debug failures across service boundaries.
+- Explain operational readiness in interviews.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [Observability Basics](01-observability-basics.md).
 
 ---
 ## Navigation

@@ -2,77 +2,86 @@
 
 ## Overview
 
-Diagram guidance for communicating architecture clearly during study and interviews.
+Diagram rules for communicating architecture, data ownership, async boundaries, failure paths, and operational signals clearly.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+A diagram is useful only when it makes the design easier to explain. Good diagrams show ownership, data flow, dependencies, and the one or two boundaries that matter most.
+
+## Who Should Read This Section
+
+Use this section when your architecture diagrams are too vague, too crowded, or disconnected from the text.
+
+## What to Know Before Starting
+
+Understand the system you are drawing and the user workflow it supports.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Draw the user workflow before infrastructure details.
+2. Mark source-of-truth stores, derived systems, queues, caches, and external providers differently.
+3. Keep the diagram small enough to explain in one minute.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Use diagrams to guide the conversation, not to decorate the answer.
+- Keep labels specific to ownership and responsibility.
+- Ensure the diagram matches APIs, data model, and failure behavior.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Every diagram should show source of truth, derived state, async boundaries, and external dependencies when they matter.
-- Labels should name ownership rather than generic services.
-- The diagram must match APIs, data model, and failure behavior in the text.
+- The diagram has no generic service labels when a specific owner is known.
+- Source-of-truth and derived state are distinguishable.
+- Failure-relevant boundaries are visible.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
-
-## Diagram Quality Rules
-
-- Draw the user-facing workflow before drawing infrastructure details.
-- Label source-of-truth stores differently from caches, queues, indexes, and analytics stores.
-- Show asynchronous paths with queues or event streams when completion can lag.
-- Keep diagrams small enough to explain in one minute.
-- Add failure-relevant boundaries: external providers, regional edges, auth checks, and derived stores.
-- Make the diagram match the APIs and data model in the text.
-
-## Diagram Review Checklist
-
-| Problem | Better fix |
-|---|---|
-| Too many generic boxes | Replace labels like service and database with ownership: payment intent service, ledger, idempotency store. |
-| Missing data ownership | Mark the source of truth and derived systems explicitly. |
-| No failure path | Add the queue, retry worker, fallback, or degradation path that matters most. |
-| Unclear scale story | Show partitioning, fanout, cache placement, or regional boundary only where it changes the design. |
-| Diagram contradicts text | Update the diagram or the explanation before practicing the answer. |
+Redraw a case-study diagram with fewer boxes, clearer ownership labels, and one explicit failure or async path.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Workflow]
+    N2[Ownership]
+    N3[Data]
+    N4[Async]
+    N5[Failure]
+    N6[Signal]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
 
-1. Use this folder README as the entry point for this topic area.
+1. Use this README as the entry point for this support area.
 
 ## Files
 
-- No numbered learning files are currently stored here.
+| File | Purpose |
+|---|---|
+| This folder README | Diagram guidance and review checklist |
+
+## Diagram Review Checklist
+
+| Problem | Better fix |
+|---|---|
+| Too many generic boxes | Replace labels like service and database with ownership labels such as payment intent service, ledger, or idempotency store. |
+| Missing data ownership | Mark the source of truth and derived systems explicitly. |
+| No failure path | Add the queue, retry worker, fallback, or degradation path that matters most. |
+| Unclear scale story | Show partitioning, fanout, cache placement, or regional boundary only where it changes the design. |
+| Diagram contradicts text | Update the diagram or the explanation before practicing the answer. |
+
+## What You Should Know After Finishing
+
+- Create readable GitHub Mermaid diagrams.
+- Use diagrams to explain tradeoffs.
+- Avoid diagrams that contradict the written design.
 
 ## Back to Root
 

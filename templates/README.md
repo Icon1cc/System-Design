@@ -2,49 +2,59 @@
 
 ## Overview
 
-Reusable worksheets for interviews, HLD, LLD, capacity estimates, APIs, data models, tradeoffs, case studies, mocks, and ADRs.
+Reusable templates for system design interviews, HLD, LLD, capacity estimation, API design, data modeling, tradeoff analysis, case studies, mock self-review, and ADRs.
 
 ## Why This Folder Matters
 
-This folder turns broad system design knowledge into concrete decisions. Study it by connecting each topic to a user workflow, a source of truth, a scaling limit, a failure mode, and an operational signal.
+Templates prevent blank-page drift. They give repeatable structure while still requiring real requirements, tradeoffs, and design decisions.
+
+## Who Should Read This Section
+
+Use this section when practicing designs, reviewing mocks, or writing your own architecture notes.
+
+## What to Know Before Starting
+
+Understand the topic you are applying the template to.
 
 ## How to Study
 
-1. Read the files in numeric order.
-2. Explain each topic out loud without looking at the notes.
-3. Draw the main data flow or decision flow.
-4. Complete the mini exercise in each file.
-5. Revisit the common mistakes before practicing case studies or mocks.
+1. Fill templates by hand rather than only reading them.
+2. Remove sections that do not apply and explain why.
+3. Use the self-review template after every mock.
 
 ## Interview Focus
 
-- Start from requirements before naming components.
-- Name the source of truth and any derived state.
-- Explain latency, consistency, durability, cost, and operational tradeoffs.
-- Cover failure handling, security, and observability.
-- Close with the first bottleneck and the metric that would reveal it.
+- Use templates as structure, not as a script.
+- Keep assumptions visible.
+- Close with tradeoffs, risks, and follow-up handling.
 
 ## Quality Bar
 
 A strong pass through this folder should satisfy these checks:
 
-- Every template field should be filled with concrete assumptions, numbers, APIs, and tradeoffs.
-- Delete irrelevant sections rather than padding an answer.
-- Use templates to prevent omissions, not to force every design into the same shape.
+- The completed template contains real decisions.
+- Every section has a reason to exist.
+- The result is concise enough to explain aloud.
 
 ## Practice Exercise
 
-Pick one file from this folder and summarize it in five minutes. Include intuition, mechanism, why it matters, one example, one interview tradeoff, one common mistake, and one follow-up question.
+Fill the HLD template for a notification system and then reduce it to a five-minute verbal answer.
 
 ## Mermaid Map
 
 ```mermaid
 flowchart LR
-    Read[Read in order] --> Explain[Explain out loud]
-    Explain --> Draw[Draw the flow]
-    Draw --> Exercise[Do the mini exercise]
-    Exercise --> Review[Review mistakes]
-    Review --> Practice[Use in cases or mocks]
+    N1[Prompt]
+    N2[Template]
+    N3[Fill]
+    N4[Review]
+    N5[Revise]
+    N6[Explain]
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
 ```
 
 ## Recommended Reading Order
@@ -62,20 +72,32 @@ flowchart LR
 
 ## Files
 
-- [System Design Interview Template](01-system-design-interview-template.md)
-- [HLD Template](02-hld-template.md)
-- [LLD Template](03-lld-template.md)
-- [Capacity Estimation Template](04-capacity-estimation-template.md)
-- [API Design Template](05-api-design-template.md)
-- [Data Model Template](06-data-model-template.md)
-- [Tradeoff Analysis Template](07-tradeoff-analysis-template.md)
-- [Case Study Template](08-case-study-template.md)
-- [Mock Interview Self Review Template](09-mock-interview-self-review-template.md)
-- [Architecture Decision Record Template](10-architecture-decision-record-template.md)
+| File | Purpose |
+|---|---|
+| [System Design Interview Template](01-system-design-interview-template.md) | Reusable practice template |
+| [HLD Template](02-hld-template.md) | Reusable practice template |
+| [LLD Template](03-lld-template.md) | Reusable practice template |
+| [Capacity Estimation Template](04-capacity-estimation-template.md) | Reusable practice template |
+| [API Design Template](05-api-design-template.md) | Reusable practice template |
+| [Data Model Template](06-data-model-template.md) | Reusable practice template |
+| [Tradeoff Analysis Template](07-tradeoff-analysis-template.md) | Reusable practice template |
+| [Case Study Template](08-case-study-template.md) | Reusable practice template |
+| [Mock Interview Self Review Template](09-mock-interview-self-review-template.md) | Reusable practice template |
+| [Architecture Decision Record Template](10-architecture-decision-record-template.md) | Reusable practice template |
+
+## What You Should Know After Finishing
+
+- Practice with repeatable structure.
+- Improve self-review discipline.
+- Write clear architecture notes.
 
 ## Back to Root
 
 [Return to the root README](../README.md)
+
+## Start Here
+
+Begin with [System Design Interview Template](01-system-design-interview-template.md).
 
 ---
 ## Navigation
