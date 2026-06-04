@@ -2,91 +2,106 @@
 
 ## Purpose
 
-Tradeoff Discussion is a focused interview skill. It helps you convert architecture knowledge into a clear spoken design under time pressure.
+This file turns system design knowledge into interview behavior. Use it to practice realistic prompts, not memorized diagrams.
 
-## Beginner-Friendly Intuition
+## How to Practice
 
-A system design interview is a structured conversation, not a trivia contest. Your job is to discover the problem, make reasonable assumptions, design a system that satisfies the most important requirements, and explain the tradeoffs clearly.
-
-## Practical Framework
-
-1. Clarify the product workflow and the users.
-2. Separate functional requirements from non-functional requirements.
-3. Estimate scale only deeply enough to influence design.
-4. Define APIs and data models before naming infrastructure.
-5. Draw the high-level design and explain data flow.
-6. Discuss bottlenecks, failures, security, and observability.
-7. Summarize tradeoffs and possible next iterations.
-
-## Common Mistakes
-
-- Treating the interview as a memorized case study recital.
-- Spending too long on calculations that do not affect the architecture.
-- Adding every possible component instead of solving the stated problem.
-- Failing to explain why a tradeoff is acceptable.
+1. Read the question and answer out loud before looking at the strong answer.
+2. State assumptions and requirements first.
+3. Name the source of truth and the main data flow.
+4. Explain one bottleneck, one failure mode, one security concern, and one observability signal.
+5. Rewrite the weakest part of your answer.
 
 ## Interview Question Sections
 
+### Interview Question 33: Design a distributed cache.
 
-### Interview Question 1: How would you reason about tradeoff discussion?
+**Question:** Design a distributed cache.
 
-**Question:** Design a system where tradeoff discussion is the main architectural concern.
+**What interviewer is testing:** consistent hashing, replication, hot keys, node churn, and stampede protection.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Strong answer:** Use consistent hashing or proxy routing, replicate important keys, handle node joins/leaves, apply TTLs, and protect the database from mass misses.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Weak answer:** Use one cache node and assume it scales.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Follow-up questions:**
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+- How do nodes join?
+- How do you handle hot keys?
+- What happens after cache flush?
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Common traps:** Ignoring stampedes after cache loss.
 
-### Interview Question 2: How would you reason about tradeoff discussion?
+### Interview Question 34: Design backpressure for an overloaded service.
 
-**Question:** Design a system where tradeoff discussion is the main architectural concern.
+**Question:** Design backpressure for an overloaded service.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**What interviewer is testing:** overload control, bounded queues, load shedding, and client behavior.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Strong answer:** Define saturation signals, bound queues, shed low-priority requests, return explicit errors or slow producers, and recover gradually.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Weak answer:** Accept all requests until the process crashes.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Follow-up questions:**
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+- Which requests drop first?
+- What signal triggers backpressure?
+- How should clients retry?
 
-### Interview Question 3: How would you reason about tradeoff discussion?
+**Common traps:** Letting retries bypass backpressure.
 
-**Question:** Design a system where tradeoff discussion is the main architectural concern.
+### Interview Question 35: Design audit logs.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Question:** Design audit logs.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**What interviewer is testing:** security, integrity, retention, and queryability.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Strong answer:** Record actor, resource, action, timestamp, outcome, and correlation ID for sensitive actions. Store append-only logs with access control and retention.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Weak answer:** Log only errors and skip successful sensitive reads.
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Follow-up questions:**
+
+- Who can read audit logs?
+- How are logs protected?
+- How long are they retained?
+
+**Common traps:** Including secrets in audit payloads.
+
+### Interview Question 36: Migrate a monolith to microservices.
+
+**Question:** Migrate a monolith to microservices.
+
+**What interviewer is testing:** incremental migration, boundaries, data ownership, and rollback.
+
+**Strong answer:** Use strangler pattern, choose a clear capability, route a slice to the new service, migrate data carefully, verify parity, and retire old paths gradually.
+
+**Weak answer:** Rewrite the whole system at once.
+
+**Follow-up questions:**
+
+- Which service comes first?
+- How do you migrate data?
+- How do you roll back?
+
+**Common traps:** Splitting code while keeping shared mutable data.
 
 
-## Mini Exercise
-
-Pick one case study and explain it in seven minutes. Record yourself or write the transcript. Remove every sentence that names a technology without explaining the requirement it serves.
-
-## Mermaid Diagram
+## Practice Diagram
 
 ```mermaid
 flowchart LR
-    Clarify[Clarify requirements] --> Estimate[Estimate scale]
-    Estimate --> APIs[Define APIs]
-    APIs --> Data[Model data]
-    Data --> Design[Draw architecture]
-    Design --> Tradeoffs[Discuss tradeoffs]
-    Tradeoffs --> Summary[Summarize clearly]
+    Prompt[Prompt] --> Clarify[Clarify]
+    Clarify --> Data[Data model]
+    Data --> Architecture[Architecture]
+    Architecture --> DeepDive[Deep dive]
+    DeepDive --> Tradeoffs[Tradeoffs]
+    Tradeoffs --> Summary[Summary]
 ```
 
+## Mini Exercise
+
+Pick one question and answer it in seven minutes. Then write a three-sentence closing summary that names the tradeoff you accepted.
 ---
 ## Navigation
 

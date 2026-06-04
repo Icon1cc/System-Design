@@ -2,34 +2,43 @@
 
 ## Purpose
 
-Use this cheatsheet for fast revision after you have studied the detailed notes. It is intentionally compact, but every item should connect back to a real design decision.
+Use this as fast revision after studying the detailed notes. It is intentionally compact, but every point should connect to a real architecture decision.
 
-## Core Ideas
+## Core Rules
 
-| Decision Area | What to Ask | Common Choice | Risk |
-| --- | --- | --- | --- |
-| Requirements | What must the system do? | Clarify users and workflows | Building the wrong thing |
-| Scale | How much traffic and data? | Estimate peak read/write load | Overbuilding or underbuilding |
-| Data | What is the source of truth? | Choose model by access pattern | Wrong consistency model |
-| Latency | What feels fast enough? | Budget each hop | Hidden tail latency |
-| Failure | What breaks first? | Add retries and degradation | Retry storms |
-| Operations | How will we know? | Metrics, logs, traces, alerts | Blind production behavior |
+- Metrics show trends and saturation.
+- Logs explain important events.
+- Traces show request critical paths.
+- Alerts should be actionable and symptom-based.
+- Dashboards should answer operational questions.
 
-## Observability Rules of Thumb
+## Decision Table
 
-- Prefer a simple baseline design before adding distributed complexity.
-- Name the source of truth and the owner of every important data field.
-- Cache only when you can explain staleness and invalidation.
-- Use queues for burst smoothing and async work, not as a substitute for clear state.
-- Treat security and observability as first-class requirements.
+| Concept | Interview Use |
+| --- | --- |
+| Logs | Ask what problem it solves, what risk it adds, and how you would observe it in production. |
+| Metrics | Ask what problem it solves, what risk it adds, and how you would observe it in production. |
+| Traces | Ask what problem it solves, what risk it adds, and how you would observe it in production. |
+| Alerts | Ask what problem it solves, what risk it adds, and how you would observe it in production. |
+| Dashboards | Ask what problem it solves, what risk it adds, and how you would observe it in production. |
 
-## Interview Prompts
+## Common Tradeoffs
 
-- What is the main bottleneck?
-- What data can be stale and for how long?
-- What happens if a dependency fails?
-- How do you scale reads separately from writes?
-- What would you remove for a minimum viable design?
+| Choice | Improves | Costs |
+| --- | --- | --- |
+| Simple baseline | Speed, clarity, debuggability | Lower ceiling before next bottleneck |
+| Cache or derived view | Read latency and backend load | Staleness and invalidation complexity |
+| Queue or stream | Burst handling and decoupling | Delayed completion and duplicate handling |
+| Partitioning | Write or storage scale | Routing, rebalancing, and hot-key risk |
+| Stronger consistency | Correctness and user trust | Latency, coordination, or lower availability |
+
+## Interview Moves
+
+- Say the requirement before the component.
+- Name the source of truth before derived stores.
+- Explain one failure mode for every critical dependency.
+- Tie scale choices to rough numbers.
+- Close with the tradeoff you accepted.
 
 ## Mermaid Memory Map
 
@@ -40,14 +49,14 @@ mindmap
     Data
     Scale
     Failure
-    Operations
+    Security
+    Observability
     Tradeoffs
 ```
 
 ## Mini Exercise
 
-Take one case study and annotate it with this cheatsheet. Mark every place where a decision changes latency, consistency, cost, or reliability.
-
+Use this cheatsheet to review one case study. Mark every cache, queue, database, and external dependency with the tradeoff it introduces.
 ---
 ## Navigation
 

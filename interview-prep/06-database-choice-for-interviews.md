@@ -1,92 +1,107 @@
-# Database Choice for Interviews
+# Database Choice For Interviews
 
 ## Purpose
 
-Database Choice for Interviews is a focused interview skill. It helps you convert architecture knowledge into a clear spoken design under time pressure.
+This file turns system design knowledge into interview behavior. Use it to practice realistic prompts, not memorized diagrams.
 
-## Beginner-Friendly Intuition
+## How to Practice
 
-A system design interview is a structured conversation, not a trivia contest. Your job is to discover the problem, make reasonable assumptions, design a system that satisfies the most important requirements, and explain the tradeoffs clearly.
-
-## Practical Framework
-
-1. Clarify the product workflow and the users.
-2. Separate functional requirements from non-functional requirements.
-3. Estimate scale only deeply enough to influence design.
-4. Define APIs and data models before naming infrastructure.
-5. Draw the high-level design and explain data flow.
-6. Discuss bottlenecks, failures, security, and observability.
-7. Summarize tradeoffs and possible next iterations.
-
-## Common Mistakes
-
-- Treating the interview as a memorized case study recital.
-- Spending too long on calculations that do not affect the architecture.
-- Adding every possible component instead of solving the stated problem.
-- Failing to explain why a tradeoff is acceptable.
+1. Read the question and answer out loud before looking at the strong answer.
+2. State assumptions and requirements first.
+3. Name the source of truth and the main data flow.
+4. Explain one bottleneck, one failure mode, one security concern, and one observability signal.
+5. Rewrite the weakest part of your answer.
 
 ## Interview Question Sections
 
+### Interview Question 21: Estimate capacity for a social feed.
 
-### Interview Question 1: How would you reason about database choice for interviews?
+**Question:** Estimate capacity for a social feed.
 
-**Question:** Design a system where database choice for interviews is the main architectural concern.
+**What interviewer is testing:** back-of-envelope math that changes architecture.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Strong answer:** Estimate DAU, posts per user, reads per user, peak multiplier, payload size, storage growth, and fanout. Use numbers to justify timeline caches and hybrid fanout.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Weak answer:** Use random large numbers that do not affect decisions.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Follow-up questions:**
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+- Which estimate changes the design?
+- What is peak QPS?
+- How much storage grows daily?
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Common traps:** Doing math for show rather than design.
 
-### Interview Question 2: How would you reason about database choice for interviews?
+### Interview Question 22: Draw an architecture diagram in an interview.
 
-**Question:** Design a system where database choice for interviews is the main architectural concern.
+**Question:** Draw an architecture diagram in an interview.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**What interviewer is testing:** communication, ownership, synchronous and asynchronous boundaries.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Strong answer:** Draw clients, edge, services, caches, stores, queues, and external dependencies. Label source of truth, read path, write path, and async boundaries.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Weak answer:** Draw boxes without arrows or ownership.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Follow-up questions:**
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+- Where is the source of truth?
+- Which arrows are synchronous?
+- What fails first?
 
-### Interview Question 3: How would you reason about database choice for interviews?
+**Common traps:** Vague boxes such as "manager" or "processor."
 
-**Question:** Design a system where database choice for interviews is the main architectural concern.
+### Interview Question 23: Handle a follow-up that changes consistency requirements.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Question:** Handle a follow-up that changes consistency requirements.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**What interviewer is testing:** adaptability and tradeoff reasoning.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Strong answer:** Restate the new constraint, identify which assumption broke, modify the smallest affected part, and explain the new latency, availability, or complexity cost.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Weak answer:** Defend the original design no matter what changed.
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Follow-up questions:**
+
+- What if traffic is 100x?
+- What if writes need strong consistency?
+- What if one region fails?
+
+**Common traps:** Changing every component instead of the affected boundary.
+
+### Interview Question 24: Identify senior signals in a system design interview.
+
+**Question:** Identify senior signals in a system design interview.
+
+**What interviewer is testing:** judgment, operational awareness, and simplicity.
+
+**Strong answer:** Senior signals include scoping, data ownership, failure planning, migration paths, cost awareness, security, observability, and knowing what not to build.
+
+**Weak answer:** Add every advanced component to look impressive.
+
+**Follow-up questions:**
+
+- What would you build first?
+- What would you postpone?
+- How would you operate it?
+
+**Common traps:** Confusing complexity with seniority.
 
 
-## Mini Exercise
-
-Pick one case study and explain it in seven minutes. Record yourself or write the transcript. Remove every sentence that names a technology without explaining the requirement it serves.
-
-## Mermaid Diagram
+## Practice Diagram
 
 ```mermaid
 flowchart LR
-    Clarify[Clarify requirements] --> Estimate[Estimate scale]
-    Estimate --> APIs[Define APIs]
-    APIs --> Data[Model data]
-    Data --> Design[Draw architecture]
-    Design --> Tradeoffs[Discuss tradeoffs]
-    Tradeoffs --> Summary[Summarize clearly]
+    Prompt[Prompt] --> Clarify[Clarify]
+    Clarify --> Data[Data model]
+    Data --> Architecture[Architecture]
+    Architecture --> DeepDive[Deep dive]
+    DeepDive --> Tradeoffs[Tradeoffs]
+    Tradeoffs --> Summary[Summary]
 ```
 
+## Mini Exercise
+
+Pick one question and answer it in seven minutes. Then write a three-sentence closing summary that names the tradeoff you accepted.
 ---
 ## Navigation
 

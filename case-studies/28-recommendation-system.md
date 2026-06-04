@@ -2,63 +2,55 @@
 
 ## Problem Statement
 
-Design recommendation system for a large-scale product company. The system must support real users, production traffic, operational visibility, and graceful behavior during partial failure. The goal is not to name every possible technology; the goal is to build a coherent architecture from requirements to tradeoffs.
+Design a production-grade system that can generate personalized item suggestions. The system should support real users, high traffic, operational visibility, abuse resistance, and clear recovery behavior during partial failure.
 
 ## Functional Requirements
 
-- Users can create, read, update, or trigger the main workflow for recommendation system.
-- The system exposes clear APIs for clients and internal services.
-- The system stores durable records needed for correctness and auditability.
-- The system supports background processing for slow or high-volume work.
-- Operators can inspect important events and recover from common failures.
+- Support the primary workflow: generate personalized item suggestions.
+- Provide APIs for clients and internal services.
+- Persist durable state for recommendations, ownership, status, and auditability.
+- Support asynchronous work when processing is slow, bursty, or fanout-heavy.
+- Provide operator visibility into important state transitions and failures.
 
 ## Non-Functional Requirements
 
-- Availability target: the core read path should remain available during a single-node failure.
-- Latency target: common interactive requests should complete within a few hundred milliseconds when dependencies are healthy.
-- Scalability target: the design should support horizontal growth of stateless services.
-- Durability target: user-visible committed data should not be lost after acknowledgement.
-- Security target: authentication, authorization, encryption, and abuse controls must be explicit.
+- Keep common interactive requests within a few hundred milliseconds when dependencies are healthy.
+- Preserve acknowledged user-visible writes and make retries safe.
+- Scale stateless services horizontally.
+- Avoid a single hot partition for the dominant read or write path.
+- Enforce authentication, authorization, abuse protection, and data privacy.
 
 ## Assumptions
 
-Assume a public product with global users, uneven traffic, and read-heavy access unless the case naturally needs write-heavy behavior. Start with one region for clarity, then describe how to expand to multiple regions when availability, latency, or compliance requires it.
+Assume a global product with uneven traffic, mobile and web clients, and a first version deployed in one primary region. Expand to multiple regions only after naming which data can be replicated asynchronously and which data needs stronger coordination.
 
 ## Capacity Estimation
 
-A simple interview estimate is enough: define daily active users, requests per user per day, peak multiplier, average payload size, and retention. Convert those into reads per second, writes per second, storage growth per day, and bandwidth. Use the numbers to justify partitions, caches, queues, and replicas.
+Use numbers to shape the design:
 
-Example estimate:
-
-- 10 million daily active users.
-- 20 reads per user per day and 2 writes per user per day.
-- Peak traffic is 5 times average.
-- Average response payload is 5 KB.
-- Retain operational events for 30 to 90 days depending on risk.
+- Start with 10 million daily active users unless the interviewer gives another number.
+- Estimate average and peak reads, writes, storage growth, and bandwidth for recommendations.
+- Apply a 5x peak multiplier for traffic bursts.
+- Estimate the size of one stored record and one response payload.
+- Use the result to justify caches, partitions, queues, replicas, and retention limits.
 
 ## API Design
 
 ```text
-POST /v1/resources
-GET /v1/resources/{id}
-GET /v1/resources?cursor={cursor}&limit={limit}
-PUT /v1/resources/{id}
-DELETE /v1/resources/{id}
+GET /v1/recommendations
+POST /v1/events
+POST /v1/models/{id}/deploy
 ```
 
-Use idempotency keys for unsafe operations that clients may retry. Use cursor pagination for large lists. Return stable identifiers, explicit status fields, and timestamps so clients can reason about state transitions.
+Use idempotency keys for unsafe retryable operations. Use cursor pagination for large result sets. Return explicit status fields so clients can distinguish accepted, processing, failed, expired, and completed states.
 
 ## Data Model
 
-Core entities usually include:
+- `user_events(user_id, item_id, event_type)`
+- `features(entity_id, feature_name, value)`
+- `recommendation_lists(user_id, items, model_id)`
 
-- `users`: identity, status, and account metadata.
-- `resources`: durable records for the main object in recommendation system.
-- `events`: append-only operational or domain events.
-- `idempotency_keys`: request keys, response hashes, and expiry.
-- `audit_logs`: security-sensitive and business-critical changes.
-
-Choose indexes from access patterns, not from entity names. If the common query is by owner and creation time, index `(owner_id, created_at)` before inventing secondary systems.
+Indexes should follow access patterns. If users fetch by owner and time, index `(owner_id, created_at)`. If the hot path is direct lookup by identifier, make that identifier the primary lookup key. Keep audit and event records append-only where possible.
 
 ## High-Level Architecture
 
@@ -74,67 +66,66 @@ flowchart LR
 
 ## Detailed Component Design
 
-The API layer validates requests, authenticates callers, applies rate limits, and forwards accepted work to the core service. The core service owns business rules and writes the source of truth. Background workers handle slow tasks, fanout, aggregation, retries, and notification. A cache protects hot reads, while event streams decouple analytics and operational processing from the user request path.
+The API gateway authenticates callers, applies rate limits, validates request shape, and forwards accepted work. The core service owns business rules and writes the source of truth. Background workers handle retries, fanout, aggregation, moderation, indexing, notification, or external provider calls depending on the workflow. Derived systems such as caches, search indexes, analytics stores, and recommendation stores should be rebuildable from durable records or event logs.
 
 ## Database Choice
 
-Start with a relational database when correctness, constraints, transactions, and clear relationships matter. Consider a document, key-value, wide-column, search, or vector store only when the access pattern demands it. For this case, the primary store should be chosen by the strongest consistency requirement and the dominant query pattern.
+Event lake, feature store, model registry, and online serving store. The key interview move is to explain which data is the source of truth and which data is derived. Derived stores can lag; source-of-truth state needs stronger correctness and clearer recovery.
 
 ## Caching Strategy
 
-Cache hot reads with explicit TTLs and invalidation on writes when correctness requires it. Avoid caching data whose stale value would cause financial loss, security exposure, or irreversible user confusion. Use cache-aside for simple read optimization and write-through only when the cache must stay closely aligned with writes.
+Cache recommendation lists briefly; refresh after important user actions. Define cache keys, TTLs, invalidation events, and what stale data means to users. If stale data can cause financial, privacy, or safety harm, validate against the source of truth before committing the action.
 
 ## Scaling Strategy
 
-Scale stateless API and service nodes horizontally behind load balancers. Add read replicas for read-heavy database traffic, partition data when a single primary cannot handle writes or storage, and use queues to smooth bursts. Watch for hot keys, celebrity users, large tenants, and uneven regional traffic.
+Separate offline training, candidate generation, ranking, and serving. Add read replicas, partitions, queues, and regional deployment only when the estimates or failure requirements justify them. Watch for tenant skew, celebrity users, regional spikes, and write amplification.
 
 ## Reliability Strategy
 
-Use timeouts, retries with backoff, circuit breakers, health checks, and graceful degradation. Keep critical writes durable before acknowledging success. Make background processing idempotent so retries do not duplicate user-visible effects.
+Use timeouts, bounded retries with backoff and jitter, circuit breakers, health checks, bulkheads, and graceful degradation. Make background jobs idempotent. Store enough state to resume after crashes without duplicating user-visible effects.
 
 ## Security Considerations
 
-Authenticate every caller, authorize every sensitive operation, encrypt traffic in transit, encrypt sensitive data at rest, and store secrets outside code. Add abuse protection through rate limits, anomaly detection, audit logs, and least-privilege service credentials.
+Authenticate every caller, authorize every resource access, encrypt traffic, protect secrets, and record audit events for sensitive operations. Add abuse controls such as rate limits, anomaly detection, validation, and safe defaults for public content.
 
 ## Observability
 
-Track request rate, error rate, latency percentiles, queue depth, cache hit rate, database saturation, retry counts, and user-visible success. Use traces for cross-service debugging and structured logs for important state transitions.
+Track request rate, error rate, p50/p95/p99 latency, saturation, queue depth, retry counts, cache hit rate, database load, and user-visible success. Add trace IDs across synchronous calls and event IDs across asynchronous workflows.
 
 ## Bottlenecks
 
-Likely bottlenecks include the primary write store, hot cache keys, fanout jobs, large queries, slow third-party dependencies, and overloaded background workers. Each bottleneck should have a metric and a planned mitigation.
+The first bottleneck to watch is Freshness, feedback loops, and evaluation quality. Other common bottlenecks include hot keys, slow external dependencies, database write contention, large fanout, cache misses, and expensive queries.
 
 ## Tradeoffs
 
-- Strong consistency improves correctness but can increase latency and reduce availability during partitions.
-- Precomputing results improves read latency but makes writes and invalidation more complex.
-- Multi-region designs improve latency and resilience but complicate data ownership and conflict resolution.
-- Queues absorb bursts but introduce delayed processing and retry semantics.
+- Strong consistency protects correctness but can increase latency and reduce availability during partitions.
+- Precomputation lowers read latency but increases write complexity and invalidation risk.
+- Queues absorb bursts but introduce delayed completion and duplicate processing.
+- Multi-region serving improves latency but complicates data ownership and conflict handling.
 
 ## Interview Explanation Script
 
-"I will start by clarifying the core user workflow and the scale. Then I will design the API, data model, and high-level components. I will keep the write path correct first, add caching for hot reads, use queues for slow work, and discuss reliability, security, and observability. I will call out tradeoffs instead of pretending one design is perfect."
+"I will clarify the core workflow and scale, then design APIs and the data model before drawing infrastructure. I will keep source-of-truth writes correct, use derived systems for speed, isolate slow work asynchronously, and explain how the design handles retries, failure, security, and observability."
 
 ## Follow-Up Questions
 
-- What changes if traffic becomes write-heavy instead of read-heavy?
-- What data must be strongly consistent?
-- How would you support multiple regions?
-- What metrics would trigger scaling or incident response?
-- How would you prevent abuse or fraud?
+- Which data must be strongly consistent and which data can lag?
+- What changes if traffic is 10 times larger?
+- How would this design work across multiple regions?
+- What is the first metric that would alert you to a bad user experience?
+- How would you backfill, reprocess, or rebuild derived data?
 
 ## Common Mistakes
 
-- Starting with a vendor product before requirements are clear.
-- Drawing components without explaining data ownership.
-- Ignoring retries, idempotency, and duplicate events.
-- Forgetting operational metrics and alerting.
-- Treating security as an afterthought.
+- Designing derived caches or indexes as if they were the source of truth.
+- Ignoring duplicate requests, retries, and idempotency.
+- Skipping access control and abuse prevention.
+- Forgetting to explain why the database choice fits the access pattern.
+- Drawing asynchronous components without explaining ordering and replay.
 
 ## Mini Exercise
 
-Redo this design with one changed constraint: either 10 times more traffic, strict multi-region availability, or a hard requirement for strong consistency. Write down which component changes first and why.
-
+Change one constraint: 10x traffic, strict multi-region availability, or strong consistency for the main write. Explain exactly which component changes first and which tradeoff becomes worse.
 ---
 ## Navigation
 

@@ -7,15 +7,45 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "REPO_INDEX.md"
+ACRONYMS = {
+    "ai": "AI",
+    "api": "API",
+    "apis": "APIs",
+    "cdn": "CDN",
+    "cqrs": "CQRS",
+    "dns": "DNS",
+    "faq": "FAQ",
+    "grpc": "gRPC",
+    "hld": "HLD",
+    "http": "HTTP",
+    "jwt": "JWT",
+    "lld": "LLD",
+    "llm": "LLM",
+    "ml": "ML",
+    "rag": "RAG",
+    "rest": "REST",
+    "sql": "SQL",
+    "url": "URL",
+}
 
 
 def title_for(path: Path) -> str:
     if path.name == "README.md" and path.parent != ROOT:
         return f"{path.parent.name}/README.md"
     stem = path.stem
-    if stem[:3].isdigit() and stem[2] == "-":
+    if len(stem) > 3 and stem[:2].isdigit() and stem[2] == "-":
         stem = stem[3:]
-    return stem.replace("-", " ").title()
+    words = stem.replace("_", "-").split("-")
+    formatted: list[str] = []
+    for index, word in enumerate(words):
+        lower = word.lower()
+        if lower in ACRONYMS:
+            formatted.append(ACRONYMS[lower])
+        elif lower in {"and", "or", "vs", "for", "to", "in", "of", "the", "at"} and index:
+            formatted.append(lower)
+        else:
+            formatted.append(lower.capitalize())
+    return " ".join(formatted)
 
 
 def markdown_files() -> list[Path]:

@@ -2,78 +2,77 @@
 
 ## How to Use This Quiz
 
-Answer the questions without looking at notes, then read the explanations. If you miss more than three questions, revisit the matching learning folder before moving on.
+Answer without looking at notes. Then read every explanation, including the questions you got right. The goal is to strengthen reasoning, not only recall terms.
 
 ## Questions
 
-1. In scalability, what is the safest first step before choosing a technology?
-   A. Pick the most popular tool
-   B. Clarify requirements and access patterns
-   C. Add every component from a large architecture
-   D. Optimize for the rarest edge case
-2. In scalability, what is the safest first step before choosing a technology?
-   A. Pick the most popular tool
-   B. Clarify requirements and access patterns
-   C. Add every component from a large architecture
-   D. Optimize for the rarest edge case
-3. In scalability, what is the safest first step before choosing a technology?
-   A. Pick the most popular tool
-   B. Clarify requirements and access patterns
-   C. Add every component from a large architecture
-   D. Optimize for the rarest edge case
-4. In scalability, what is the safest first step before choosing a technology?
-   A. Pick the most popular tool
-   B. Clarify requirements and access patterns
-   C. Add every component from a large architecture
-   D. Optimize for the rarest edge case
-5. In scalability, what is the safest first step before choosing a technology?
-   A. Pick the most popular tool
-   B. Clarify requirements and access patterns
-   C. Add every component from a large architecture
-   D. Optimize for the rarest edge case
-6. In scalability, what is the safest first step before choosing a technology?
-   A. Pick the most popular tool
-   B. Clarify requirements and access patterns
-   C. Add every component from a large architecture
-   D. Optimize for the rarest edge case
-7. In scalability, what is the safest first step before choosing a technology?
-   A. Pick the most popular tool
-   B. Clarify requirements and access patterns
-   C. Add every component from a large architecture
-   D. Optimize for the rarest edge case
-8. In scalability, what is the safest first step before choosing a technology?
-   A. Pick the most popular tool
-   B. Clarify requirements and access patterns
-   C. Add every component from a large architecture
-   D. Optimize for the rarest edge case
-9. In scalability, what is the safest first step before choosing a technology?
-   A. Pick the most popular tool
-   B. Clarify requirements and access patterns
-   C. Add every component from a large architecture
-   D. Optimize for the rarest edge case
-10. In scalability, what is the safest first step before choosing a technology?
-   A. Pick the most popular tool
-   B. Clarify requirements and access patterns
-   C. Add every component from a large architecture
-   D. Optimize for the rarest edge case
+1. In scalability, what should you clarify first?
+   A. The user workflow and success criteria
+   B. The newest database product
+   C. The cloud vendor region
+   D. The final class names
+2. In scalability, what does a source of truth mean?
+   A. The durable place that owns correct state
+   B. Any cache with recent data
+   C. A dashboard screenshot
+   D. A frontend field name
+3. In scalability, why use idempotency?
+   A. To make retries safe from duplicate effects
+   B. To make requests slower
+   C. To avoid authentication
+   D. To remove all databases
+4. In scalability, when is caching risky?
+   A. When stale data can cause incorrect or unsafe actions
+   B. When reads are repeated
+   C. When data has a clear TTL
+   D. When the cache key is stable
+5. In scalability, what does a queue improve?
+   A. Burst smoothing and producer-consumer decoupling
+   B. Immediate strong consistency
+   C. Zero-latency processing
+   D. Automatic security
+6. In scalability, what is a common scaling bottleneck?
+   A. A hot key or partition receiving uneven traffic
+   B. A well-distributed shard key
+   C. A small static asset
+   D. A documented API contract
+7. In scalability, why track p95 or p99 latency?
+   A. Tail latency shapes real user experience under fanout and load
+   B. It always equals average latency
+   C. It replaces correctness checks
+   D. It proves a database is relational
+8. In scalability, what should alerts represent?
+   A. User-impacting symptoms or exhausted error budgets
+   B. Every debug log line
+   C. Only CPU temperature
+   D. Only successful requests
+9. In scalability, what is least privilege?
+   A. Giving services only the permissions they need
+   B. Sharing one admin token everywhere
+   C. Skipping authorization for internal APIs
+   D. Encrypting only logs
+10. In scalability, how should tradeoffs be presented?
+   A. State the benefit, cost, monitoring signal, and revisit condition
+   B. Claim the design has no downside
+   C. List tools alphabetically
+   D. Avoid mentioning failure
 
 ## Answer Key and Explanations
 
-1. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
-2. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
-3. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
-4. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
-5. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
-6. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
-7. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
-8. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
-9. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
-10. **B. Clarify requirements and access patterns.** Explanation: system design choices should follow user workflows, data ownership, scale, latency, consistency, and failure requirements. Choosing technology first usually hides the actual tradeoff.
+1. **A. The user workflow and success criteria.** Explanation: Clarifying workflow and success criteria prevents technology-driven designs. In scalability, this principle keeps the design tied to real requirements instead of memorized components.
+2. **A. The durable place that owns correct state.** Explanation: Derived systems can be rebuilt; the source of truth owns correctness. In scalability, this principle keeps the design tied to real requirements instead of memorized components.
+3. **A. To make retries safe from duplicate effects.** Explanation: Retries happen in real systems, so unsafe operations need duplicate protection. In scalability, this principle keeps the design tied to real requirements instead of memorized components.
+4. **A. When stale data can cause incorrect or unsafe actions.** Explanation: Caching must define freshness and invalidation. In scalability, this principle keeps the design tied to real requirements instead of memorized components.
+5. **A. Burst smoothing and producer-consumer decoupling.** Explanation: Queues delay work and require retry handling. In scalability, this principle keeps the design tied to real requirements instead of memorized components.
+6. **A. A hot key or partition receiving uneven traffic.** Explanation: Average traffic can hide concentrated load. In scalability, this principle keeps the design tied to real requirements instead of memorized components.
+7. **A. Tail latency shapes real user experience under fanout and load.** Explanation: Tail latency exposes slow paths hidden by averages. In scalability, this principle keeps the design tied to real requirements instead of memorized components.
+8. **A. User-impacting symptoms or exhausted error budgets.** Explanation: Good alerts point to action and user impact. In scalability, this principle keeps the design tied to real requirements instead of memorized components.
+9. **A. Giving services only the permissions they need.** Explanation: Least privilege limits blast radius. In scalability, this principle keeps the design tied to real requirements instead of memorized components.
+10. **A. State the benefit, cost, monitoring signal, and revisit condition.** Explanation: Strong interviews make tradeoffs explicit and measurable. In scalability, this principle keeps the design tied to real requirements instead of memorized components.
 
 ## Mini Exercise
 
-Write one original question about scalability and explain the answer in your own words. The goal is to test reasoning, not memorization.
-
+Write one additional question about scalability that tests tradeoff reasoning. Include the answer and explain why the tempting wrong answer is wrong.
 ---
 ## Navigation
 

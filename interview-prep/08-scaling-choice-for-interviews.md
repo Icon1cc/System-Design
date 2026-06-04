@@ -1,92 +1,107 @@
-# Scaling Choice for Interviews
+# Scaling Choice For Interviews
 
 ## Purpose
 
-Scaling Choice for Interviews is a focused interview skill. It helps you convert architecture knowledge into a clear spoken design under time pressure.
+This file turns system design knowledge into interview behavior. Use it to practice realistic prompts, not memorized diagrams.
 
-## Beginner-Friendly Intuition
+## How to Practice
 
-A system design interview is a structured conversation, not a trivia contest. Your job is to discover the problem, make reasonable assumptions, design a system that satisfies the most important requirements, and explain the tradeoffs clearly.
-
-## Practical Framework
-
-1. Clarify the product workflow and the users.
-2. Separate functional requirements from non-functional requirements.
-3. Estimate scale only deeply enough to influence design.
-4. Define APIs and data models before naming infrastructure.
-5. Draw the high-level design and explain data flow.
-6. Discuss bottlenecks, failures, security, and observability.
-7. Summarize tradeoffs and possible next iterations.
-
-## Common Mistakes
-
-- Treating the interview as a memorized case study recital.
-- Spending too long on calculations that do not affect the architecture.
-- Adding every possible component instead of solving the stated problem.
-- Failing to explain why a tradeoff is acceptable.
+1. Read the question and answer out loud before looking at the strong answer.
+2. State assumptions and requirements first.
+3. Name the source of truth and the main data flow.
+4. Explain one bottleneck, one failure mode, one security concern, and one observability signal.
+5. Rewrite the weakest part of your answer.
 
 ## Interview Question Sections
 
+### Interview Question 29: Design model inference serving.
 
-### Interview Question 1: How would you reason about scaling choice for interviews?
+**Question:** Design model inference serving.
 
-**Question:** Design a system where scaling choice for interviews is the main architectural concern.
+**What interviewer is testing:** latency, batching, features, model versions, and cost.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Strong answer:** Use validation, feature retrieval, model server, batching when latency permits, autoscaling, model registry, canary rollout, and prediction logging.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Weak answer:** Call a model from one web server and ignore versioning.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Follow-up questions:**
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+- How do you roll back a model?
+- How do you handle cold starts?
+- How do you monitor quality?
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Common traps:** Optimizing throughput while violating latency budgets.
 
-### Interview Question 2: How would you reason about scaling choice for interviews?
+### Interview Question 30: Design vector search for documents.
 
-**Question:** Design a system where scaling choice for interviews is the main architectural concern.
+**Question:** Design vector search for documents.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**What interviewer is testing:** embedding pipeline, index freshness, filters, recall, and reranking.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Strong answer:** Embed documents, store metadata and vectors, build approximate nearest-neighbor index, apply tenant filters, rerank candidates, and monitor recall and latency.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Weak answer:** Compare every vector to every other vector at query time.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Follow-up questions:**
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+- How do ACL filters work?
+- How do embeddings update?
+- How do you evaluate recall?
 
-### Interview Question 3: How would you reason about scaling choice for interviews?
+**Common traps:** Filtering after unauthorized results are retrieved.
 
-**Question:** Design a system where scaling choice for interviews is the main architectural concern.
+### Interview Question 31: Design evaluation for LLM systems.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Question:** Design evaluation for LLM systems.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**What interviewer is testing:** quality measurement, regression prevention, safety, and cost.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Strong answer:** Build curated and production-derived eval sets, score outputs with deterministic checks and graders, track prompt/model versions, and gate deployments.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Weak answer:** Rely on vibes after prompt edits.
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Follow-up questions:**
+
+- What belongs in the eval set?
+- How do you catch regressions?
+- How do you measure hallucination?
+
+**Common traps:** Measuring only latency and ignoring answer quality.
+
+### Interview Question 32: Design service discovery.
+
+**Question:** Design service discovery.
+
+**What interviewer is testing:** dynamic instances, health, routing, and failover.
+
+**Strong answer:** Register healthy instances, resolve service names, remove unhealthy nodes, use TTLs or watches, and combine discovery with load balancing and retries.
+
+**Weak answer:** Hardcode IP addresses in every service.
+
+**Follow-up questions:**
+
+- What happens during deploy?
+- How fast is failover?
+- How do clients cache endpoints?
+
+**Common traps:** Routing to instances that are alive but not ready.
 
 
-## Mini Exercise
-
-Pick one case study and explain it in seven minutes. Record yourself or write the transcript. Remove every sentence that names a technology without explaining the requirement it serves.
-
-## Mermaid Diagram
+## Practice Diagram
 
 ```mermaid
 flowchart LR
-    Clarify[Clarify requirements] --> Estimate[Estimate scale]
-    Estimate --> APIs[Define APIs]
-    APIs --> Data[Model data]
-    Data --> Design[Draw architecture]
-    Design --> Tradeoffs[Discuss tradeoffs]
-    Tradeoffs --> Summary[Summarize clearly]
+    Prompt[Prompt] --> Clarify[Clarify]
+    Clarify --> Data[Data model]
+    Data --> Architecture[Architecture]
+    Architecture --> DeepDive[Deep dive]
+    DeepDive --> Tradeoffs[Tradeoffs]
+    Tradeoffs --> Summary[Summary]
 ```
 
+## Mini Exercise
+
+Pick one question and answer it in seven minutes. Then write a three-sentence closing summary that names the tradeoff you accepted.
 ---
 ## Navigation
 

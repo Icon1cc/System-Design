@@ -2,91 +2,106 @@
 
 ## Purpose
 
-Requirements Gathering is a focused interview skill. It helps you convert architecture knowledge into a clear spoken design under time pressure.
+This file turns system design knowledge into interview behavior. Use it to practice realistic prompts, not memorized diagrams.
 
-## Beginner-Friendly Intuition
+## How to Practice
 
-A system design interview is a structured conversation, not a trivia contest. Your job is to discover the problem, make reasonable assumptions, design a system that satisfies the most important requirements, and explain the tradeoffs clearly.
-
-## Practical Framework
-
-1. Clarify the product workflow and the users.
-2. Separate functional requirements from non-functional requirements.
-3. Estimate scale only deeply enough to influence design.
-4. Define APIs and data models before naming infrastructure.
-5. Draw the high-level design and explain data flow.
-6. Discuss bottlenecks, failures, security, and observability.
-7. Summarize tradeoffs and possible next iterations.
-
-## Common Mistakes
-
-- Treating the interview as a memorized case study recital.
-- Spending too long on calculations that do not affect the architecture.
-- Adding every possible component instead of solving the stated problem.
-- Failing to explain why a tradeoff is acceptable.
+1. Read the question and answer out loud before looking at the strong answer.
+2. State assumptions and requirements first.
+3. Name the source of truth and the main data flow.
+4. Explain one bottleneck, one failure mode, one security concern, and one observability signal.
+5. Rewrite the weakest part of your answer.
 
 ## Interview Question Sections
 
+### Interview Question 5: Design YouTube-style video streaming.
 
-### Interview Question 1: How would you reason about requirements gathering?
+**Question:** Design YouTube-style video streaming.
 
-**Question:** Design a system where requirements gathering is the main architectural concern.
+**What interviewer is testing:** upload pipeline, transcoding, object storage, CDN playback, metadata, search, and analytics.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Strong answer:** Separate upload, transcoding, metadata, object storage, CDN delivery, playback API, search, and watch events. Store multiple bitrates and use adaptive streaming.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Weak answer:** Store videos in a database and serve them from app servers.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Follow-up questions:**
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+- How do you handle viral videos?
+- What happens before transcoding finishes?
+- How do you reduce startup latency?
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Common traps:** Mixing byte delivery with control-plane APIs.
 
-### Interview Question 2: How would you reason about requirements gathering?
+### Interview Question 6: Design a payment system.
 
-**Question:** Design a system where requirements gathering is the main architectural concern.
+**Question:** Design a payment system.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**What interviewer is testing:** correctness, idempotency, ledger design, external processors, webhooks, and reconciliation.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Strong answer:** Use payment intents, idempotency keys, append-only ledger entries, processor integration, webhook handling, reconciliation jobs, and audit logs. Cache merchant configuration but not final payment state.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Weak answer:** Use a mutable balance field and retry provider calls without idempotency.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Follow-up questions:**
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+- How do you prevent double charge?
+- How do you handle delayed webhooks?
+- How do refunds affect the ledger?
 
-### Interview Question 3: How would you reason about requirements gathering?
+**Common traps:** Assuming exactly-once delivery from networks or providers.
 
-**Question:** Design a system where requirements gathering is the main architectural concern.
+### Interview Question 7: Design Uber-style ride matching.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Question:** Design Uber-style ride matching.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**What interviewer is testing:** geospatial indexing, location freshness, race conditions, dispatch, and trip state.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Strong answer:** Use location streams partitioned by geohash, a nearby-driver index, matching service, trip state machine, notifications, and payment workflow. Handle driver accept races transactionally.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Weak answer:** Pick the nearest driver once and assume acceptance.
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Follow-up questions:**
+
+- How fresh must driver location be?
+- How do you prevent assigning one driver twice?
+- How does surge pricing fit?
+
+**Common traps:** Ignoring races in driver assignment.
+
+### Interview Question 8: Design a RAG assistant.
+
+**Question:** Design a RAG assistant.
+
+**What interviewer is testing:** document ingestion, embeddings, retrieval, permissions, generation, and evaluation.
+
+**Strong answer:** Ingest documents asynchronously, chunk and embed them, store metadata and vectors with tenant ACLs, retrieve and rerank, call the model with citations, and evaluate answer quality.
+
+**Weak answer:** Send all documents to the prompt and ignore permissions.
+
+**Follow-up questions:**
+
+- How do you enforce ACL filtering?
+- How do you evaluate hallucination?
+- How do you reindex changed documents?
+
+**Common traps:** Forgetting that retrieval must obey authorization.
 
 
-## Mini Exercise
-
-Pick one case study and explain it in seven minutes. Record yourself or write the transcript. Remove every sentence that names a technology without explaining the requirement it serves.
-
-## Mermaid Diagram
+## Practice Diagram
 
 ```mermaid
 flowchart LR
-    Clarify[Clarify requirements] --> Estimate[Estimate scale]
-    Estimate --> APIs[Define APIs]
-    APIs --> Data[Model data]
-    Data --> Design[Draw architecture]
-    Design --> Tradeoffs[Discuss tradeoffs]
-    Tradeoffs --> Summary[Summarize clearly]
+    Prompt[Prompt] --> Clarify[Clarify]
+    Clarify --> Data[Data model]
+    Data --> Architecture[Architecture]
+    Architecture --> DeepDive[Deep dive]
+    DeepDive --> Tradeoffs[Tradeoffs]
+    Tradeoffs --> Summary[Summary]
 ```
 
+## Mini Exercise
+
+Pick one question and answer it in seven minutes. Then write a three-sentence closing summary that names the tradeoff you accepted.
 ---
 ## Navigation
 

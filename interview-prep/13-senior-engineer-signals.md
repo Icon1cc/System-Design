@@ -2,91 +2,106 @@
 
 ## Purpose
 
-Senior Engineer Signals is a focused interview skill. It helps you convert architecture knowledge into a clear spoken design under time pressure.
+This file turns system design knowledge into interview behavior. Use it to practice realistic prompts, not memorized diagrams.
 
-## Beginner-Friendly Intuition
+## How to Practice
 
-A system design interview is a structured conversation, not a trivia contest. Your job is to discover the problem, make reasonable assumptions, design a system that satisfies the most important requirements, and explain the tradeoffs clearly.
-
-## Practical Framework
-
-1. Clarify the product workflow and the users.
-2. Separate functional requirements from non-functional requirements.
-3. Estimate scale only deeply enough to influence design.
-4. Define APIs and data models before naming infrastructure.
-5. Draw the high-level design and explain data flow.
-6. Discuss bottlenecks, failures, security, and observability.
-7. Summarize tradeoffs and possible next iterations.
-
-## Common Mistakes
-
-- Treating the interview as a memorized case study recital.
-- Spending too long on calculations that do not affect the architecture.
-- Adding every possible component instead of solving the stated problem.
-- Failing to explain why a tradeoff is acceptable.
+1. Read the question and answer out loud before looking at the strong answer.
+2. State assumptions and requirements first.
+3. Name the source of truth and the main data flow.
+4. Explain one bottleneck, one failure mode, one security concern, and one observability signal.
+5. Rewrite the weakest part of your answer.
 
 ## Interview Question Sections
 
+### Interview Question 49: Design observability for a new checkout service.
 
-### Interview Question 1: How would you reason about senior engineer signals?
+**Question:** Design observability for a new checkout service.
 
-**Question:** Design a system where senior engineer signals is the main architectural concern.
+**What interviewer is testing:** metrics, logs, traces, alerts, dashboards, and runbooks.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Strong answer:** Track request rate, success rate, p95/p99 latency, dependency errors, payment provider latency, queue depth, and idempotency conflicts. Log state transitions and propagate trace IDs.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Weak answer:** Add print logs everywhere.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Follow-up questions:**
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+- Which alert pages a human?
+- What is the dashboard top row?
+- How do traces cross queues?
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Common traps:** Alerting on causes before user symptoms.
 
-### Interview Question 2: How would you reason about senior engineer signals?
+### Interview Question 50: Handle retries safely in an unreliable network.
 
-**Question:** Design a system where senior engineer signals is the main architectural concern.
+**Question:** Handle retries safely in an unreliable network.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**What interviewer is testing:** timeouts, backoff, jitter, idempotency, and retry storms.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Strong answer:** Set deadlines, retry only transient failures, use exponential backoff with jitter, make writes idempotent, and stop using retry budgets or circuit breakers.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Weak answer:** Retry every failure immediately forever.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Follow-up questions:**
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+- Which errors are retryable?
+- How do you prevent duplicate writes?
+- What if the dependency is overloaded?
 
-### Interview Question 3: How would you reason about senior engineer signals?
+**Common traps:** Retries that amplify outages.
 
-**Question:** Design a system where senior engineer signals is the main architectural concern.
+### Interview Question 51: Choose a shard key for a multi-tenant database.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Question:** Choose a shard key for a multi-tenant database.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**What interviewer is testing:** distribution, locality, tenant skew, hot partitions, and resharding.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Strong answer:** Choose a key that spreads load while preserving common query locality. Consider tenant size, time ranges, celebrity users, and future resharding.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Weak answer:** Use auto-increment IDs for every workload.
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Follow-up questions:**
+
+- What if one tenant is huge?
+- How do range queries work?
+- How do you reshard?
+
+**Common traps:** Optimizing distribution while destroying query locality.
+
+### Interview Question 52: Design a multi-region architecture.
+
+**Question:** Design a multi-region architecture.
+
+**What interviewer is testing:** latency, availability, data ownership, replication, failover, and conflicts.
+
+**Strong answer:** Classify data by consistency need, choose active-passive or active-active, route users regionally, replicate asynchronously where safe, and define failover and conflict rules.
+
+**Weak answer:** Deploy the same database everywhere and assume consistency is solved.
+
+**Follow-up questions:**
+
+- Which writes are regional?
+- What are RTO and RPO?
+- How do you handle conflicts?
+
+**Common traps:** Ignoring data residency and replica lag.
 
 
-## Mini Exercise
-
-Pick one case study and explain it in seven minutes. Record yourself or write the transcript. Remove every sentence that names a technology without explaining the requirement it serves.
-
-## Mermaid Diagram
+## Practice Diagram
 
 ```mermaid
 flowchart LR
-    Clarify[Clarify requirements] --> Estimate[Estimate scale]
-    Estimate --> APIs[Define APIs]
-    APIs --> Data[Model data]
-    Data --> Design[Draw architecture]
-    Design --> Tradeoffs[Discuss tradeoffs]
-    Tradeoffs --> Summary[Summarize clearly]
+    Prompt[Prompt] --> Clarify[Clarify]
+    Clarify --> Data[Data model]
+    Data --> Architecture[Architecture]
+    Architecture --> DeepDive[Deep dive]
+    DeepDive --> Tradeoffs[Tradeoffs]
+    Tradeoffs --> Summary[Summary]
 ```
 
+## Mini Exercise
+
+Pick one question and answer it in seven minutes. Then write a three-sentence closing summary that names the tradeoff you accepted.
 ---
 ## Navigation
 

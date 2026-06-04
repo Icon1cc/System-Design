@@ -2,92 +2,58 @@
 
 ## Requirements
 
-Design the low-level model for library management. The system should expose clear APIs, keep responsibilities separated, support future extension, and avoid hidden global state. The goal is not to produce every production class, but to show maintainable object boundaries.
+Design a low-level model to catalog books, track physical copies, lend copies, accept returns, and prevent invalid loans. The design should keep domain rules close to the objects that enforce them, keep persistence behind interfaces, and make future extension possible without rewriting every class.
 
 ## Entities
 
-- `User`: actor that initiates commands.
-- `LibraryManagement`: aggregate root for the main domain behavior.
-- `Repository`: persistence boundary for loading and saving aggregates.
-- `Service`: orchestration layer that validates commands and coordinates collaborators.
-- `Event`: record of important state changes.
+- `Book`
+- `BookCopy`
+- `Patron`
+- `Loan`
+- `Catalog`
+- `LoanService`
 
 ## Classes
 
 ```python
-from dataclasses import dataclass, field
-from datetime import datetime
-from enum import Enum
-from typing import Dict, List, Optional
-
-class Status(Enum):
-    ACTIVE = "active"
-    CLOSED = "closed"
+from dataclasses import dataclass
+from datetime import date, timedelta
 
 @dataclass
-class User:
-    user_id: str
-    name: str
+class BookCopy:
+    copy_id: str
+    isbn: str
+    available: bool = True
 
 @dataclass
-class DomainEvent:
-    event_id: str
-    event_type: str
-    created_at: datetime
-    payload: Dict[str, str]
+class Loan:
+    loan_id: str
+    copy_id: str
+    patron_id: str
+    due_date: date
 
-@dataclass
-class LibraryManagement:
-    id: str
-    owner_id: str
-    status: Status = Status.ACTIVE
-    events: List[DomainEvent] = field(default_factory=list)
+class LoanService:
+    def lend(self, copy: BookCopy, patron_id: str) -> Loan:
+        if not copy.available:
+            raise ValueError("copy is not available")
+        copy.available = False
+        return Loan(f"loan-{copy.copy_id}", copy.copy_id, patron_id, date.today() + timedelta(days=14))
 
-    def close(self, actor: User) -> DomainEvent:
-        if self.status == Status.CLOSED:
-            raise ValueError("resource is already closed")
-        self.status = Status.CLOSED
-        event = DomainEvent(
-            event_id=f"evt_{self.id}_closed",
-            event_type="closed",
-            created_at=datetime.utcnow(),
-            payload={"actor_id": actor.user_id},
-        )
-        self.events.append(event)
-        return event
-
-class LibraryManagementRepository:
-    def get(self, resource_id: str) -> Optional[LibraryManagement]:
-        raise NotImplementedError
-
-    def save(self, resource: LibraryManagement) -> None:
-        raise NotImplementedError
-
-class LibraryManagementService:
-    def __init__(self, repository: LibraryManagementRepository):
-        self.repository = repository
-
-    def close_resource(self, resource_id: str, actor: User) -> DomainEvent:
-        resource = self.repository.get(resource_id)
-        if resource is None:
-            raise ValueError("resource not found")
-        event = resource.close(actor)
-        self.repository.save(resource)
-        return event
+    def return_copy(self, copy: BookCopy) -> None:
+        copy.available = True
 ```
 
 ## Relationships
 
-The service depends on a repository interface rather than a concrete database. The aggregate owns invariant checks. Events describe meaningful changes without forcing the aggregate to know about messaging infrastructure.
+The API layer converts requests into commands. The service layer coordinates the workflow. Domain classes enforce invariants such as availability, capacity, status transitions, or policy decisions. Repositories and external integrations should remain behind interfaces so domain logic can be tested without real infrastructure.
 
 ## APIs
 
 ```text
-POST /v1/library-management/{id}/close
-GET /v1/library-management/{id}
+GET /v1/books/search
+POST /v1/loans
+POST /v1/loans/{id}/return
 ```
-
-The API layer should translate HTTP requests into service commands, then translate domain errors into response codes. Keep validation at the boundary and invariants inside the domain object.
 
 ## Sequence Diagram
 
@@ -96,41 +62,40 @@ sequenceDiagram
     participant Client
     participant API
     participant Service
-    participant Aggregate
-    participant Repository
+    participant Domain
+    participant Store
     Client->>API: Submit command
-    API->>Service: Call domain service
-    Service->>Repository: Load aggregate
-    Repository-->>Service: Aggregate
-    Service->>Aggregate: Execute behavior
-    Aggregate-->>Service: Domain event
-    Service->>Repository: Save aggregate
-    Service-->>API: Result
-    API-->>Client: Response
+    API->>Service: Validate and authorize
+    Service->>Store: Load current state
+    Store-->>Service: State
+    Service->>Domain: Execute domain behavior
+    Domain-->>Service: Result or domain event
+    Service->>Store: Persist changed state
+    Service-->>API: Response DTO
+    API-->>Client: HTTP response
 ```
 
 ## Extensibility Points
 
-- Add new policies as separate strategy objects when rules become complex.
-- Add event publishers outside the aggregate so domain code remains testable.
-- Add repository implementations for SQL, document storage, or in-memory tests.
-- Add command objects if API inputs grow beyond simple parameters.
+- Add new policies or algorithms through interfaces instead of conditionals scattered across services.
+- Keep persistence and provider integrations outside domain objects.
+- Add events for workflows that need notifications, audit logs, or async processing.
+- Add tests for invalid states, not only the happy path.
 
 ## Common Mistakes
 
-- Putting all behavior in controllers and leaving domain classes as passive data bags.
-- Making persistence code leak into every object.
-- Using inheritance before there is a stable hierarchy.
-- Ignoring invalid states and relying on comments to enforce rules.
+- Putting business rules only in controllers.
+- Creating many classes that do not own behavior.
+- Letting database schemas dictate every domain boundary.
+- Ignoring concurrency and duplicate commands.
 
 ## Interview Angle
 
-For LLD interviews, explain your entities first, then show where invariants live. Interviewers are looking for maintainability, testability, and clear ownership more than a large class count.
+Explain entities first, then invariants, then class relationships, then one sequence flow. A strong LLD answer shows that the design can change without turning into tangled code.
 
 ## Mini Exercise
 
-Add one new feature to this design without editing more than two classes. If the change spreads everywhere, identify the missing boundary.
-
+Add one requirement to this design and identify the smallest class or interface that should change. If many unrelated classes must change, the boundary is too weak.
 ---
 ## Navigation
 

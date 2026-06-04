@@ -2,91 +2,106 @@
 
 ## Purpose
 
-Common Big Tech Patterns is a focused interview skill. It helps you convert architecture knowledge into a clear spoken design under time pressure.
+This file turns system design knowledge into interview behavior. Use it to practice realistic prompts, not memorized diagrams.
 
-## Beginner-Friendly Intuition
+## How to Practice
 
-A system design interview is a structured conversation, not a trivia contest. Your job is to discover the problem, make reasonable assumptions, design a system that satisfies the most important requirements, and explain the tradeoffs clearly.
-
-## Practical Framework
-
-1. Clarify the product workflow and the users.
-2. Separate functional requirements from non-functional requirements.
-3. Estimate scale only deeply enough to influence design.
-4. Define APIs and data models before naming infrastructure.
-5. Draw the high-level design and explain data flow.
-6. Discuss bottlenecks, failures, security, and observability.
-7. Summarize tradeoffs and possible next iterations.
-
-## Common Mistakes
-
-- Treating the interview as a memorized case study recital.
-- Spending too long on calculations that do not affect the architecture.
-- Adding every possible component instead of solving the stated problem.
-- Failing to explain why a tradeoff is acceptable.
+1. Read the question and answer out loud before looking at the strong answer.
+2. State assumptions and requirements first.
+3. Name the source of truth and the main data flow.
+4. Explain one bottleneck, one failure mode, one security concern, and one observability signal.
+5. Rewrite the weakest part of your answer.
 
 ## Interview Question Sections
 
+### Interview Question 45: Design an LLM agent platform.
 
-### Interview Question 1: How would you reason about common big tech patterns?
+**Question:** Design an LLM agent platform.
 
-**Question:** Design a system where common big tech patterns is the main architectural concern.
+**What interviewer is testing:** tool permissions, run state, budgets, safety, memory, and auditability.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Strong answer:** Use agent definitions, run state store, planner, tool router, sandboxed execution, approval gates, memory, budget limits, and evaluation logs. Make tool calls bounded and auditable.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Weak answer:** Let the model call arbitrary tools with admin credentials.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Follow-up questions:**
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+- How do you stop runaway loops?
+- How do approvals work?
+- How do you replay a failed run?
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Common traps:** Confusing model output with trusted authorization.
 
-### Interview Question 2: How would you reason about common big tech patterns?
+### Interview Question 46: Choose between SQL and NoSQL for a workload.
 
-**Question:** Design a system where common big tech patterns is the main architectural concern.
+**Question:** Choose between SQL and NoSQL for a workload.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**What interviewer is testing:** access patterns, constraints, transactions, consistency, and operations.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Strong answer:** Start with reads, writes, invariants, and scale. Use SQL for relationships, constraints, and transactions. Use NoSQL only when the dominant access pattern or scale justifies it.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Weak answer:** Say NoSQL scales and SQL does not without a workload.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Follow-up questions:**
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+- What would you choose for a ledger?
+- What about sessions?
+- Can one system use both?
 
-### Interview Question 3: How would you reason about common big tech patterns?
+**Common traps:** Choosing storage from popularity instead of access pattern.
 
-**Question:** Design a system where common big tech patterns is the main architectural concern.
+### Interview Question 47: Explain cache invalidation for a product page.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Question:** Explain cache invalidation for a product page.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**What interviewer is testing:** freshness, source of truth, write path, TTLs, and stampede protection.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Strong answer:** Define cache keys, TTLs, write invalidation events, versioned keys where possible, and source-of-truth validation for critical actions such as checkout.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Weak answer:** Cache every response with a random TTL.
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Follow-up questions:**
+
+- What data must never be stale?
+- What if invalidation is lost?
+- How do you prevent stampedes?
+
+**Common traps:** Caching price or authorization without revalidation.
+
+### Interview Question 48: Scale a write-heavy event ingestion system.
+
+**Question:** Scale a write-heavy event ingestion system.
+
+**What interviewer is testing:** partitioning, batching, backpressure, idempotency, and write amplification.
+
+**Strong answer:** Partition by tenant or event key, reduce secondary indexes, batch writes, use streams, apply backpressure, deduplicate events, and monitor per-partition load.
+
+**Weak answer:** Add read replicas and hope writes improve.
+
+**Follow-up questions:**
+
+- What shard key would you use?
+- How do you handle hot tenants?
+- What can be dropped under overload?
+
+**Common traps:** Forgetting indexes and replication increase write cost.
 
 
-## Mini Exercise
-
-Pick one case study and explain it in seven minutes. Record yourself or write the transcript. Remove every sentence that names a technology without explaining the requirement it serves.
-
-## Mermaid Diagram
+## Practice Diagram
 
 ```mermaid
 flowchart LR
-    Clarify[Clarify requirements] --> Estimate[Estimate scale]
-    Estimate --> APIs[Define APIs]
-    APIs --> Data[Model data]
-    Data --> Design[Draw architecture]
-    Design --> Tradeoffs[Discuss tradeoffs]
-    Tradeoffs --> Summary[Summarize clearly]
+    Prompt[Prompt] --> Clarify[Clarify]
+    Clarify --> Data[Data model]
+    Data --> Architecture[Architecture]
+    Architecture --> DeepDive[Deep dive]
+    DeepDive --> Tradeoffs[Tradeoffs]
+    Tradeoffs --> Summary[Summary]
 ```
 
+## Mini Exercise
+
+Pick one question and answer it in seven minutes. Then write a three-sentence closing summary that names the tradeoff you accepted.
 ---
 ## Navigation
 

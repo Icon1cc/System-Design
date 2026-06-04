@@ -1,92 +1,107 @@
-# Red Flags in System Design Interviews
+# Red Flags In System Design Interviews
 
 ## Purpose
 
-Red Flags in System Design Interviews is a focused interview skill. It helps you convert architecture knowledge into a clear spoken design under time pressure.
+This file turns system design knowledge into interview behavior. Use it to practice realistic prompts, not memorized diagrams.
 
-## Beginner-Friendly Intuition
+## How to Practice
 
-A system design interview is a structured conversation, not a trivia contest. Your job is to discover the problem, make reasonable assumptions, design a system that satisfies the most important requirements, and explain the tradeoffs clearly.
-
-## Practical Framework
-
-1. Clarify the product workflow and the users.
-2. Separate functional requirements from non-functional requirements.
-3. Estimate scale only deeply enough to influence design.
-4. Define APIs and data models before naming infrastructure.
-5. Draw the high-level design and explain data flow.
-6. Discuss bottlenecks, failures, security, and observability.
-7. Summarize tradeoffs and possible next iterations.
-
-## Common Mistakes
-
-- Treating the interview as a memorized case study recital.
-- Spending too long on calculations that do not affect the architecture.
-- Adding every possible component instead of solving the stated problem.
-- Failing to explain why a tradeoff is acceptable.
+1. Read the question and answer out loud before looking at the strong answer.
+2. State assumptions and requirements first.
+3. Name the source of truth and the main data flow.
+4. Explain one bottleneck, one failure mode, one security concern, and one observability signal.
+5. Rewrite the weakest part of your answer.
 
 ## Interview Question Sections
 
+### Interview Question 53: Design autocomplete search.
 
-### Interview Question 1: How would you reason about red flags in system design interviews?
+**Question:** Design autocomplete search.
 
-**Question:** Design a system where red flags in system design interviews is the main architectural concern.
+**What interviewer is testing:** prefix indexing, ranking, hot prefixes, freshness, and abuse.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Strong answer:** Use prefix index or trie/FST, query popularity events, ranking, hot-prefix cache, async updates, and filtering for abuse or unsafe suggestions.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Weak answer:** Run full text search from scratch on each keystroke.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Follow-up questions:**
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+- How do you update trending terms?
+- How do you handle hot prefixes?
+- How do you filter unsafe suggestions?
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Common traps:** Ignoring latency per keystroke.
 
-### Interview Question 2: How would you reason about red flags in system design interviews?
+### Interview Question 54: Explain API pagination design.
 
-**Question:** Design a system where red flags in system design interviews is the main architectural concern.
+**Question:** Explain API pagination design.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**What interviewer is testing:** large collections, stable ordering, indexes, and cursor safety.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Strong answer:** Use cursor pagination with deterministic sort keys, bounded page size, filter validation, and indexes matching filters and order.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Weak answer:** Return all rows or rely on offset forever.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Follow-up questions:**
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+- What is inside the cursor?
+- How do deletes affect pages?
+- How do filters affect indexes?
 
-### Interview Question 3: How would you reason about red flags in system design interviews?
+**Common traps:** Sorting without a deterministic tie-breaker.
 
-**Question:** Design a system where red flags in system design interviews is the main architectural concern.
+### Interview Question 55: Design disaster recovery for a database-backed service.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Question:** Design disaster recovery for a database-backed service.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**What interviewer is testing:** RTO, RPO, backups, replication, restore testing, and runbooks.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Strong answer:** Define RTO/RPO, schedule backups, replicate critical data, test restores, document failover, monitor backup freshness, and practice failback.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Weak answer:** Assume the cloud provider makes recovery automatic.
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Follow-up questions:**
+
+- How often do you test restore?
+- What data can be lost?
+- How do you fail back?
+
+**Common traps:** Never testing backup restoration.
+
+### Interview Question 56: Design authorization for a multi-tenant SaaS app.
+
+**Question:** Design authorization for a multi-tenant SaaS app.
+
+**What interviewer is testing:** tenant isolation, policy checks, query safety, and audit logs.
+
+**Strong answer:** Carry tenant context through every request, enforce tenant filters at data boundaries, apply resource policies, use least privilege, and audit sensitive reads and writes.
+
+**Weak answer:** Authenticate once and trust all downstream queries.
+
+**Follow-up questions:**
+
+- How do you prevent missing tenant filters?
+- How do service accounts work?
+- What gets audited?
+
+**Common traps:** Relying on frontend tenant IDs.
 
 
-## Mini Exercise
-
-Pick one case study and explain it in seven minutes. Record yourself or write the transcript. Remove every sentence that names a technology without explaining the requirement it serves.
-
-## Mermaid Diagram
+## Practice Diagram
 
 ```mermaid
 flowchart LR
-    Clarify[Clarify requirements] --> Estimate[Estimate scale]
-    Estimate --> APIs[Define APIs]
-    APIs --> Data[Model data]
-    Data --> Design[Draw architecture]
-    Design --> Tradeoffs[Discuss tradeoffs]
-    Tradeoffs --> Summary[Summarize clearly]
+    Prompt[Prompt] --> Clarify[Clarify]
+    Clarify --> Data[Data model]
+    Data --> Architecture[Architecture]
+    Architecture --> DeepDive[Deep dive]
+    DeepDive --> Tradeoffs[Tradeoffs]
+    Tradeoffs --> Summary[Summary]
 ```
 
+## Mini Exercise
+
+Pick one question and answer it in seven minutes. Then write a three-sentence closing summary that names the tradeoff you accepted.
 ---
 ## Navigation
 

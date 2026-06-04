@@ -1,92 +1,107 @@
-# How to Draw Architecture
+# How To Draw Architecture
 
 ## Purpose
 
-How to Draw Architecture is a focused interview skill. It helps you convert architecture knowledge into a clear spoken design under time pressure.
+This file turns system design knowledge into interview behavior. Use it to practice realistic prompts, not memorized diagrams.
 
-## Beginner-Friendly Intuition
+## How to Practice
 
-A system design interview is a structured conversation, not a trivia contest. Your job is to discover the problem, make reasonable assumptions, design a system that satisfies the most important requirements, and explain the tradeoffs clearly.
-
-## Practical Framework
-
-1. Clarify the product workflow and the users.
-2. Separate functional requirements from non-functional requirements.
-3. Estimate scale only deeply enough to influence design.
-4. Define APIs and data models before naming infrastructure.
-5. Draw the high-level design and explain data flow.
-6. Discuss bottlenecks, failures, security, and observability.
-7. Summarize tradeoffs and possible next iterations.
-
-## Common Mistakes
-
-- Treating the interview as a memorized case study recital.
-- Spending too long on calculations that do not affect the architecture.
-- Adding every possible component instead of solving the stated problem.
-- Failing to explain why a tradeoff is acceptable.
+1. Read the question and answer out loud before looking at the strong answer.
+2. State assumptions and requirements first.
+3. Name the source of truth and the main data flow.
+4. Explain one bottleneck, one failure mode, one security concern, and one observability signal.
+5. Rewrite the weakest part of your answer.
 
 ## Interview Question Sections
 
+### Interview Question 37: Design a URL shortener for global users.
 
-### Interview Question 1: How would you reason about how to draw architecture?
+**Question:** Design a URL shortener for global users.
 
-**Question:** Design a system where how to draw architecture is the main architectural concern.
+**What interviewer is testing:** redirect latency, key generation, mapping storage, abuse prevention, and analytics separation.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Strong answer:** Clarify custom aliases, expiry, traffic, and analytics. Use a creation API with idempotency, a key generator, durable mapping store, redirect service, hot-link cache, and async click analytics. Add abuse scanning and fast disable behavior.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Weak answer:** Hash the URL and ignore collisions, expiration, abuse, and click volume.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Follow-up questions:**
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+- What if one link becomes extremely hot?
+- How do you disable malicious links quickly?
+- How would custom aliases work?
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Common traps:** Putting click analytics on the redirect critical path.
 
-### Interview Question 2: How would you reason about how to draw architecture?
+### Interview Question 38: Design a rate limiter for a public API.
 
-**Question:** Design a system where how to draw architecture is the main architectural concern.
+**Question:** Design a rate limiter for a public API.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**What interviewer is testing:** algorithm choice, shared counters, clock behavior, hot keys, and fail-open versus fail-closed policy.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**Strong answer:** Clarify the limit dimensions: token, user, IP, endpoint, and tenant. Choose token bucket or sliding window. Store counters atomically in a fast shared store, cache policies locally, and emit decision metrics.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Weak answer:** Only say "use Redis" without explaining algorithm, atomicity, or failure behavior.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Follow-up questions:**
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+- How would this work across regions?
+- What happens if the counter store is down?
+- How do you handle one hot API key?
 
-### Interview Question 3: How would you reason about how to draw architecture?
+**Common traps:** Ignoring atomic updates and clock skew.
 
-**Question:** Design a system where how to draw architecture is the main architectural concern.
+### Interview Question 39: Design a chat system.
 
-**What interviewer is testing:** The interviewer wants to see whether you clarify requirements, estimate scale, choose data and communication patterns deliberately, and explain tradeoffs under failure.
+**Question:** Design a chat system.
 
-**Strong answer:** Start by defining functional and non-functional requirements. State assumptions, estimate traffic, draw the main components, explain the data model, then discuss scaling, reliability, observability, and security. Tie each technology choice to a requirement.
+**What interviewer is testing:** realtime transport, durability, ordering, fanout, presence, and offline delivery.
 
-**Weak answer:** Immediately name a database, cache, or queue without explaining the user workflow, data ownership, or failure behavior.
+**Strong answer:** Use WebSocket gateways for online clients, a conversation-partitioned message store, fanout workers, offline queues, delivery receipts, and ephemeral presence. Define ordering per conversation and reconnect sync.
 
-**Follow-up questions:** What changes at 10 times the traffic? Which operation needs strong consistency? How would you detect a bad deployment? What would you simplify for a first version?
+**Weak answer:** Focus only on WebSockets and forget durable storage or offline recipients.
 
-**Common traps:** Over-indexing on one technology, skipping capacity estimation, ignoring idempotency, and forgetting user-visible failure modes.
+**Follow-up questions:**
+
+- How do large groups change the design?
+- How do clients recover missed messages?
+- What ordering guarantee do you provide?
+
+**Common traps:** Assuming connection delivery means durable message delivery.
+
+### Interview Question 40: Design a news feed.
+
+**Question:** Design a news feed.
+
+**What interviewer is testing:** fanout strategy, ranking, celebrity users, privacy filtering, and cache freshness.
+
+**Strong answer:** Use post store, social graph, hybrid fanout, timeline cache, ranking service, and privacy checks. Push updates for normal users and pull for celebrity accounts.
+
+**Weak answer:** Fan out every post to every follower synchronously.
+
+**Follow-up questions:**
+
+- How do celebrity users affect fanout?
+- Where does ranking run?
+- How do privacy changes invalidate cached feeds?
+
+**Common traps:** Skipping privacy filtering in derived timelines.
 
 
-## Mini Exercise
-
-Pick one case study and explain it in seven minutes. Record yourself or write the transcript. Remove every sentence that names a technology without explaining the requirement it serves.
-
-## Mermaid Diagram
+## Practice Diagram
 
 ```mermaid
 flowchart LR
-    Clarify[Clarify requirements] --> Estimate[Estimate scale]
-    Estimate --> APIs[Define APIs]
-    APIs --> Data[Model data]
-    Data --> Design[Draw architecture]
-    Design --> Tradeoffs[Discuss tradeoffs]
-    Tradeoffs --> Summary[Summarize clearly]
+    Prompt[Prompt] --> Clarify[Clarify]
+    Clarify --> Data[Data model]
+    Data --> Architecture[Architecture]
+    Architecture --> DeepDive[Deep dive]
+    DeepDive --> Tradeoffs[Tradeoffs]
+    Tradeoffs --> Summary[Summary]
 ```
 
+## Mini Exercise
+
+Pick one question and answer it in seven minutes. Then write a three-sentence closing summary that names the tradeoff you accepted.
 ---
 ## Navigation
 
